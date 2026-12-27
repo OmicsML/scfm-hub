@@ -1,0 +1,3883 @@
+[
+ {
+  "id": "V001",
+  "name": "A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction",
+  "title": "A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction",
+  "url": "https://arxiv.org/abs/2611.05849",
+  "year": 2026,
+  "venue": "NeurIPS",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "SE-600M",
+    "id": ""
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Tahoe-x1",
+    "id": "P127"
+   },
+   {
+    "name": "STATE (ST decoder)",
+    "id": "P114"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "The study pairs the STATE state-transition decoder with SE-600M, scGPT and Tahoe-x1 encoders to assess predictions for CRISPRi perturbations in four cell lines and for drugs in Tahoe-100M. It proposes a confidence score for each prediction.",
+  "key_finding": "A low-rank bottleneck in the first attention layer links decoder reliability to distance from training responses. The confidence score predicted-NN-distance correlates with PDC for individual predictions (mean |Spearman| 0.81 versus 0.88 for the oracle) and transfers across encoders and cell lines.",
+  "models_evaluated": [
+   "SE-600M",
+   "scGPT",
+   "Tahoe-x1",
+   "STATE (ST decoder)"
+  ],
+  "model_ids": [
+   "P044",
+   "P127",
+   "P114"
+  ],
+  "baselines": [
+   "ridge regression on decoder input embeddings",
+   "CPA",
+   "train-mean response",
+   "rank-1 SVD baseline",
+   "oracle retrieval of nearest training responses"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/HowIII/lowrank-decoder-reliability"
+ },
+ {
+  "id": "V002",
+  "name": "Benchmarking biological knowledge-graph priors against single-cell foundation models for Perturb-seq prediction",
+  "title": "Benchmarking biological knowledge-graph priors against single-cell foundation models for Perturb-seq prediction",
+  "url": "https://doi.org/10.1016/j.compbiolchem.2026.109480",
+  "year": 2026,
+  "venue": "Computational Biology and Chemistry",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark tests STRING–GO knowledge-graph support against dense and rewired controls in a fixed GAT. It also compares GEARS, scGPT and Geneformer on Perturb-seq prediction across four datasets.",
+  "key_finding": "STRING–GO support modestly improved Pearson r over the dense baseline (+0.016). In 32 of 36 matched contrasts, GEARS, scGPT or Geneformer scored within ±0.030 of STRING–GO. The authors caution against using these comparisons to rank model families.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer"
+  ],
+  "model_ids": [
+   "P044",
+   "P052"
+  ],
+  "baselines": [
+   "GEARS",
+   "STRING–GO graph attention network (GAT)",
+   "Dense-support GAT",
+   "Self-edge-only GAT",
+   "Exact-degree rewired GAT controls",
+   "Fixed-alpha ridge baseline",
+   "Training-condition-mean baseline"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "4",
+  "code_url": "https://github.com/Jie-Ni/turbognn-benchmark/"
+ },
+ {
+  "id": "V004",
+  "name": "PertReason",
+  "title": "PertReason: A Knowledge-Grounded Benchmark and Framework for Cell-State-Conditioned Mechanistic Reasoning of Perturbation Effects",
+  "url": "https://arxiv.org/abs/2607.18777",
+  "year": 2026,
+  "venue": "NeurIPS",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "STATE (SE+ST)",
+    "id": "P114"
+   }
+  ],
+  "kind": "dataset_or_challenge",
+  "summary": "PertReason introduces PertReasonQA, a knowledge-grounded benchmark that tests mechanistic reasoning about genetic and chemical perturbations in a given cell state. It evaluates scGPT, STATE, GEARS and LLMs on ten test folds.",
+  "key_finding": "Gene-space baselines (GEARS, scGPT, STATE) generally perform worse in unseen cellular or perturbation contexts. STATE peaks at 0.510 balanced accuracy in-domain and scores lower out-of-distribution. The authors' PertReasonLM-GRPO reaches 0.704 on average.",
+  "models_evaluated": [
+   "scGPT",
+   "STATE (SE+ST)"
+  ],
+  "model_ids": [
+   "P044",
+   "P114"
+  ],
+  "baselines": [
+   "GEARS"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "question_answering_and_reasoning"
+  ],
+  "n_datasets": "6",
+  "code_url": "https://dongkwan-kim.github.io/PertReason/"
+ },
+ {
+  "id": "V009",
+  "name": "Deep learning perturbation models can outperform baselines on calibrated metrics",
+  "title": "Deep learning perturbation models can outperform baselines on calibrated metrics",
+  "url": "https://www.nature.com/articles/s41587-026-03307-w",
+  "year": 2026,
+  "venue": "Nature Biotechnology",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "GenePT",
+    "id": "P233"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "The study introduces a positive-control baseline and a framework for calibrating metrics (DRF). It then compares nine perturbation models, including scGPT and foundation-model embedding probes, across 14 datasets using 18 metrics. An earlier version appeared on bioRxiv as “Deep Learning-Based Genetic Perturbation Models Do Outperform Uninformative Baselines on Well-Calibrated Metrics” (October 2025, DOI 10.1101/2025.10.20.683304).",
+  "key_finding": "On well-calibrated metrics, deep learning models for perturbation prediction, including earlier models such as scGPT and GEARS, mostly outperform uninformative baselines. Common metrics such as MSE and Pearson Δ are often miscalibrated.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer",
+   "GenePT"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P233"
+  ],
+  "baselines": [
+   "mean baseline",
+   "control baseline",
+   "linear baseline",
+   "additive baseline",
+   "technical duplicate",
+   "interpolated duplicate"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "14",
+  "code_url": "https://github.com/shiftbioscience/Perturbation-Models-Outperform-Baselines"
+ },
+ {
+  "id": "V010",
+  "name": "A systematic comparison of single-cell perturbation response prediction models",
+  "title": "A systematic comparison of single-cell perturbation response prediction models",
+  "url": "https://www.science.org/doi/10.1126/sciadv.aed3414",
+  "year": 2026,
+  "venue": "Science Advances",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "Across 25 datasets, the benchmark compares 13 models for predicting single-cell perturbation responses, including the foundation models scGPT and scFoundation, with additional baselines. Tasks cover unseen perturbations, combinatorial perturbations and transfer across cell states.",
+  "key_finding": "Fine-tuned scGPT and scFoundation compressed variation in their predictions toward the dataset-wide mean. Many models scored well on absolute expression metrics but did not consistently recover DEGs or perturbation-specific effects.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P044",
+   "P045"
+  ],
+  "baselines": [
+   "Baseline MLP",
+   "Baseline ContextMean",
+   "Baseline Linear",
+   "Baseline AdditiveMean",
+   "Baseline PerturbMean"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "25",
+  "code_url": "https://doi.org/10.5281/zenodo.20823660"
+ },
+ {
+  "id": "V011",
+  "name": "Benchmarking algorithms for generalizable single-cell perturbation response prediction",
+  "title": "Benchmarking algorithms for generalizable single-cell perturbation response prediction",
+  "url": "https://www.nature.com/articles/s41592-025-02980-0",
+  "year": 2025,
+  "venue": "Nature Methods",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   },
+   {
+    "name": "scELMo",
+    "id": "P232"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark uses 6 metrics and 29 datasets to compare 27 methods for predicting single-cell perturbation responses, including foundation models such as scGPT and scFoundation. It tests generalization across cellular contexts and perturbations.",
+  "key_finding": "No single method works across all datasets. Baselines tend to do better on small training sets. Foundation models such as scGPT do better with large fine-tuning datasets. All methods generalize poorly to dissimilar cellular contexts.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation",
+   "GeneCompass",
+   "scELMo"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P048",
+   "P232"
+  ],
+  "baselines": [
+   "baseReg",
+   "baseMLP",
+   "baseControl",
+   "trainMean",
+   "linearModel",
+   "GEARS",
+   "CPA",
+   "scGen",
+   "trVAE",
+   "chemCPA"
+  ],
+  "task_categories": [
+   "gene_function_or_embedding",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "29",
+  "code_url": "https://github.com/bm2-lab/scPerturBench/"
+ },
+ {
+  "id": "V012",
+  "name": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+  "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+  "url": "https://www.nature.com/articles/s41592-025-02772-6",
+  "year": 2025,
+  "venue": "Nature Methods",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "Across four datasets, the benchmark compares scGPT, scFoundation, scBERT, Geneformer and UCE, along with GEARS and CPA, against simple baselines for predicting gene expression after double perturbations and unseen single genetic perturbations.",
+  "key_finding": "Despite the substantial computational cost of fine-tuning, current foundation models did no better than deliberately simple linear models at predicting perturbations. None consistently outperformed the mean or linear baselines.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation",
+   "scBERT",
+   "Geneformer",
+   "UCE"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P057",
+   "P052",
+   "P023"
+  ],
+  "baselines": [
+   "GEARS",
+   "CPA",
+   "no change",
+   "additive",
+   "mean",
+   "linear model"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "4",
+  "code_url": "github.com/const-ae/linear_perturbation_prediction-Paper"
+ },
+ {
+  "id": "V015",
+  "name": "PertEval-scFM",
+  "title": "PertEval-scFM: Benchmarking Single-Cell Foundation Models for Perturbation Effect Prediction",
+  "url": "https://proceedings.mlr.press/v267/wenteler25a.html",
+  "year": 2025,
+  "venue": "ICML",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "PertEval-scFM benchmarks zero-shot embeddings from five single-cell foundation models for perturbation effect prediction, using MLP probes on four Perturb-seq datasets under distribution shift.",
+  "key_finding": "scFM embeddings do not consistently improve on baseline models, especially under distribution shift. The task-specific GEARS model outperformed all zero-shot scFMs and baselines.",
+  "models_evaluated": [
+   "scBERT",
+   "Geneformer",
+   "scGPT",
+   "scFoundation",
+   "UCE"
+  ],
+  "model_ids": [
+   "P057",
+   "P052",
+   "P044",
+   "P045",
+   "P023"
+  ],
+  "baselines": [
+   "MLP baseline",
+   "GEARS",
+   "Mean baseline"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "4",
+  "code_url": "https://github.com/aaronwtr/PertEval"
+ },
+ {
+  "id": "V016",
+  "name": "Benchmarking foundation cell models for post-perturbation RNA-seq prediction",
+  "title": "Benchmarking foundation cell models for post-perturbation RNA-seq prediction",
+  "url": "https://doi.org/10.1186/s12864-025-11600-2",
+  "year": 2025,
+  "venue": "BMC Genomics",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark uses Pearson Delta metrics to compare scGPT and scFoundation with simple baselines for post-perturbation RNA-seq prediction on four Perturb-seq datasets (Adamson, Norman, Replogle K562, Replogle RPE1).",
+  "key_finding": "Even the simplest baseline, the mean of training examples, outperformed scGPT and scFoundation. Random Forest with biological features outperformed scGPT by a large margin. Low perturbation-specific variance limits the value of current Perturb-seq benchmarks.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P044",
+   "P045"
+  ],
+  "baselines": [
+   "Train Mean",
+   "Elastic-Net Regression",
+   "k-Nearest-Neighbors Regression",
+   "Random Forest Regressor (GO features)"
+  ],
+  "task_categories": [
+   "gene_function_or_embedding",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "4",
+  "code_url": "https://github.com/turbine-ai/PerturbSeqPredBenchmark"
+ },
+ {
+  "id": "V023",
+  "name": "SubcellPert",
+  "title": "SubcellPert: Benchmarking Subcellular Perturbation Prediction",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.10.11.758305v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "STATE-SE",
+    "id": ""
+   },
+   {
+    "name": "scGPT-spatial",
+    "id": "P194"
+   },
+   {
+    "name": "SpatialFormer",
+    "id": "P141"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "SubcellPert benchmarks perturbation-response prediction at single-RNA-molecule resolution across 14 imaging datasets, comparing eight baselines (including five frozen foundation-model adapters) on Oracle and Joint tasks under perturbation and cellular-context holdouts.",
+  "key_finding": "Classical methods remain competitive under the frozen-adapter protocol. Gaussian transport has the lowest Oracle spatial error on eight of eleven context-OOD datasets. Foundation model predictions contract spatially, and 19 of 190 Joint fits retain source counts.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation",
+   "STATE-SE",
+   "scGPT-spatial",
+   "SpatialFormer"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P194",
+   "P141"
+  ],
+  "baselines": [
+   "Source resampling",
+   "Gaussian affine transport",
+   "Radial quantile transport"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "spatial_analysis"
+  ],
+  "n_datasets": "14",
+  "code_url": "https://github.com/king159/SubcellPert"
+ },
+ {
+  "id": "V035",
+  "name": "scDrugPerturb-Bench",
+  "title": "scDrugPerturb-Bench: A mechanism-annotated benchmark reveals limited fidelity to drug-response signatures in single-cell perturbation models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.19.745729v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "Transcriptformer",
+    "id": "P035"
+   },
+   {
+    "name": "Nicheformer",
+    "id": "P148"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "Stack",
+    "id": "P088"
+   },
+   {
+    "name": "STATE-SE",
+    "id": ""
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "The benchmark uses a mechanism fidelity metric to score 12 drug-perturbation prediction models, 3 baselines and eight frozen scFMs across 10 data splits on 181 single-cell drug-response datasets.",
+  "key_finding": "Frozen scFM embeddings improved mechanism fidelity only in some settings, and gains depended on the metric. Expression-similarity metrics agreed only weakly with the Mechanism Fidelity Score, so expression reconstruction alone cannot reliably assess drug-response signatures.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation",
+   "Geneformer",
+   "Transcriptformer",
+   "Nicheformer",
+   "SCimilarity",
+   "Stack",
+   "STATE-SE"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P052",
+   "P035",
+   "P148",
+   "P040",
+   "P088"
+  ],
+  "baselines": [
+   "Linear regression",
+   "MLP",
+   "Mean-response predictor (baseMean)",
+   "PCA embeddings",
+   "Raw expression input"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "drug_response"
+  ],
+  "n_datasets": "181",
+  "code_url": "https://github.com/mindflow-cn/scDrugPerturb-Bench"
+ },
+ {
+  "id": "V039",
+  "name": "Reliable single-cell perturbations explain and improve model performance",
+  "title": "Reliable single-cell perturbations explain and improve model performance",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.11.744177v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   },
+   {
+    "name": "scELMo",
+    "id": "P232"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "A reliability framework classifies 7,170 perturbations from 29 scPerturBench datasets as specific, shared or unreliable. The study uses these classifications to reanalyze published perturbation-prediction benchmarks, including those covering single-cell foundation models, and to filter training data.",
+  "key_finding": "Of the perturbations, 65% are unreliable, 11% shared and 24% specific. Evaluating only specific perturbations changes model rankings, including scGPT's rank. Training on reliable perturbations (about 55%) matches full-data performance.",
+  "models_evaluated": [
+   "scGPT",
+   "GeneCompass",
+   "scELMo",
+   "scBERT",
+   "Geneformer",
+   "UCE",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P044",
+   "P048",
+   "P232",
+   "P057",
+   "P052",
+   "P023",
+   "P045"
+  ],
+  "baselines": [
+   "training-set mean",
+   "linear model (linearModel)",
+   "baseReg",
+   "baseMLP",
+   "GEARS",
+   "CPA",
+   "biolord",
+   "scouter",
+   "AttentionPert",
+   "GenePert",
+   "additive model",
+   "mean baseline"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "29",
+  "code_url": "https://github.com/cbg-ethz/scReliability_paper.git"
+ },
+ {
+  "id": "V046",
+  "name": "Tabular Foundation Models Are Competitive Cellular Perturbation Predictors Across Biological Scales",
+  "title": "Tabular Foundation Models Are Competitive Cellular Perturbation Predictors Across Biological Scales",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.06.28.735106v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "STACK",
+    "id": "P088"
+   },
+   {
+    "name": "scLAMBDA",
+    "id": ""
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study compares tabular foundation models (TabICL, TabPFN) with specialized models (PRESAGE, scGPT, scLAMBDA, STACK, Prophet) for perturbation prediction. It covers four settings spanning cell-level prediction, pseudobulk prediction, a CD4+ T cell screen and zebrafish composition.",
+  "key_finding": "Without biology-specific pretraining, general-purpose tabular foundation models matched or outperformed all specialized single-cell and perturbation models tested across the perturbation settings and scales evaluated. The authors describe the study as preliminary.",
+  "models_evaluated": [
+   "scGPT",
+   "STACK",
+   "scLAMBDA"
+  ],
+  "model_ids": [
+   "P044",
+   "P088"
+  ],
+  "baselines": [
+   "CatBoost",
+   "PRESAGE",
+   "Prophet",
+   "Mean baseline",
+   "Bootstrap (oracle upper bound)"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "",
+  "code_url": "github.com/royerlab/tfm-perturbation"
+ },
+ {
+  "id": "V052",
+  "name": "Virtual Cell Models Inflate Perturbation Effect Sizes and Undermine Causal Gene Regulatory Network Recovery",
+  "title": "Virtual Cell Models Inflate Perturbation Effect Sizes and Undermine Causal Gene Regulatory Network Recovery",
+  "url": "https://openreview.net/forum?id=Nfc6WxZG2x",
+  "year": 2026,
+  "venue": "ICML Workshop",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "STATE",
+    "id": "P114"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "PerturbCausal tests whether predictions from four virtual cell models (GEARS, CPA, Geneformer, STATE) can replace measured Perturb-seq data for causal network recovery. It uses four causal-discovery backends on three datasets.",
+  "key_finding": "No deep virtual cell model, including Geneformer and STATE, outperforms sparse linear ElasticNet or matches real data for causal recovery. The models overestimate effect sizes by about 23-fold, and quantile calibration does not close the gap.",
+  "models_evaluated": [
+   "Geneformer",
+   "STATE"
+  ],
+  "model_ids": [
+   "P052",
+   "P114"
+  ],
+  "baselines": [
+   "ElasticNet",
+   "GEARS",
+   "CPA",
+   "GRNBoost2"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "3",
+  "code_url": ""
+ },
+ {
+  "id": "V059",
+  "name": "MVCBench",
+  "title": "MVCBench: A Multimodal Benchmark for Drug-induced Virtual Cell Phenotypes",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.04.22.720110v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "OpenBioMed",
+    "id": ""
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "STATE",
+    "id": "P114"
+   },
+   {
+    "name": "tGPT",
+    "id": "P054"
+   },
+   {
+    "name": "Cell2Sentence",
+    "id": "P235"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "MVCBench tests 24 methods for representing drug molecules and genes, including 11 single-cell foundation models. It evaluates predictions of drug-induced transcriptomic and morphological phenotypes across nearly 1.1 million profiles in both in-distribution and out-of-distribution settings.",
+  "key_finding": "Task-specific gene representations, particularly STATE, outperform general-purpose single-cell foundation models such as scGPT and scFoundation at predicting drug-induced transcriptomic changes. Performance drops sharply for all methods under distribution shift, and foundation models do not consistently outperform the raw-gene baseline.",
+  "models_evaluated": [
+   "Geneformer",
+   "scBERT",
+   "OpenBioMed",
+   "SCimilarity",
+   "scFoundation",
+   "scGPT",
+   "UCE",
+   "CellPLM",
+   "STATE",
+   "tGPT",
+   "Cell2Sentence"
+  ],
+  "model_ids": [
+   "P052",
+   "P057",
+   "P040",
+   "P045",
+   "P044",
+   "P023",
+   "P050",
+   "P114",
+   "P054",
+   "P235"
+  ],
+  "baselines": [
+   "Raw_Gene (raw gene expression)",
+   "ECFP4 (drug fingerprint)"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "drug_response"
+  ],
+  "n_datasets": "6",
+  "code_url": "https://github.com/QSong-github/MVCBench"
+ },
+ {
+  "id": "V064",
+  "name": "Foundation Models Improve Perturbation Response Prediction",
+  "title": "Foundation Models Improve Perturbation Response Prediction",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.02.18.706454v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "AIDO.Cell 3M",
+    "id": ""
+   },
+   {
+    "name": "AIDO.Cell 10M",
+    "id": ""
+   },
+   {
+    "name": "AIDO.Cell 100M",
+    "id": ""
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scPRINT",
+    "id": "P037"
+   },
+   {
+    "name": "TranscriptFormer",
+    "id": "P035"
+   },
+   {
+    "name": "GenePT",
+    "id": "P233"
+   },
+   {
+    "name": "STATE",
+    "id": "P114"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The study tests pretrained embeddings from scRNA-seq, DNA, protein and small-molecule FMs and from prior-knowledge sources for predicting responses to genetic and chemical perturbations. It evaluates over 600 embedding-task pairs.",
+  "key_finding": "Some foundation models, including Geneformer and TranscriptFormer, score below the training mean. Others, including AIDO.Cell and scGPT, outperform simple baselines. Embeddings based on prior knowledge perform best, and attention-based fusion improves performance further.",
+  "models_evaluated": [
+   "AIDO.Cell 3M",
+   "AIDO.Cell 10M",
+   "AIDO.Cell 100M",
+   "Geneformer",
+   "scGPT",
+   "scPRINT",
+   "TranscriptFormer",
+   "GenePT",
+   "STATE"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P037",
+   "P035",
+   "P233",
+   "P114"
+  ],
+  "baselines": [
+   "Train Mean",
+   "No Change",
+   "Random Embeddings",
+   "PCA",
+   "Lasso",
+   "kNN regression",
+   "GEARS",
+   "Latent Diffusion",
+   "Flow Matching",
+   "Schrödinger Bridge"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "drug_response",
+   "gene_function_or_embedding"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/genbio-ai/foundation-models-perturbation"
+ },
+ {
+  "id": "V068",
+  "name": "Benchmarking Transcriptomics Foundation Models for Perturbation Analysis: one PCA still rules them all",
+  "title": "Benchmarking Transcriptomics Foundation Models for Perturbation Analysis: one PCA still rules them all",
+  "url": "https://arxiv.org/abs/2410.13956",
+  "year": 2024,
+  "venue": "NeurIPS Workshop",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scGPT finetuned",
+    "id": ""
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares Geneformer, UCE, CellPLM and scGPT with scVI and PCA in a zero-shot evaluation. It uses a hierarchy of six perturbation analysis tasks and three public perturbation datasets (Replogle, L1000 CRISPR, Joung).",
+  "key_finding": "Current transcriptomics foundation models do not generalize well to perturbation tasks. PCA and scVI consistently outperform them on most tasks, with foundation models competitive only on batch effect reduction.",
+  "models_evaluated": [
+   "Geneformer",
+   "UCE",
+   "CellPLM",
+   "scGPT",
+   "scGPT finetuned"
+  ],
+  "model_ids": [
+   "P052",
+   "P023",
+   "P050",
+   "P044"
+  ],
+  "baselines": [
+   "PCA",
+   "scVI",
+   "Transfer scVI",
+   "Random labels"
+  ],
+  "task_categories": [
+   "batch_integration",
+   "perturbation_prediction",
+   "gene_function_or_embedding"
+  ],
+  "n_datasets": "3",
+  "code_url": "https://github.com/valence-labs/Tx-Evaluation"
+ },
+ {
+  "id": "V069",
+  "name": "Do Geometric Outliers Identify Important Genes in Single-Cell Foundation Models?",
+  "title": "Do Geometric Outliers Identify Important Genes in Single-Cell Foundation Models?",
+  "url": "https://psb.stanford.edu/psb-online/proceedings/psb27/whalley.pdf",
+  "year": 2027,
+  "venue": "PSB",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "A weight-only screen uses four geometric metrics to identify outliers in static gene embeddings from Geneformer, scGPT and scFoundation. It checks the results against ESM-2, matched input-deletion annotation tests on PBMC3k and Tabula Sapiens, and ClinVar association. An earlier version appeared on bioRxiv as “Glitch genes: embedding geometry predicts functional fragility in single-cell foundation models” (v1, 2026).",
+  "key_finding": "Models agreed only weakly on which genes were outliers. Deleting outliers caused no detectable excess annotation loss, and outlier status showed no detectable adjusted ClinVar association. Embedding geometry alone cannot establish a gene's downstream influence or disease relevance.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P045"
+  ],
+  "baselines": [
+   "Matched-control gene sets (200 draws, PBMC3k; 100 draws, Tabula Sapiens)",
+   "Simulated isotropic Gaussian and anisotropic null embedding matrices"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "gene_function_or_embedding",
+   "gene_programs_interpretability"
+  ],
+  "n_datasets": "2",
+  "code_url": "https://github.com/jpwhalley/matched-null-audit"
+ },
+ {
+  "id": "V074",
+  "name": "Inflammation-linked aging signals in frozen single-cell foundation models: donor-aware detection and robustness testing",
+  "title": "Inflammation-linked aging signals in frozen single-cell foundation models: donor-aware detection and robustness testing",
+  "url": "https://doi.org/10.1007/s10522-026-10471-8",
+  "year": 2026,
+  "venue": "Biogerontology",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "A nine-step donor-aware pipeline tests whether frozen scGPT and Geneformer encode chronological age and inflammation-linked aging programs. It uses five PBMC cohorts with about 2,000 donors and checks robustness by matching for composition.",
+  "key_finding": "Frozen scFMs encode age but do not predict it better than a 50-component gene-expression PCA in all five cohorts. Matching composition weakens their NF-κB/IFN-γ aging signal by a factor of about 3, though it still passes the test for 7 of 8 seeds.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer"
+  ],
+  "model_ids": [
+   "P044",
+   "P052"
+  ],
+  "baselines": [
+   "50-component PCA on gene expression",
+   "HVG-2000+log1p+logistic regression",
+   "SenMayo gene-set scores+LR",
+   "GenAge gene-set scores+LR",
+   "Horvath blood-clock proxy",
+   "within-stratum permutation null"
+  ],
+  "task_categories": [
+   "gene_programs_interpretability",
+   "age_prediction"
+  ],
+  "n_datasets": "5",
+  "code_url": "https://github.com/Biodyn-AI/longevity-mechinterp"
+ },
+ {
+  "id": "V075",
+  "name": "Residual-stream geometry of single-cell foundation models carries incremental gene-regulatory signal across tissues",
+  "title": "Residual-stream geometry of single-cell foundation models carries incremental gene-regulatory signal across tissues",
+  "url": "https://link.springer.com/article/10.1186/s12859-026-06538-5",
+  "year": 2026,
+  "venue": "BMC Bioinformatics",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "Across four Tabula Sapiens tissue contexts, the study tests whether the geometry of residual-stream gene vectors in scGPT and Geneformer helps predict TRRUST TF–target edges after accounting for expression confounds.",
+  "key_finding": "Residual stream geometry provides additional regulatory information for expression-based GRN inference. Absolute performance was modest (AUROC 0.60–0.69), and the signal collapsed under leave-both-out splits. Geneformer's advantage was largely a construction artifact.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer"
+  ],
+  "model_ids": [
+   "P044",
+   "P052"
+  ],
+  "baselines": [
+   "Baseline-only logistic regression on six confound features (mean expression, variance, detection frequency)",
+   "Pearson co-expression",
+   "GENIE3-style random-forest importance"
+  ],
+  "task_categories": [
+   "gene_function_or_embedding",
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "4",
+  "code_url": "https://github.com/Biodyn-AI/geometric-residual-stream"
+ },
+ {
+  "id": "V077",
+  "name": "Causal intervention validation of gene regulatory signals in scGPT",
+  "title": "Causal intervention validation of gene regulatory signals in scGPT",
+  "url": "https://doi.org/10.1016/j.jbi.2026.105080",
+  "year": 2026,
+  "venue": "Journal of Biomedical Informatics",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "The study compares token-level interventions in scGPT with twelve GRN baselines for alignment with curated TF–target edges. It also tests whether the interventions transfer to three CRISPR perturbation datasets.",
+  "key_finding": "Alignment between scGPT interventions and curated TF–target edges is stable in lung, fragile in kidney and absent in immune cells. The interventions capture a representational signal but do not predict causal responses to CRISPR perturbations (balanced AUROC ≈0.50).",
+  "models_evaluated": [
+   "scGPT"
+  ],
+  "model_ids": [
+   "P044"
+  ],
+  "baselines": [
+   "Pearson coexpression",
+   "Spearman coexpression",
+   "Partial correlation (GGM)",
+   "ARACNE",
+   "CLR",
+   "LASSO regression",
+   "Elastic net regression",
+   "GRNBoost2",
+   "GENIE3",
+   "NN-GRN (MLP)"
+  ],
+  "task_categories": [
+   "gene_regulatory_network",
+   "gene_programs_interpretability",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/Biodyn-AI/casual-intervention"
+ },
+ {
+  "id": "V078",
+  "name": "Partial-label metric ceilings for evaluating gene regulatory networks inferred from single-cell foundation models",
+  "title": "Partial-label metric ceilings for evaluating gene regulatory networks inferred from single-cell foundation models",
+  "url": "https://doi.org/10.1016/j.biosystems.2026.105864",
+  "year": 2026,
+  "venue": "Biosystems",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study reanalyzes GRN benchmark results for 15 methods, including six scGPT-derived probes. It compares the results with 5 curated references using ceilings derived from partial labels for observed F1 and AUPR.",
+  "key_finding": "scGPT probes rank highest but fall well below the observable ceiling. Only 3 of 39 rows score above the random baseline. Missing labels explain only part of the gap, so the results warrant narrower evaluation claims.",
+  "models_evaluated": [
+   "scGPT"
+  ],
+  "model_ids": [
+   "P044"
+  ],
+  "baselines": [
+   "GENIE3",
+   "GRNBoost2",
+   "SCENIC (GRNBoost2)",
+   "SCENIC (pruned)",
+   "PIDC (full)",
+   "PIDC (proxy)",
+   "Pearson correlation",
+   "Spearman correlation",
+   "random control"
+  ],
+  "task_categories": [
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "5",
+  "code_url": "https://github.com/Biodyn-AI/partial-label-ceilings"
+ },
+ {
+  "id": "V087",
+  "name": "SC-Arena",
+  "title": "SC-Arena: A Natural Language Benchmark for Single-Cell Reasoning with Knowledge-Augmented Evaluation",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html",
+  "year": 2026,
+  "venue": "ICLR",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "C2S-Scale",
+    "id": "P263"
+   },
+   {
+    "name": "scGenePT",
+    "id": ""
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Cell-o1",
+    "id": ""
+   }
+  ],
+  "kind": "benchmark_of_llm_or_agent",
+  "summary": "SC-Arena is a natural-language benchmark that uses knowledge-augmented LLM-as-judge scoring to evaluate general-purpose LLMs and LLMs specialized for single-cell data. Its five tasks cover cell type annotation, captioning, generation, perturbation prediction and scientific QA.",
+  "key_finding": "No model yet provides a reliable \"virtual cell.\" Models do well on captioning and scientific QA but poorly on cell type annotation and perturbation prediction, a gap the authors describe as \"fluent but not faithful.\" Specialization helps only on some tasks.",
+  "models_evaluated": [
+   "C2S-Scale",
+   "scGenePT",
+   "scGPT",
+   "Cell-o1"
+  ],
+  "model_ids": [
+   "P263",
+   "P044"
+  ],
+  "baselines": [],
+  "task_categories": [
+   "cell_type_annotation",
+   "perturbation_prediction",
+   "cell_generation",
+   "cell_captioning",
+   "question_answering_and_reasoning",
+   "text_conditioned_generation"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/SUAT-AIRI/SC-Arena"
+ },
+ {
+  "id": "V089",
+  "name": "Systematic evaluation of single-cell foundation model interpretability: attention-derived edge scores add no incremental value over gene-level features for perturbation-target prediction",
+  "title": "Systematic evaluation of single-cell foundation model interpretability: attention-derived edge scores add no incremental value over gene-level features for perturbation-target prediction",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13390336/",
+  "year": 2026,
+  "venue": "BMC Genomics",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer V2-316M",
+    "id": ""
+   },
+   {
+    "name": "Geneformer V1-10M",
+    "id": ""
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "Across 37 analyses covering four cell types and two perturbation modalities, the study tests whether edge scores derived from attention in scGPT and Geneformer recover GRNs and predict CRISPR perturbation targets.",
+  "key_finding": "For perturbation-target prediction, attention-derived edge scores added nothing beyond simple gene-level features (variance, mean expression, dropout). Attention did encode layer-specific regulatory structure, which Cell-State Stratified Interpretability (CSSI) used to improve recovery of curated GRNs.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer V2-316M",
+   "Geneformer V1-10M"
+  ],
+  "model_ids": [
+   "P044"
+  ],
+  "baselines": [
+   "Gene-level features (variance, mean expression, dropout rate)",
+   "Spearman correlation edge scores",
+   "Random head ablation",
+   "Random cluster labels (shuffled strata) as CSSI null control",
+   "Unstratified (pooled) attention-derived edge scores"
+  ],
+  "task_categories": [
+   "gene_regulatory_network",
+   "gene_programs_interpretability",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/Biodyn-AI/biomechinterp-framework"
+ },
+ {
+  "id": "V093",
+  "name": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+  "title": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+  "url": "https://www.nature.com/articles/s41592-026-03120-y",
+  "year": 2026,
+  "venue": "Nature Methods",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "Pretrained PCA",
+    "id": ""
+   },
+   {
+    "name": "scVI",
+    "id": ""
+   },
+   {
+    "name": "SSL",
+    "id": ""
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The authors pretrained 400 models (five architectures) on downsampled subsets of the 22.2-million-cell scTab corpus and ran 6,400 experiments on cell-type classification, batch integration and perturbation prediction.",
+  "key_finding": "Performance plateaus with pretraining sets that are a small fraction of current corpora, and more diverse pretraining data did not help. The authors report no clear data scaling laws for single-cell foundation models.",
+  "models_evaluated": [
+   "Pretrained PCA",
+   "scVI",
+   "SSL",
+   "Geneformer",
+   "SCimilarity"
+  ],
+  "model_ids": [
+   "P052",
+   "P040"
+  ],
+  "baselines": [
+   "Highly variable gene (HVG) embeddings with nearest-neighbor classifier",
+   "Top 50 principal components (PCA) embeddings with nearest-neighbor classifier",
+   "Regularized logistic regression on HVGs",
+   "No-change (identity) baseline for perturbation response prediction"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "4 per task",
+  "code_url": "https://github.com/microsoft/scFM-dataselection"
+ },
+ {
+  "id": "V095",
+  "name": "SCMBench",
+  "title": "SCMBench: benchmarking domain-specific and foundation models for single-cell multi-omics data integration",
+  "url": "https://www.nature.com/articles/s41467-026-72570-x",
+  "year": 2026,
+  "venue": "Nature Communications",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "SCMBench benchmarks 19 domain-specific methods and four foundation models on single-cell multi-omics (scRNA-seq/scATAC-seq) integration, using six real datasets and simulated batch-effect data.",
+  "key_finding": "Foundation models generally perform worse than domain-specific methods for multi-omics integration, especially in zero-shot settings. Fine-tuning or scVI adapters improve their performance. Foundation models perform well in some settings, including biomarker detection and trajectory preservation.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer",
+   "scFoundation",
+   "UCE"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P045",
+   "P023"
+  ],
+  "baselines": [
+   "GLUE",
+   "scJoint",
+   "scMDC",
+   "Seurat4",
+   "Seurat5",
+   "bindSC",
+   "LIGER",
+   "MOFA",
+   "Cobolt",
+   "Harmony"
+  ],
+  "task_categories": [
+   "batch_integration",
+   "multiomic_integration",
+   "trajectory_or_dynamics",
+   "biomarker_detection"
+  ],
+  "n_datasets": "6 real (3 paired, 2 unpaired, 1 triple-omics) plus 6 simulated batch-effect datasets",
+  "code_url": "https://github.com/ml4bio/SCMBench"
+ },
+ {
+  "id": "V097",
+  "name": "scCluBench",
+  "title": "scCluBench: Comprehensive Benchmarking of Clustering Algorithms for Single-Cell RNA Sequencing",
+  "url": "https://ojs.aaai.org/index.php/AAAI/article/view/37110",
+  "year": 2026,
+  "venue": "AAAI",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "GeneFormer",
+    "id": "P052"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "scCluBench compares 14 traditional, deep learning-based and graph-based clustering methods with three foundation models (scGPT, GeneFormer, GeneCompass) on 36 human and mouse scRNA-seq datasets. It also analyzes marker genes and cell type annotations.",
+  "key_finding": "Foundation models performed substantially worse than dedicated methods on clustering but consistently achieved higher accuracy and F1 on classification. The authors attribute this trade-off to the models' general-purpose design, which limits optimization for individual tasks.",
+  "models_evaluated": [
+   "scGPT",
+   "GeneFormer",
+   "GeneCompass"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P048"
+  ],
+  "baselines": [
+   "SC3",
+   "Louvain",
+   "Leiden",
+   "DEC",
+   "scDeepCluster",
+   "DESC",
+   "scMAE",
+   "scNAME",
+   "scDSC",
+   "scCDCG"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "cell_clustering"
+  ],
+  "n_datasets": "36",
+  "code_url": "https://github.com/XPgogogo/scCluBench"
+ },
+ {
+  "id": "V099",
+  "name": "scEval",
+  "title": "scEval: Evaluating the Utilities of Foundation Models in Single-Cell Data Analysis",
+  "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+  "year": 2026,
+  "venue": "Advanced Science",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "CellLM",
+    "id": "P096"
+   },
+   {
+    "name": "tGPT",
+    "id": "P054"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "CellFM",
+    "id": "P038"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "scEval tests eleven open-source single-cell foundation models on 8 tasks using 29 datasets. Tasks include batch correction, annotation, perturbation prediction, imputation and simulation. It also examines scaling and stability.",
+  "key_finding": "Single-cell FM performance varied by task. FMs did not outperform task-specific methods for batch correction, multi-omic integration or simulation. Fine-tuned FMs such as scGPT, CellPLM and Geneformer performed well on cell-type annotation.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer",
+   "scBERT",
+   "CellLM",
+   "tGPT",
+   "SCimilarity",
+   "CellPLM",
+   "UCE",
+   "scFoundation",
+   "CellFM",
+   "GeneCompass"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P057",
+   "P096",
+   "P054",
+   "P040",
+   "P050",
+   "P023",
+   "P045",
+   "P038",
+   "P048"
+  ],
+  "baselines": [
+   "Harmony",
+   "ResPAN",
+   "scVI",
+   "scGLUE",
+   "scJoint",
+   "TOSICA",
+   "GEARS",
+   "Tangram",
+   "scDesign3",
+   "Splatter"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "multiomic_integration",
+   "expression_imputation",
+   "gene_function_or_embedding",
+   "gene_regulatory_network",
+   "spatial_analysis",
+   "perturbation_prediction",
+   "cell_generation",
+   "cross_species_annotation_integration"
+  ],
+  "n_datasets": "29",
+  "code_url": "https://github.com/HelloWorldLTY/scEval"
+ },
+ {
+  "id": "V101",
+  "name": "Limitations of cell embedding metrics assessed using drifting islands",
+  "title": "Limitations of cell embedding metrics assessed using drifting islands",
+  "url": "https://www.nature.com/articles/s41587-025-02702-z",
+  "year": 2025,
+  "venue": "Nature Biotechnology",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "A comparison of Islander, a supervised three-layer perceptron, with 13 baselines, including Geneformer and scGPT, shows the limits of scIB-style embedding metrics. The study uses 11 human cell atlases and proposes the scGraph metric.",
+  "key_finding": "Islander, trained directly on cell-type labels, outperforms all baselines, including Geneformer and scGPT, on 12 scIB metrics. It also distorts biological structure (\"drifting islands\"). The authors propose scGraph to flag these distortions.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT"
+  ],
+  "model_ids": [
+   "P052",
+   "P044"
+  ],
+  "baselines": [
+   "PCA",
+   "UMAP",
+   "Harmony",
+   "Scanorama",
+   "BBKNN",
+   "fastMNN",
+   "scVI",
+   "scANVI",
+   "scGen",
+   "scPoli"
+  ],
+  "task_categories": [
+   "batch_integration"
+  ],
+  "n_datasets": "11",
+  "code_url": "https://github.com/Genentech/Islander"
+ },
+ {
+  "id": "V107",
+  "name": "Biology-driven insights into the power of single-cell foundation models",
+  "title": "Biology-driven insights into the power of single-cell foundation models",
+  "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+  "year": 2025,
+  "venue": "Genome Biology",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "LangCell",
+    "id": "P234"
+   },
+   {
+    "name": "scCello",
+    "id": "P042"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark tests zero-shot gene and cell embeddings from six scFMs on gene function, batch integration and cell type annotation (five datasets), cancer cell identification (10 datasets) and drug sensitivity (four drugs).",
+  "key_finding": "scFMs produce informative zero-shot representations but do not consistently outperform simpler baselines. scFoundation and UCE rank highest overall. No model excels in every setting, so model choice should depend on the dataset and task.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT",
+   "UCE",
+   "scFoundation",
+   "LangCell",
+   "scCello"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P023",
+   "P045",
+   "P234",
+   "P042"
+  ],
+  "baselines": [
+   "HVG",
+   "scVI",
+   "Harmony",
+   "Seurat v5",
+   "Logistic regression",
+   "Cancer-Finder",
+   "SCAD"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "gene_function_or_embedding",
+   "gene_regulatory_network",
+   "drug_response",
+   "other",
+   "malignant_or_disease_cell_identification"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/wujialu/scFM-Bench/"
+ },
+ {
+  "id": "V108",
+  "name": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+  "title": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+  "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03574-x",
+  "year": 2025,
+  "venue": "Genome Biology",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study compares Geneformer and scGPT with HVG, scVI and Harmony in a zero-shot evaluation on five human tissue datasets. It assesses cell embedding quality by cell type separation and tests batch integration and gene expression reconstruction.",
+  "key_finding": "In zero-shot settings, both models struggle with batch effects and neither consistently outperforms simpler baselines (HVG, scVI, Harmony) in its current form. Their original papers reported strong performance after fine-tuning.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT"
+  ],
+  "model_ids": [
+   "P052",
+   "P044"
+  ],
+  "baselines": [
+   "HVG (2000 highly variable genes)",
+   "scVI",
+   "Harmony"
+  ],
+  "task_categories": [
+   "cell_clustering",
+   "batch_integration",
+   "expression_imputation"
+  ],
+  "n_datasets": "5",
+  "code_url": "https://github.com/microsoft/zero-shot-scfoundation"
+ },
+ {
+  "id": "V109",
+  "name": "scDrugMap",
+  "title": "scDrugMap: benchmarking large foundation models for drug response prediction",
+  "url": "https://www.nature.com/articles/s41467-025-67481-2",
+  "year": 2025,
+  "venue": "Nature Communications",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "tGPT",
+    "id": "P054"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "CellLM",
+    "id": "P096"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "The benchmark tests eight single-cell foundation models and two general language models on cell-level drug response prediction using layer-freezing and LoRA fine-tuning. It uses 36 primary and 17 validation scRNA-seq datasets.",
+  "key_finding": "Fine-tuned scFoundation performed best on pooled data. Fine-tuning generally outperformed freezing layers. Models generally performed worse across datasets than on pooled data, with fine-tuned UCE strongest across datasets. GPT4o-mini performed near or below baseline.",
+  "models_evaluated": [
+   "tGPT",
+   "scBERT",
+   "Geneformer",
+   "CellLM",
+   "scFoundation",
+   "scGPT",
+   "CellPLM",
+   "UCE"
+  ],
+  "model_ids": [
+   "P054",
+   "P057",
+   "P052",
+   "P096",
+   "P045",
+   "P044",
+   "P050",
+   "P023"
+  ],
+  "baselines": [],
+  "task_categories": [
+   "drug_response"
+  ],
+  "n_datasets": "36 primary (plus 17 validation)",
+  "code_url": "https://github.com/QSong-github/scDrugMap"
+ },
+ {
+  "id": "V110",
+  "name": "A Systematic Evaluation of Single-Cell Foundation Models on Cell-Type Classification Task",
+  "title": "A Systematic Evaluation of Single-Cell Foundation Models on Cell-Type Classification Task",
+  "url": "https://dl.acm.org/doi/10.1145/3701551.3708811",
+  "year": 2025,
+  "venue": "WSDM",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark tests scGPT, Geneformer and scFoundation on cell-type classification using three datasets (myeloid, human pancreas, multiple sclerosis). It covers standard fine-tuning, out-of-distribution and few-shot settings.",
+  "key_finding": "scFoundation consistently performs best, while Geneformer performs poorly, sometimes worse than the baselines. A good foundation model generalizes well when fine-tuned on out-of-distribution data. The baselines cannot do this.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P045"
+  ],
+  "baselines": [
+   "Logistic Regression",
+   "XGBoost"
+  ],
+  "task_categories": [
+   "cell_type_annotation"
+  ],
+  "n_datasets": "3",
+  "code_url": ""
+ },
+ {
+  "id": "V114",
+  "name": "BioLLM",
+  "title": "BioLLM: A standardized framework for integrating and benchmarking single-cell foundation models",
+  "url": "https://www.sciencedirect.com/science/article/pii/S2666389925001746",
+  "year": 2024,
+  "venue": "Patterns",
+  "peer_reviewed": true,
+  "evaluated": [
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "BioLLM provides a common framework for testing scBERT, Geneformer, scGPT and scFoundation on cell embedding and batch-effect removal, GRN analysis, cell-type annotation (13 datasets) and cancer drug response prediction.",
+  "key_finding": "scGPT performed well across all downstream tasks in both zero-shot and fine-tuning settings but struggled with batch effects. Geneformer and scFoundation performed well on gene-level tasks, and models with more parameters performed better.",
+  "models_evaluated": [
+   "scBERT",
+   "Geneformer",
+   "scGPT",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P057",
+   "P052",
+   "P044",
+   "P045"
+  ],
+  "baselines": [
+   "singleR",
+   "celltypist",
+   "scANVI",
+   "DeepCDR"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "gene_regulatory_network",
+   "drug_response"
+  ],
+  "n_datasets": "13 (cell-type annotation only)",
+  "code_url": "https://github.com/BGIResearch/BioLLM"
+ },
+ {
+  "id": "V120",
+  "name": "Where single-cell foundation models help: a benchmark of annotation, perturbation and regulatory inference against simple baselines",
+  "title": "Where single-cell foundation models help: a benchmark of annotation, perturbation and regulatory inference against simple baselines",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.03.763968v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer V1",
+    "id": ""
+   },
+   {
+    "name": "Geneformer V2",
+    "id": "P028"
+   },
+   {
+    "name": "Nicheformer",
+    "id": "P148"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares five single-cell foundation models with simple baselines matched to each task. It tests zero-shot annotation, in silico perturbation and GRN inference on data ranging from K562 Perturb-seq to brain organoids and lung cancer biopsies.",
+  "key_finding": "FMs helped mainly with cross-species label transfer and prediction of perturbation direction. Within a species, they matched PCA. Knockout predictions mostly tracked target expression. No model predicted isogenic organoid knockout effects beyond negative contrasts.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer V1",
+   "Geneformer V2",
+   "Nicheformer",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P044",
+   "P028",
+   "P148",
+   "P045"
+  ],
+  "baselines": [
+   "PCA on 2,000 highly variable genes with kNN",
+   "z-scored highly variable genes",
+   "CellTypist",
+   "CellOracle",
+   "GEARS",
+   "CPA",
+   "STATE",
+   "training-mean baseline",
+   "additive baseline",
+   "Pearson co-expression"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "perturbation_prediction",
+   "gene_regulatory_network",
+   "cross_species_annotation_integration"
+  ],
+  "n_datasets": "",
+  "code_url": "https://www.bioinfotiget.it/gitlab/custom/fm-benchmark"
+ },
+ {
+  "id": "V122",
+  "name": "Attribution-based diagnostics for single-cell foundation models",
+  "title": "Attribution-based diagnostics for single-cell foundation models",
+  "url": "https://arxiv.org/abs/2611.02335",
+  "year": 2026,
+  "venue": "arXiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Cell2Sentence (C2S; Pythia-410M, Pythia-1B, Gemma2-2B)",
+    "id": "P235"
+   },
+   {
+    "name": "scGPT (blood, brain, whole-human)",
+    "id": "P044"
+   },
+   {
+    "name": "scGPT+STATE",
+    "id": ""
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "The study applies post-hoc LRP attribution to Cell2Sentence and scGPT cell-type probes on two CELLxGENE benchmarks. It also applies LRP to scGPT+STATE perturbation prediction on a synthetic regulatory dataset.",
+  "key_finding": "Attribution showed how models used marker genes, how interactions depended on context, how learning progressed and which patterns correlated with prediction quality. Standard metrics missed these details. The conclusions depend strongly on the biological reference, baseline and null model.",
+  "models_evaluated": [
+   "Cell2Sentence (C2S; Pythia-410M, Pythia-1B, Gemma2-2B)",
+   "scGPT (blood, brain, whole-human)",
+   "scGPT+STATE"
+  ],
+  "model_ids": [
+   "P235",
+   "P044"
+  ],
+  "baselines": [
+   "Gene-expression value ranking (model-free baseline)",
+   "Empirical DE",
+   "Predicted DE",
+   "Perturbation-input ablation",
+   "Gene masking",
+   "Random-weight models",
+   "Degree-preserving randomized GRNs",
+   "Random targets and perturbation permutation controls"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "perturbation_prediction",
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "2 real benchmarks (blood, brain) plus 1 synthetic perturbation dataset",
+  "code_url": ""
+ },
+ {
+  "id": "V123",
+  "name": "Single-cell foundation models transfer across deep evolutionary distances",
+  "title": "Single-cell foundation models transfer across deep evolutionary distances",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.10.28.762457v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The study compares zero-shot embeddings from Geneformer, scGPT and UCE with PCA and scVI on developmental atlases of Dictyostelium discoideum and C. elegans. It scores how well each method recovers pseudotime and preserves curated annotations.",
+  "key_finding": "Foundation models produced informative zero-shot cell embeddings across more than a billion years of evolution. UCE, which encodes genes by protein sequence, used about 97% of genes and performed most consistently. Strong preprocessed PCA baselines sometimes matched or outperformed it.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT",
+   "UCE"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P023"
+  ],
+  "baselines": [
+   "PCA",
+   "scVI"
+  ],
+  "task_categories": [
+   "trajectory_or_dynamics",
+   "cell_type_annotation",
+   "cell_clustering"
+  ],
+  "n_datasets": "2",
+  "code_url": "https://github.com/lenatr99/crossspecies-benchmark"
+ },
+ {
+  "id": "V125",
+  "name": "Prediction transfer does not imply reliability transfer in single-cell foundation models",
+  "title": "Prediction transfer does not imply reliability transfer in single-cell foundation models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.10.21.760716v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "C2S",
+    "id": "P235"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study uses SHAP-based reliability-attribution fingerprints to test whether reliability estimates for perturbation predictions transfer across ten model–dataset pairings. The pairings draw on scGPT, C2S, GEARS, CPA and nonctrl-mean and on Adamson, Norman and Jurkat data.",
+  "key_finding": "Across ten model-dataset combinations, reliability transfer varied substantially by source-target pair. Predictive performance alone could not explain which pairs transferred reliability. Even when predictions transferred successfully, reliability did not always transfer with them.",
+  "models_evaluated": [
+   "scGPT",
+   "C2S"
+  ],
+  "model_ids": [
+   "P044",
+   "P235"
+  ],
+  "baselines": [
+   "GEARS",
+   "CPA",
+   "nonctrl-mean"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "other"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/ads303/scPerturbTrust"
+ },
+ {
+  "id": "V126",
+  "name": "Beyond the Final Layer",
+  "title": "Beyond the Final Layer: Evaluating Single-Cell Foundation Model Representations for Molecular Prediction",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.10.05.756880v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "The study uses Geneformer, scBERT, scGPT and scFoundation as frozen feature extractors. It probes every layer for cell-type prediction on four cell-type datasets and perturbation-response prediction on three perturbation datasets.",
+  "key_finding": "Testing only the final layer misses differences between layers. Intermediate layers significantly improved cell-type accuracy for scGPT and scBERT and matched final-layer accuracy for Geneformer and scFoundation. On perturbation tasks, layer 1 was competitive without being consistently superior.",
+  "models_evaluated": [
+   "Geneformer",
+   "scBERT",
+   "scGPT",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P052",
+   "P057",
+   "P044",
+   "P045"
+  ],
+  "baselines": [],
+  "task_categories": [
+   "cell_type_annotation",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "7 (4 cell-type + 3 perturbation)",
+  "code_url": "https://github.com/mccwen/scFM-layer-evaluation"
+ },
+ {
+  "id": "V127",
+  "name": "Benchmarking single-cell foundation models reveals an advantage in the low-data regime for cell-type and disease-state prediction",
+  "title": "Benchmarking single-cell foundation models reveals an advantage in the low-data regime for cell-type and disease-state prediction",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.10.12.758421v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scVI",
+    "id": ""
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "TranscriptFormer-Sapiens",
+    "id": ""
+   },
+   {
+    "name": "BMFM-RNA",
+    "id": ""
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "Using logistic regression, the benchmark compares zero-shot embeddings from four single-cell foundation models with classical representations on 868 disease-prediction tasks (82 datasets) and 65 cell-type datasets from CELLxGENE.",
+  "key_finding": "With the full data, log-normalized counts outperformed the best model (TranscriptFormer-Sapiens) for cell type prediction and matched it for disease prediction. With few labeled cells, up to about 10^2 samples per class, TranscriptFormer-Sapiens significantly outperformed the baseline.",
+  "models_evaluated": [
+   "scVI",
+   "Geneformer",
+   "TranscriptFormer-Sapiens",
+   "BMFM-RNA"
+  ],
+  "model_ids": [
+   "P052"
+  ],
+  "baselines": [
+   "Raw log-normalized counts (Raw log-norm)",
+   "PCA-50",
+   "random projection (random proj50)"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "clinical_or_disease_prediction",
+   "malignant_or_disease_cell_identification"
+  ],
+  "n_datasets": "82 disease-prediction datasets (868 tasks); 65 cell-type datasets",
+  "code_url": "https://github.com/mmdanziger/tfm-embed-predict"
+ },
+ {
+  "id": "V128",
+  "name": "Slide-level batch structure limits histology-guided supervision of transcriptomic foundation models",
+  "title": "Slide-level batch structure limits histology-guided supervision of transcriptomic foundation models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.09.30.755585v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer V2",
+    "id": "P028"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "CancerFoundation",
+    "id": "P094"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study tests whether H&E histology supervision during training improves frozen Geneformer V2, scGPT and CancerFoundation embeddings for transferring annotations across donors. It uses Visium spatial data from two held-out cohorts (USZ, TuPro) for evaluation.",
+  "key_finding": "Across three models, histology-guided supervision gave no consistent aggregate gain in cross-donor transfer, though histology alone transferred better. Slide identity dominated the low-dimensional embeddings. Histology guidance reduced the accuracy of predictions for held-out genes.",
+  "models_evaluated": [
+   "Geneformer V2",
+   "scGPT",
+   "CancerFoundation"
+  ],
+  "model_ids": [
+   "P028",
+   "P044",
+   "P094"
+  ],
+  "baselines": [
+   "HVG + PCA on raw counts",
+   "PCA on foundation-model gene-expression embeddings (gene-only, 128 components)",
+   "Morphology-only PCA reference (H&E read at inference)",
+   "Majority-class baseline",
+   "CDANN control variant",
+   "Harmony",
+   "ComBat"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "spatial_analysis",
+   "batch_integration"
+  ],
+  "n_datasets": "2",
+  "code_url": "https://github.com/ratschlab/vision-guided-transcriptomics-fm-2026"
+ },
+ {
+  "id": "V130",
+  "name": "When Do Biological Reasoning Models Use Their Biological Inputs?",
+  "title": "When Do Biological Reasoning Models Use Their Biological Inputs?",
+  "url": "https://arxiv.org/abs/2610.00898",
+  "year": 2026,
+  "venue": "arXiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "BioReason",
+    "id": ""
+   },
+   {
+    "name": "ChatNT",
+    "id": ""
+   },
+   {
+    "name": "BioReason-Pro",
+    "id": ""
+   },
+   {
+    "name": "Prot2Text-V2",
+    "id": ""
+   },
+   {
+    "name": "Cell2Sentence-Scale (C2S-Scale 2B and 27B)",
+    "id": "P263"
+   },
+   {
+    "name": "CellWhisperer",
+    "id": "P230"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study tests whether six biological reasoning models use their DNA, protein or single-cell inputs. It examines input perturbations, conflicting evidence, linear probes and reasoning traces.",
+  "key_finding": "Current post-training methods do not guarantee that foundation model representations contribute to task performance. Evo2 and ESM3 add little to BioReason and BioReason-Pro. Single-cell inputs contribute to CellWhisperer and to C2S-Scale (via DEGs).",
+  "models_evaluated": [
+   "BioReason",
+   "ChatNT",
+   "BioReason-Pro",
+   "Prot2Text-V2",
+   "Cell2Sentence-Scale (C2S-Scale 2B and 27B)",
+   "CellWhisperer"
+  ],
+  "model_ids": [
+   "P263",
+   "P230"
+  ],
+  "baselines": [
+   "majority-vote lookup",
+   "linear probe",
+   "text-only predictor"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "other",
+   "question_answering_and_reasoning"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/mims-harvard/bio-mirage"
+ },
+ {
+  "id": "V133",
+  "name": "Benchmarking single-cell foundation models for aging biology",
+  "title": "Benchmarking single-cell foundation models for aging biology",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.09.21.753191v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "scPRINT",
+    "id": "P037"
+   },
+   {
+    "name": "scLong",
+    "id": "P026"
+   },
+   {
+    "name": "TranscriptFormer",
+    "id": "P035"
+   },
+   {
+    "name": "CellFM",
+    "id": "P038"
+   },
+   {
+    "name": "scCello",
+    "id": "P042"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "Using over 2.5 million cells, the benchmark compares ten general-purpose scFMs, three models specific to aging or senescence, and conventional baselines. Five tasks cover age prediction, the age–pseudotime relationship, disease-related age shifts, senescent-cell identification and TF–target recovery.",
+  "key_finding": "No single scFM performed best across tasks. Geneformer led the scFMs on age prediction, but 2,000 HVGs scored higher. SCimilarity was best at identifying senescent cells, and scGPT was best at recovering TF–target relationships.",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer",
+   "scFoundation",
+   "UCE",
+   "scPRINT",
+   "scLong",
+   "TranscriptFormer",
+   "CellFM",
+   "scCello",
+   "SCimilarity"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P045",
+   "P023",
+   "P037",
+   "P026",
+   "P035",
+   "P038",
+   "P042",
+   "P040"
+  ],
+  "baselines": [
+   "scVI",
+   "2,000 highly variable genes (HVGs)",
+   "50 principal components (PCs)",
+   "SCENIC",
+   "scAgeClock",
+   "DeepScence",
+   "SenCID"
+  ],
+  "task_categories": [
+   "trajectory_or_dynamics",
+   "gene_regulatory_network",
+   "age_prediction",
+   "cross_species_annotation_integration"
+  ],
+  "n_datasets": "",
+  "code_url": ""
+ },
+ {
+  "id": "V134",
+  "name": "Rethinking Class Imbalance for Single-Cell Foundation Models: A Systematic Benchmark Across Architectures and Long-Tail Loss Functions",
+  "title": "Rethinking Class Imbalance for Single-Cell Foundation Models: A Systematic Benchmark Across Architectures and Long-Tail Loss Functions",
+  "url": "https://arxiv.org/abs/2609.23325",
+  "year": 2026,
+  "venue": "arXiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "In 162 controlled training runs, the benchmark tests six long-tail loss functions for imbalanced cell-type annotation. It evaluates scGPT, scBERT and Geneformer on three datasets (Multiple Sclerosis, Zheng68K, human Pancreas).",
+  "key_finding": "High aggregate accuracy hides failures on rare classes. Class-balanced loss and LDAM perform most consistently across all nine settings, but every loss misses some of the same rare classes. The benefit of reweighting tracks the absolute number of training examples in each class.",
+  "models_evaluated": [
+   "scGPT",
+   "scBERT",
+   "Geneformer"
+  ],
+  "model_ids": [
+   "P044",
+   "P057",
+   "P052"
+  ],
+  "baselines": [
+   "distance-weighted 5-nearest-neighbor classifier",
+   "class-balanced random forest"
+  ],
+  "task_categories": [
+   "cell_type_annotation"
+  ],
+  "n_datasets": "3",
+  "code_url": "https://github.com/jz890/sc-imbalance"
+ },
+ {
+  "id": "V137",
+  "name": "Dataset structure outweighs method choice in single-cell cell-type annotation",
+  "title": "Dataset structure outweighs method choice in single-cell cell-type annotation",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.28.747622v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "Geneformer V2",
+    "id": "P028"
+   },
+   {
+    "name": "C2S",
+    "id": "P235"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "Across five phases, the benchmark uses Cohen's κ to score 63 cell-type annotation tools on 27 simulated and nine real datasets. The tools span seven paradigms and include five fine-tuned foundation models.",
+  "key_finding": "Dataset structure, measured by kNN purity, explains most of the variance in accuracy and matters more than tool choice. Fine-tuned foundation models (mean κ 0.759) matched the strongest conventional baselines but did not generally outperform them.",
+  "models_evaluated": [
+   "scBERT",
+   "scGPT",
+   "scFoundation",
+   "Geneformer V2",
+   "C2S"
+  ],
+  "model_ids": [
+   "P057",
+   "P044",
+   "P045",
+   "P028",
+   "P235"
+  ],
+  "baselines": [
+   "Seurat label transfer (PCA-anchor)",
+   "SingleR",
+   "scmap",
+   "singleCellNet",
+   "scBalance",
+   "scArches",
+   "scANVI",
+   "scType",
+   "SCINA",
+   "mLLMCelltype"
+  ],
+  "task_categories": [
+   "cell_type_annotation"
+  ],
+  "n_datasets": "9 real within-platform datasets (plus 27 simulated datasets)",
+  "code_url": "https://github.com/owardhana/scRNA-Annotation-Benchmarking-Runbook"
+ },
+ {
+  "id": "V140",
+  "name": "Benchmarking single-cell foundation models in a zero-shot setting",
+  "title": "Benchmarking single-cell foundation models in a zero-shot setting",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.03.739553v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "Transcriptformer",
+    "id": "P035"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares four single-cell foundation models with conventional baselines in a zero-shot evaluation on nine public datasets. Tasks cover cell type annotation, human integration, cross-species integration and protein expression prediction.",
+  "key_finding": "Foundation model embeddings did not consistently outperform traditional approaches. Baselines led on cell type annotation, scVI led on integration, and foundation models did better at predicting protein expression. Task-specific methods therefore remain necessary for some tasks.",
+  "models_evaluated": [
+   "scGPT",
+   "SCimilarity",
+   "UCE",
+   "Transcriptformer"
+  ],
+  "model_ids": [
+   "P044",
+   "P040",
+   "P023",
+   "P035"
+  ],
+  "baselines": [
+   "Logistic Regression on normalized HVG expression",
+   "K-Nearest Neighbors on normalized HVG expression",
+   "scVI",
+   "Linear Regression on normalized HVG expression"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "multiomic_translation_or_imputation",
+   "cross_species_annotation_integration"
+  ],
+  "n_datasets": "9",
+  "code_url": "https://github.com/somaiaahmed/Benchmarking-Single-Cell-Foundation-Models-in-Zero-Shot-Setting"
+ },
+ {
+  "id": "V143",
+  "name": "When Simpler Models Win",
+  "title": "When Simpler Models Win: A Calibration Benchmark of scGPT for Cell-Type Annotation",
+  "url": "https://www.researchsquare.com/article/rs-10152510/v1",
+  "year": 2026,
+  "venue": "Research Square",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The benchmark compares the calibration and accuracy of frozen and fine-tuned scGPT with classical ML baselines for cell-type annotation across six public single-cell atlases (1.3 million cells). It also analyzes the GRN in TNBC.",
+  "key_finding": "Matched-gene Logistic Regression, a classical ML method, matched or exceeded the accuracy of every frozen scGPT pipeline and of scGPT fine-tuned on TNBC. scGPT-embedding+LogReg was substantially miscalibrated. The authors argue that benchmarks should require calibration.",
+  "models_evaluated": [
+   "scGPT"
+  ],
+  "model_ids": [
+   "P044"
+  ],
+  "baselines": [
+   "Logistic Regression",
+   "XGBoost",
+   "Random Forest",
+   "Logistic Regression (vocabulary-matched genes)",
+   "XGBoost (vocabulary-matched genes)",
+   "Random Forest (vocabulary-matched genes)"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "6",
+  "code_url": "https://github.com/alirezakhosravii/scGPTvsClassical"
+ },
+ {
+  "id": "V144",
+  "name": "Harmonised benchmarking of foundation models for single-cell and spatial transcriptomics reveals context-dependent generalisation",
+  "title": "Harmonised benchmarking of foundation models for single-cell and spatial transcriptomics reveals context-dependent generalisation",
+  "url": "https://arxiv.org/abs/2607.17227",
+  "year": 2026,
+  "venue": "arXiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Nicheformer",
+    "id": "P148"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "scGPT-spatial",
+    "id": "P194"
+   },
+   {
+    "name": "GenePT",
+    "id": "P233"
+   },
+   {
+    "name": "scELMo",
+    "id": "P232"
+   },
+   {
+    "name": "Novae",
+    "id": "P149"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "A common framework compares six single-cell and spatial foundation models across scRNA-seq, spatial and Perturb-seq datasets. It evaluates clustering both zero-shot and after continual pretraining, along with supervised annotation, marker-gene concordance and perturbation prediction.",
+  "key_finding": "No model ranked first across tasks. Rankings changed with modality, preprocessing, tokenization, biological prior, domain shift and metric choice. A foundation model's ability to generalize depends on these conditions, and scale alone does not ensure it.",
+  "models_evaluated": [
+   "Nicheformer",
+   "CellPLM",
+   "scGPT-spatial",
+   "GenePT",
+   "scELMo",
+   "Novae"
+  ],
+  "model_ids": [
+   "P148",
+   "P050",
+   "P194",
+   "P233",
+   "P232",
+   "P149"
+  ],
+  "baselines": [],
+  "task_categories": [
+   "cell_type_annotation",
+   "spatial_analysis",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/iced-soda/FM-benchmark"
+ },
+ {
+  "id": "V150",
+  "name": "Benchmarking Static Gene Regulatory Network Reconstruction and Dynamic Transition Probing in Single-Cell Foundation Models",
+  "title": "Benchmarking Static Gene Regulatory Network Reconstruction and Dynamic Transition Probing in Single-Cell Foundation Models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.05.17.725083v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "LangCell",
+    "id": "P234"
+   },
+   {
+    "name": "scCello",
+    "id": "P042"
+   },
+   {
+    "name": "scPRINT",
+    "id": "P037"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares six single-cell foundation models and three classical baselines on gene regulatory network reconstruction using six datasets and four reference networks. It also introduces dynamic transition probing to study transitions from early to late cell states.",
+  "key_finding": "In zero-shot settings, scGPT token-embedding similarity outperforms classical baselines on STRING and ChIP-seq references. scFoundation performs best in dynamic probing. The best extraction strategy depends on the model's architecture and pretraining design.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation",
+   "Geneformer",
+   "LangCell",
+   "scCello",
+   "scPRINT"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P052",
+   "P234",
+   "P042",
+   "P037"
+  ],
+  "baselines": [
+   "GENIE3",
+   "DeepSEM",
+   "GRNBoost"
+  ],
+  "task_categories": [
+   "gene_regulatory_network",
+   "trajectory_or_dynamics"
+  ],
+  "n_datasets": "6",
+  "code_url": ""
+ },
+ {
+  "id": "V158",
+  "name": "Discovery of a Hematopoietic Manifold in scGPT Yields a Method for Extracting Performant Algorithms from Biological Foundation Model Internals",
+  "title": "Discovery of a Hematopoietic Manifold in scGPT Yields a Method for Extracting Performant Algorithms from Biological Foundation Model Internals",
+  "url": "https://arxiv.org/abs/2603.10261",
+  "year": 2026,
+  "venue": "arXiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "The study extracts a hematopoietic manifold from scGPT attention weights. It tests the extracted algorithm on pseudotime ordering and subtype classification using panels derived from Tabula Sapiens and 88 splits that hold out donors.",
+  "key_finding": "scGPT internally encodes a compact (~8–10-dimensional) hematopoietic manifold. A three-stage extraction yields a small head that beats scVI, Palantir, DPT and others on pseudotime ordering, and beats a frozen-embedding MLP on 6/8 endpoints with ~1,000× fewer parameters.",
+  "models_evaluated": [
+   "scGPT"
+  ],
+  "model_ids": [
+   "P044"
+  ],
+  "baselines": [
+   "scVI",
+   "Palantir",
+   "Scanpy-DPT",
+   "CellTypist",
+   "PCA",
+   "SVD",
+   "raw expression",
+   "direct raw-expression MLP"
+  ],
+  "task_categories": [
+   "trajectory_or_dynamics",
+   "cell_type_annotation",
+   "other"
+  ],
+  "n_datasets": "",
+  "code_url": ""
+ },
+ {
+  "id": "V165",
+  "name": "VCBench",
+  "title": "VCBench: A Multi-Dimensional Benchmark for Single-Cell Foundation Models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.06.18.733146v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "TranscriptFormer",
+    "id": "P035"
+   },
+   {
+    "name": "Arc State",
+    "id": ""
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "VCBench compares five single-cell foundation models with preregistered linear and nearest-neighbor baselines. It tests five aspects of virtual-cell modeling, covering perturbation, cross-species transfer, GRN inference, cross-modal prediction and temporal ordering.",
+  "key_finding": "Simple baselines match or outperform every foundation model on four of the five scored dimensions. Only TranscriptFormer outperforms the baselines on RNA-to-protein prediction. No model reaches Level 3.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT",
+   "UCE",
+   "TranscriptFormer",
+   "Arc State"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P023",
+   "P035"
+  ],
+  "baselines": [
+   "Additive baseline",
+   "Mean baseline",
+   "No-change baseline",
+   "PCA+kNN",
+   "Co-expression",
+   "Degree-null",
+   "pySCENIC",
+   "scLinear",
+   "Mean celltype",
+   "PCA+DPT"
+  ],
+  "task_categories": [
+   "perturbation_prediction",
+   "gene_regulatory_network",
+   "multiomic_translation_or_imputation",
+   "trajectory_or_dynamics",
+   "cross_species_annotation_integration"
+  ],
+  "n_datasets": "",
+  "code_url": "github.com/AppliedScientific/VCBench"
+ },
+ {
+  "id": "V167",
+  "name": "Evaluating the ability of spatial transcriptomics foundation models to learn multi-scale spatial variation",
+  "title": "Evaluating the ability of spatial transcriptomics foundation models to learn multi-scale spatial variation",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.01.742217v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Novae",
+    "id": "P149"
+   },
+   {
+    "name": "Nicheformer",
+    "id": "P148"
+   },
+   {
+    "name": "scGPT-Spatial",
+    "id": "P194"
+   },
+   {
+    "name": "SpatialFusion",
+    "id": "P189"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "The study introduces SAFFRON, a Matryoshka sparse-autoencoder framework. It tests whether six spatial and single-cell foundation models capture spatial gradients and variation in the local microenvironment across nine spatial transcriptomics datasets.",
+  "key_finding": "Only Novae learned global spatial gradients better than naive baselines. No spatial foundation model outperformed baselines on patterns associated with the local microenvironment. Current models do not systematically learn spatial variation across scales.",
+  "models_evaluated": [
+   "Novae",
+   "Nicheformer",
+   "scGPT-Spatial",
+   "SpatialFusion",
+   "Geneformer",
+   "scGPT"
+  ],
+  "model_ids": [
+   "P149",
+   "P148",
+   "P194",
+   "P189",
+   "P052",
+   "P044"
+  ],
+  "baselines": [
+   "PCA",
+   "SAFFRON SAE applied directly to the gene expression matrix (Gene SAE)"
+  ],
+  "task_categories": [
+   "spatial_analysis",
+   "other"
+  ],
+  "n_datasets": "9",
+  "code_url": "https://github.com/chitra-lab/SAFFRON"
+ },
+ {
+  "id": "V168",
+  "name": "Robustness to nuisance perturbations enables unsupervised evaluation of single-cell foundation models",
+  "title": "Robustness to nuisance perturbations enables unsupervised evaluation of single-cell foundation models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.08.22.746357v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "scConcept",
+    "id": "P091"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "Across 39 datasets, a label-free framework measures how well five scFMs and a PCA baseline preserve neighborhood structure under nuisance perturbations (downsampling, gene dropout, Poisson resampling, local smoothing). It compares the results with scIB and trajectory scores.",
+  "key_finding": "After a perturbation that discarded 5% of counts, models with nearly equal standard benchmark rankings differed nearly twofold in how well they preserved local neighborhoods. Leiden ARI stability tracked scIB bio-conservation (Spearman ρ = 0.78).",
+  "models_evaluated": [
+   "scGPT",
+   "Geneformer",
+   "scFoundation",
+   "SCimilarity",
+   "scConcept"
+  ],
+  "model_ids": [
+   "P044",
+   "P052",
+   "P045",
+   "P040",
+   "P091"
+  ],
+  "baselines": [
+   "PCA"
+  ],
+  "task_categories": [
+   "other",
+   "batch_integration",
+   "trajectory_or_dynamics"
+  ],
+  "n_datasets": "39",
+  "code_url": "https://github.com/ahmedh-sallam/scfm-controlled-manipulations"
+ },
+ {
+  "id": "V169",
+  "name": "Context-dependent utility and robustness of pretrained single-cell foundation model representations across analytical tasks",
+  "title": "Context-dependent utility and robustness of pretrained single-cell foundation model representations across analytical tasks",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.06.18.733285v2",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "UCE (UCE4L, UCE33L)",
+    "id": "P023"
+   },
+   {
+    "name": "GenePT (GenePTmin, GenePTlarge)",
+    "id": "P233"
+   },
+   {
+    "name": "Geneformer (Geneformer6L, Geneformer12L)",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scBERT (scBERTMean, scBERTCLS)",
+    "id": "P057"
+   },
+   {
+    "name": "CellFM (CellFMmin, CellFMBase)",
+    "id": "P038"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   },
+   {
+    "name": "tGPT",
+    "id": "P054"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark evaluates 20 single-cell representation methods in a zero-shot setting across 1,607 datasets with about 21.8 million cells. The six tasks cover clustering, annotation, drug sensitivity, batch integration, gene function and GRN inference.",
+  "key_finding": "scFM performance depended strongly on the task, and no method consistently performed best. Models that performed well on the original datasets did not always withstand structural perturbations. Conventional methods remained competitive in several settings.",
+  "models_evaluated": [
+   "scFoundation",
+   "UCE (UCE4L, UCE33L)",
+   "GenePT (GenePTmin, GenePTlarge)",
+   "Geneformer (Geneformer6L, Geneformer12L)",
+   "scGPT",
+   "scBERT (scBERTMean, scBERTCLS)",
+   "CellFM (CellFMmin, CellFMBase)",
+   "CellPLM",
+   "SCimilarity",
+   "GeneCompass",
+   "tGPT"
+  ],
+  "model_ids": [
+   "P045",
+   "P023",
+   "P233",
+   "P052",
+   "P044",
+   "P057",
+   "P038",
+   "P050",
+   "P040",
+   "P048",
+   "P054"
+  ],
+  "baselines": [
+   "PCA",
+   "highVariable (HVG)",
+   "scGNN",
+   "Harmony",
+   "one-hot encoding",
+   "cosine similarity"
+  ],
+  "task_categories": [
+   "other",
+   "cell_type_annotation",
+   "drug_response",
+   "batch_integration",
+   "gene_function_or_embedding",
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "1,607",
+  "code_url": "https://github.com/ShellyCoder/scFMBench"
+ },
+ {
+  "id": "V171",
+  "name": "Benchmarking gene expression reconstruction from single-cell latent representations",
+  "title": "Benchmarking gene expression reconstruction from single-cell latent representations",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.06.15.731445v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "SE (STATE embedding)",
+    "id": ""
+   },
+   {
+    "name": "scConcept",
+    "id": "P091"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "ReconEval tests gene expression reconstruction from latent representations across three scRNA-seq datasets, including perturbation modeling with latent shifts. It evaluates PCA, AE, VAE and embeddings from four frozen foundation models with trained decoders.",
+  "key_finding": "AEs gave the best end-to-end reconstruction. A trained decoder could recover expression signal from foundation model embeddings. SE with an MLP performed best among these combinations. At matched dimensionality, only SCimilarity beat PCA. High-dimensional PCA was competitive in latent shift reconstruction.",
+  "models_evaluated": [
+   "SE (STATE embedding)",
+   "scConcept",
+   "scGPT",
+   "SCimilarity"
+  ],
+  "model_ids": [
+   "P091",
+   "P044",
+   "P040"
+  ],
+  "baselines": [
+   "PCA",
+   "Autoencoder (AE)",
+   "Variational autoencoder (VAE, scVI)"
+  ],
+  "task_categories": [
+   "perturbation_prediction"
+  ],
+  "n_datasets": "3",
+  "code_url": "https://github.com/theislab/ReconEval"
+ },
+ {
+  "id": "V174",
+  "name": "Accessible and reproducible deployment reveals the practical boundaries of single-cell foundation models",
+  "title": "Accessible and reproducible deployment reveals the practical boundaries of single-cell foundation models",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.01.06.698060v2",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "CELLama",
+    "id": "P226"
+   },
+   {
+    "name": "CellFM",
+    "id": "P038"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "GenePT-w",
+    "id": ""
+   },
+   {
+    "name": "LangCell",
+    "id": "P234"
+   },
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "scCello",
+    "id": "P042"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "scPRINT",
+    "id": "P037"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "A containerized Nextflow framework deploys 13 single-cell foundation models and evaluates them against established methods on 94 datasets for annotation, batch mixing, trajectories, spatial domains and gene-level outputs.",
+  "key_finding": "The value of scFMs varies by task, and model scale alone does not determine it. Embedding geometry explains zero-shot performance. scFMs help mainly when supervision is extremely limited, as in rare-cell annotation and open-set detection. Established methods remain competitive or preferable elsewhere.",
+  "models_evaluated": [
+   "CELLama",
+   "CellFM",
+   "CellPLM",
+   "Geneformer",
+   "GenePT-w",
+   "LangCell",
+   "scBERT",
+   "scCello",
+   "scFoundation",
+   "scGPT",
+   "SCimilarity",
+   "scPRINT",
+   "UCE"
+  ],
+  "model_ids": [
+   "P226",
+   "P038",
+   "P050",
+   "P052",
+   "P234",
+   "P057",
+   "P042",
+   "P045",
+   "P044",
+   "P040",
+   "P037",
+   "P023"
+  ],
+  "baselines": [
+   "PCA",
+   "Harmony",
+   "Seurat CCA",
+   "Seurat RPCA",
+   "scVI",
+   "CellTypist",
+   "SingleR",
+   "scANVI",
+   "GENIE3",
+   "GRNBoost2"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "trajectory_or_dynamics",
+   "spatial_analysis",
+   "gene_regulatory_network",
+   "gene_function_or_embedding",
+   "perturbation_prediction",
+   "other"
+  ],
+  "n_datasets": "94",
+  "code_url": "https://github.com/Svvord/scFoundry"
+ },
+ {
+  "id": "V175",
+  "name": "CellBench-LS",
+  "title": "CellBench-LS: Benchmark Evaluation of Single-cell Foundation Models for Low-supervision Scenarios",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.04.01.714123v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "LangCell",
+    "id": "P234"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "scMulan",
+    "id": "P043"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "Nicheformer",
+    "id": "P148"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares seven single-cell foundation models with PCA, UMAP and scVI in zero-shot and few-shot settings across 13 datasets. Tasks include clustering, batch correction, annotation, expression reconstruction and perturbation prediction.",
+  "key_finding": "Foundation models generally outperform traditional methods, although PCA remains stronger for reconstruction. No single model performs best across tasks, and current models cannot yet handle all key single-cell tasks.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT",
+   "LangCell",
+   "CellPLM",
+   "scMulan",
+   "scFoundation",
+   "Nicheformer"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P234",
+   "P050",
+   "P043",
+   "P045",
+   "P148"
+  ],
+  "baselines": [
+   "PCA",
+   "UMAP",
+   "scVI"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "batch_integration",
+   "perturbation_prediction"
+  ],
+  "n_datasets": "13",
+  "code_url": ""
+ },
+ {
+  "id": "V176",
+  "name": "Benchmarking single-cell foundation models for real-world RNA-seq data integration",
+  "title": "Benchmarking single-cell foundation models for real-world RNA-seq data integration",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.04.17.719314v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scGPT_CP",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "scMulan",
+    "id": "P043"
+   },
+   {
+    "name": "CellFM",
+    "id": "P038"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares scGPT, scGPT_CP, scFoundation, scMulan and CellFM with scVI and Harmony on sample-level data integration. It uses over 1.5 million cells from three non-public clinical and preclinical datasets.",
+  "key_finding": "Even after fine-tuning, current scFMs do not match task-specific methods like scVI on data integration. scVI ranked first by Leximax and Pareto Front-1 hits. Among scFMs, fine-tuned scGPT_CP was best.",
+  "models_evaluated": [
+   "scGPT",
+   "scGPT_CP",
+   "scFoundation",
+   "scMulan",
+   "CellFM"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P043",
+   "P038"
+  ],
+  "baselines": [
+   "scVI",
+   "Harmony",
+   "PCA"
+  ],
+  "task_categories": [
+   "batch_integration"
+  ],
+  "n_datasets": "3",
+  "code_url": ""
+ },
+ {
+  "id": "V177",
+  "name": "Benchmarking zero-shot single-cell foundation model embeddings for cellular dynamics reconstruction",
+  "title": "Benchmarking zero-shot single-cell foundation model embeddings for cellular dynamics reconstruction",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.03.10.710748v1",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares zero-shot embeddings from five single-cell foundation models with an HVG-PCA baseline on five time-series scRNA-seq datasets. It uses optimal transport to reconstruct cellular dynamics through backtracking, interpolation and extrapolation.",
+  "key_finding": "Zero-shot scFM embeddings perform worse than the HVG baseline on most tasks and metrics, especially when recovering distributions of unobserved cells. The scFMs compress temporal and branching signals too much, creating a \"temporal-compression\" bottleneck.",
+  "models_evaluated": [
+   "Geneformer",
+   "GeneCompass",
+   "scGPT",
+   "UCE",
+   "scFoundation"
+  ],
+  "model_ids": [
+   "P052",
+   "P048",
+   "P044",
+   "P023",
+   "P045"
+  ],
+  "baselines": [
+   "HVG-PCA (2,000 highly variable genes projected with PCA)"
+  ],
+  "task_categories": [
+   "trajectory_or_dynamics"
+  ],
+  "n_datasets": "5",
+  "code_url": ""
+ },
+ {
+  "id": "V179",
+  "name": "Parameter-free representations outperform single-cell foundation models on downstream benchmarks",
+  "title": "Parameter-free representations outperform single-cell foundation models on downstream benchmarks",
+  "url": "https://arxiv.org/abs/2602.16696",
+  "year": 2026,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "TranscriptFormer (TF-Sapiens)",
+    "id": "P035"
+   },
+   {
+    "name": "ESM2-CE",
+    "id": ""
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "scVI (pretrained reference model)",
+    "id": ""
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study compares simple scTOP-based linear pipelines with zero-shot embeddings from TranscriptFormer, UCE, Geneformer, ESM2-CE and scVI. Tasks cover cross-species annotation, Tabula Sapiens cell typing, COVID-19 infection classification and TF–gene associations.",
+  "key_finding": "With careful normalization, simple linear pipelines match or outperform single-cell foundation models on most benchmarks. Cross-species macro F1 was 0.679 versus 0.515 for TF-Sapiens. TF-Sapiens stayed slightly ahead on Tabula Sapiens 2.0 (0.911 versus 0.887).",
+  "models_evaluated": [
+   "TranscriptFormer (TF-Sapiens)",
+   "ESM2-CE",
+   "UCE",
+   "scVI (pretrained reference model)",
+   "Geneformer"
+  ],
+  "model_ids": [
+   "P035",
+   "P023",
+   "P052"
+  ],
+  "baselines": [
+   "scTOP (single-cell Type Order Parameter)",
+   "scTOP preprocessing + ANOVA gene selection + PCA + class-balanced logistic regression",
+   "scTOP + ANOVA + PCA + Leiden clustering with per-cluster logistic regression",
+   "Linear Discriminant Analysis"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "gene_regulatory_network",
+   "cross_species_annotation_integration",
+   "malignant_or_disease_cell_identification"
+  ],
+  "n_datasets": "",
+  "code_url": ""
+ },
+ {
+  "id": "V180",
+  "name": "Sparse Autoencoders Reveal Interpretable Features in Single-Cell Foundation Models",
+  "title": "Sparse Autoencoders Reveal Interpretable Features in Single-Cell Foundation Models",
+  "url": "https://openreview.net/forum?id=JIQEVnSgG3",
+  "year": 2026,
+  "venue": "ICLR Workshop",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   }
+  ],
+  "kind": "model_analysis",
+  "summary": "The study trains sparse autoencoders on hidden representations from scGPT, scFoundation and Geneformer to interpret learned features. It then uses the autoencoders to steer embeddings for batch integration on five datasets.",
+  "key_finding": "Pretrained scFMs encode biological and technical features that vary with model architecture and training. Suppressing batch-related SAE features improved batch integration for fine-tuned models, though the authors say steering is still unreliable.",
+  "models_evaluated": [
+   "scGPT",
+   "scFoundation",
+   "Geneformer"
+  ],
+  "model_ids": [
+   "P044",
+   "P045",
+   "P052"
+  ],
+  "baselines": [
+   "PCA on raw gene counts (unintegrated)",
+   "scVI"
+  ],
+  "task_categories": [
+   "batch_integration",
+   "other"
+  ],
+  "n_datasets": "5",
+  "code_url": "https://github.com/BoevaLab/sparse-autoencoders-for-scfm"
+ },
+ {
+  "id": "V181",
+  "name": "Batch Effects Remain a Fundamental Barrier to Universal Embeddings in Single-Cell Foundation Models",
+  "title": "Batch Effects Remain a Fundamental Barrier to Universal Embeddings in Single-Cell Foundation Models",
+  "url": "https://www.biorxiv.org/content/10.64898/2025.12.19.695371v1",
+  "year": 2025,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "GeneCompass",
+    "id": "P048"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   },
+   {
+    "name": "UCE",
+    "id": "P023"
+   },
+   {
+    "name": "Nicheformer",
+    "id": "P148"
+   },
+   {
+    "name": "scCello",
+    "id": "P042"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The benchmark compares zero-shot cell embeddings from eight scFMs with traditional integration methods and PCA for batch-effect removal. Its six datasets cover batch effects related to tissue, donor, disease, assay, RNA source and species.",
+  "key_finding": "Batch effects persist in the pretrained embeddings of current scFMs. Simple batch-centering after training improves alignment only partially, indicating that future scFMs need explicit methods for batch correction.",
+  "models_evaluated": [
+   "Geneformer",
+   "scGPT",
+   "scFoundation",
+   "GeneCompass",
+   "CellPLM",
+   "UCE",
+   "Nicheformer",
+   "scCello"
+  ],
+  "model_ids": [
+   "P052",
+   "P044",
+   "P045",
+   "P048",
+   "P050",
+   "P023",
+   "P148",
+   "P042"
+  ],
+  "baselines": [
+   "Harmony",
+   "scVI",
+   "Scanorama",
+   "PCA"
+  ],
+  "task_categories": [
+   "batch_integration"
+  ],
+  "n_datasets": "6",
+  "code_url": ""
+ },
+ {
+  "id": "V183",
+  "name": "Empirical Evaluation of Single-Cell Foundation Models for Predicting Cancer Outcomes",
+  "title": "Empirical Evaluation of Single-Cell Foundation Models for Predicting Cancer Outcomes",
+  "url": "https://www.biorxiv.org/content/10.1101/2025.10.31.685892v1",
+  "year": 2025,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer V1 (GF-V1)",
+    "id": ""
+   },
+   {
+    "name": "Geneformer V2 (GF-V2)",
+    "id": "P028"
+   },
+   {
+    "name": "GF-V2 [cancer]",
+    "id": ""
+   },
+   {
+    "name": "GF-V2-Deep",
+    "id": ""
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   },
+   {
+    "name": "scGPT [cancer]",
+    "id": "P044"
+   },
+   {
+    "name": "scFoundation",
+    "id": "P045"
+   },
+   {
+    "name": "SCimilarity",
+    "id": "P040"
+   },
+   {
+    "name": "CellPLM",
+    "id": "P050"
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares nine single-cell foundation models with three baselines on six cancer tasks, including tumor microenvironment annotation, subtype, stage, treatment response and exhaustion. It covers zero-shot evaluation, continual training and fine-tuning in 1,170 supervised and 130 unsupervised experiments.",
+  "key_finding": "scFMs perform particularly well at annotating cells in the tumor microenvironment. They offer little advantage over simpler baselines such as HVG for predicting clinical and biological outcomes in patients. Fine-tuning did not consistently outperform strong baselines.",
+  "models_evaluated": [
+   "Geneformer V1 (GF-V1)",
+   "Geneformer V2 (GF-V2)",
+   "GF-V2 [cancer]",
+   "GF-V2-Deep",
+   "scGPT",
+   "scGPT [cancer]",
+   "scFoundation",
+   "SCimilarity",
+   "CellPLM"
+  ],
+  "model_ids": [
+   "P028",
+   "P044",
+   "P045",
+   "P040",
+   "P050"
+  ],
+  "baselines": [
+   "HVG (top 4096 highly variable genes)",
+   "PCA (top 100 principal components)",
+   "scVI"
+  ],
+  "task_categories": [
+   "cell_type_annotation",
+   "clinical_or_disease_prediction",
+   "drug_response"
+  ],
+  "n_datasets": "",
+  "code_url": "github/marakeby/scFM_eval"
+ },
+ {
+  "id": "V186",
+  "name": "Benchmarking gene embeddings from sequence, expression, network, and text models for functional prediction tasks",
+  "title": "Benchmarking gene embeddings from sequence, expression, network, and text models for functional prediction tasks",
+  "url": "https://www.biorxiv.org/content/10.1101/2025.01.29.635607v1",
+  "year": 2025,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "Geneformer (GF-12L30M, GF-12L95M, GF-12L95MCANCER, GF-20L95M, GF-6L30M)",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT-human",
+    "id": ""
+   },
+   {
+    "name": "scGPT-pancancer",
+    "id": ""
+   },
+   {
+    "name": "GenePT-ADA",
+    "id": ""
+   },
+   {
+    "name": "GenePT-Model3",
+    "id": ""
+   }
+  ],
+  "kind": "independent_benchmark",
+  "summary": "The benchmark compares 38 gene embedding methods based on sequence, expression, PPI networks or literature, including embeddings from Geneformer, scGPT and GenePT. It tests functional predictions for individual genes, gene pairs and gene sets.",
+  "key_finding": "Literature-based embeddings perform best across tasks, especially GenePT-Model3. Expression-based embeddings, including those from single-cell models, perform worse. The input data type matters more than the algorithm used to build the embeddings, and dimensionality matters little.",
+  "models_evaluated": [
+   "Geneformer (GF-12L30M, GF-12L95M, GF-12L95MCANCER, GF-20L95M, GF-6L30M)",
+   "scGPT-human",
+   "scGPT-pancancer",
+   "GenePT-ADA",
+   "GenePT-Model3"
+  ],
+  "model_ids": [
+   "P052"
+  ],
+  "baselines": [
+   "PPI-raw",
+   "Node2Vec",
+   "Mashup",
+   "PFAM",
+   "BLAST",
+   "HMMER",
+   "BioConceptVec",
+   "FRoGS-ARCHS4",
+   "Gene2Vec",
+   "Mut2Vec"
+  ],
+  "task_categories": [
+   "gene_function_or_embedding",
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/ylaboratory/gene-embedding-benchmarks"
+ },
+ {
+  "id": "V187",
+  "name": "GeneRNIB",
+  "title": "GeneRNIB: a living benchmark for gene regulatory network inference",
+  "url": "https://www.biorxiv.org/content/10.1101/2025.02.25.640181v1",
+  "year": 2025,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scPRINT",
+    "id": "P037"
+   },
+   {
+    "name": "Geneformer",
+    "id": "P052"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "benchmark_framework_or_tool",
+  "summary": "geneRNIB is a living benchmark that evaluates 12 GRN inference methods, including three single-cell foundation models, across 11 perturbation and multiomics datasets using 11 context-specific metrics.",
+  "key_finding": "The foundation models scPRINT, Geneformer and scGPT ranked in the middle. Geneformer performed best among them but scored below co-expression baselines. Simple expression-based methods such as GRNBoost2 and Pearson Correlation generally outperformed more complex approaches.",
+  "models_evaluated": [
+   "scPRINT",
+   "Geneformer",
+   "scGPT"
+  ],
+  "model_ids": [
+   "P037",
+   "P052",
+   "P044"
+  ],
+  "baselines": [
+   "GRNBoost2",
+   "Pearson Correlation",
+   "Portia",
+   "PPCOR",
+   "Scenic",
+   "Scenic+",
+   "CellOracle",
+   "GRaNIE",
+   "scGLUE",
+   "FigR"
+  ],
+  "task_categories": [
+   "gene_regulatory_network"
+  ],
+  "n_datasets": "11",
+  "code_url": "github.com/openproblems-bio/task grn inference"
+ },
+ {
+  "id": "V194",
+  "name": "A deep dive into single-cell RNA sequencing foundation models",
+  "title": "A deep dive into single-cell RNA sequencing foundation models",
+  "url": "",
+  "year": 2023,
+  "venue": "bioRxiv",
+  "peer_reviewed": false,
+  "evaluated": [
+   {
+    "name": "scBERT",
+    "id": "P057"
+   },
+   {
+    "name": "scGPT",
+    "id": "P044"
+   }
+  ],
+  "kind": "critical_evaluation",
+  "summary": "The study compares scBERT and scGPT with L1-regularized logistic regression for cell type annotation on Zheng68K PBMC data and the multiple sclerosis, pancreas and myeloid datasets. It tests few-shot, no-pretraining and gene2vec ablations and measures sensitivity to hyperparameters and random seeds.",
+  "key_finding": "On some datasets, Logistic regression matches or outperforms scBERT and scGPT on cell type annotation, even in few-shot settings. Pretraining scBERT did not significantly change performance. Cell type annotation is too easy a benchmark. Fine-tuning is sensitive to hyperparameters and seeds.",
+  "models_evaluated": [
+   "scBERT",
+   "scGPT"
+  ],
+  "model_ids": [
+   "P057",
+   "P044"
+  ],
+  "baselines": [
+   "L1-regularized logistic regression",
+   "scBERT without pre-training (randomly initialized transformer)",
+   "scBERT without gene2vec embeddings",
+   "scGPT without pre-training (from scratch)"
+  ],
+  "task_categories": [
+   "cell_type_annotation"
+  ],
+  "n_datasets": "",
+  "code_url": "https://github.com/clinicalml/sc-foundation-eval"
+ }
+]

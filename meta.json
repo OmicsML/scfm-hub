@@ -1,0 +1,130 @@
+{
+ "updated": "2026-12-27",
+ "counts": {
+  "models": 202,
+  "benchmarks": 66,
+  "datasets": 160
+ },
+ "definition": "A single-cell foundation model is pretrained on large-scale single-cell data, mainly through self-supervision, and its weights are reused for several kinds of downstream tasks.",
+ "criteria": [
+  {
+   "code": "",
+   "kind": "requirement",
+   "text": "The model is pretrained on a large corpus of single-cell data. There is no hard size cut-off; a smaller corpus counts when it pools many studies, donors or conditions within one species, tissue or cell type."
+  },
+  {
+   "code": "",
+   "kind": "requirement",
+   "text": "The pretraining learns general representations rather than solving one target task."
+  },
+  {
+   "code": "",
+   "kind": "requirement",
+   "text": "The pretrained model transfers to a broad range of downstream tasks: three or more types of downstream task, or one or two when the model learns general-purpose representations and is presented as a foundation model."
+  },
+  {
+   "code": "",
+   "kind": "exclusion",
+   "text": "The model is built for a single task, unless it meets the requirements for perturbation foundation models."
+  },
+  {
+   "code": "",
+   "kind": "exclusion",
+   "text": "The model has no reusable pretrained weights."
+  },
+  {
+   "code": "",
+   "kind": "exclusion",
+   "text": "The pretraining data come from a single study, cohort or cell line."
+  },
+  {
+   "code": "",
+   "kind": "exclusion",
+   "text": "The model is not a new pretrained model."
+  }
+ ],
+ "groups": [
+  {
+   "key": "transcriptomic",
+   "label": "Transcriptomic"
+  },
+  {
+   "key": "epigenomic",
+   "label": "Epigenomic"
+  },
+  {
+   "key": "multiomic",
+   "label": "Multi-omic"
+  },
+  {
+   "key": "spatial_proteomic",
+   "label": "Spatial",
+   "note": "transcriptomic and protein imaging"
+  },
+  {
+   "key": "single_cell_proteomic",
+   "label": "Single-cell proteomic",
+   "note": "cytometry, CITE-seq protein, mass spectrometry"
+  },
+  {
+   "key": "perturbation",
+   "label": "Perturbation"
+  },
+  {
+   "key": "language_model",
+   "label": "Language-model-based"
+  }
+ ],
+ "cite": {
+  "title": "The landscape of single-cell foundation models: design principles, applications, and open challenges",
+  "authors": [
+   "Shiyu Jiang",
+   "Zhaoyu Fang",
+   "Yujie Zhang",
+   "Xuting Zhang",
+   "Kaile Ding",
+   "Jérémie Kalfon",
+   "Weixu Wang",
+   "Xi Fu",
+   "Aakash Patel",
+   "Syed Rizvi",
+   "Yuancheng Ryan Lu",
+   "Siyu He",
+   "Yixin Wang",
+   "Kejun Ying",
+   "Peter Pao-Huang",
+   "Yifan Lu",
+   "Weize Xu",
+   "Mengchen Wang",
+   "Ziyang Miao",
+   "Jianhui Lin",
+   "Jimmy Ding",
+   "Zitong Jerry Wang",
+   "Wei Ouyang",
+   "Tianlong Chen",
+   "Guoxian Yu",
+   "Min Li",
+   "Jiayi Ma",
+   "Fei Wang",
+   "Yuying Xie",
+   "Jiliang Tang",
+   "Raul Rabadan",
+   "David van Dijk",
+   "Pengtao Xie",
+   "Peng He",
+   "Emily B. Fox",
+   "Le Song",
+   "Fabian J. Theis",
+   "Eric Xing",
+   "Christina V. Theodoris",
+   "Xiaojie Qiu",
+   "Jiayuan Ding"
+  ],
+  "text": "Jiang S, Fang Z, Zhang Y, et al. The landscape of single-cell foundation models: design principles, applications, and open challenges. Preprints 2026, 2026081166. doi:10.20944/preprints202608.1166.v1",
+  "doi": "10.20944/preprints202608.1166.v1",
+  "url": "https://doi.org/10.20944/preprints202608.1166.v1",
+  "year": "2026",
+  "venue": "Preprints",
+  "bibtex": "@article{jiang2026landscape,\n  title   = {The landscape of single-cell foundation models: design principles, applications, and open challenges},\n  author  = {Jiang, Shiyu and Fang, Zhaoyu and Zhang, Yujie and Zhang, Xuting and Ding, Kaile and Kalfon, Jérémie and Wang, Weixu and Fu, Xi and Patel, Aakash and Rizvi, Syed and Lu, Yuancheng Ryan and He, Siyu and Wang, Yixin and Ying, Kejun and Pao-Huang, Peter and Lu, Yifan and Xu, Weize and Wang, Mengchen and Miao, Ziyang and Lin, Jianhui and Ding, Jimmy and Wang, Zitong Jerry and Ouyang, Wei and Chen, Tianlong and Yu, Guoxian and Li, Min and Ma, Jiayi and Wang, Fei and Xie, Yuying and Tang, Jiliang and Rabadan, Raul and van Dijk, David and Xie, Pengtao and He, Peng and Fox, Emily B. and Song, Le and Theis, Fabian J. and Xing, Eric and Theodoris, Christina V. and Qiu, Xiaojie and Ding, Jiayuan},\n  journal = {Preprints},\n  year    = {2026},\n  doi     = {10.20944/preprints202608.1166.v1},\n  url     = {https://doi.org/10.20944/preprints202608.1166.v1}\n}"
+ }
+}

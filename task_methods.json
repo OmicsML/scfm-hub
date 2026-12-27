@@ -1,0 +1,2642 @@
+{
+ "note": "How single-cell foundation models carry out each task, and how specialized methods and simple baselines compare with them. Comparisons come only from independent peer-reviewed benchmarks; comparisons reported in model papers are not used.",
+ "tasks": {
+  "cell_type_annotation": {
+   "key": "cell_type_annotation",
+   "how_summary": "scFMs predict cell labels. The most common approaches fine-tune the model with a classification head or train a small head on frozen embeddings. Zero-shot annotation matches query cells to a labeled reference in embedding space. Text-linked models match cells to label descriptions or write the cell type name. Some models flag cell types absent from training. Benchmarks most often tested fine-tuned models (7 settings), followed by heads on frozen embeddings and zero-shot annotation (3 settings each).",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Zero-shot reference mapping using embeddings",
+     "kind": "embedding_readout",
+     "description": "Embed query cells with the frozen model and copy labels from the nearest annotated reference cells or cell-type centroids. No training on the query data is needed.",
+     "examples": [
+      "P040",
+      "P023",
+      "P068",
+      "P081"
+     ]
+    },
+    {
+     "label": "Classifier head on frozen embeddings",
+     "kind": "embedding_readout",
+     "description": "Keep the pretrained encoder fixed and train a small classifier, such as logistic regression, an MLP or an SVM, on labeled cells. This is often called linear probing.",
+     "examples": [
+      "P035",
+      "P142",
+      "P038",
+      "P086"
+     ]
+    },
+    {
+     "label": "Fine-tuning with a classification head",
+     "kind": "predictive",
+     "description": "Add a classification layer and update the model weights on labeled cells, sometimes with few-shot data or parameter-efficient methods such as LoRA.",
+     "examples": [
+      "P044",
+      "P052",
+      "P048",
+      "P050"
+     ]
+    },
+    {
+     "label": "Learning label heads or label tokens during pretraining",
+     "kind": "predictive",
+     "description": "Models pretrained to predict cell labels can annotate new datasets without further training. They predict labels with built-in classifier heads or by generating label tokens.",
+     "examples": [
+      "P037",
+      "P089",
+      "P043"
+     ]
+    },
+    {
+     "label": "Matching cells to text labels",
+     "kind": "text",
+     "description": "Cell and text encoders share one space, so a cell gets the label whose text description lies closest. This allows zero-shot use of label sets not seen in training.",
+     "examples": [
+      "P234",
+      "P230",
+      "P237",
+      "P229"
+     ]
+    },
+    {
+     "label": "Writing the cell type as text",
+     "kind": "text",
+     "description": "scFMs built on language models read a cell as a sentence of ranked genes or a token sequence. They generate the cell type name as free text, sometimes in response to an instruction.",
+     "examples": [
+      "P235",
+      "P263",
+      "P247",
+      "P262"
+     ]
+    },
+    {
+     "label": "Flagging unseen cell types",
+     "kind": "predictive",
+     "description": "Use low classifier confidence, distance to known cell types or the cell ontology graph to detect cells unlike any type seen in training. The graph can also suggest a name for the new type.",
+     "examples": [
+      "P042",
+      "P002",
+      "P057"
+     ]
+    },
+    {
+     "label": "Attention or saliency explanations",
+     "kind": "interpretation",
+     "description": "Inspect attention weights or gradient saliency to find the genes or genomic sites that drove an annotation.",
+     "examples": [
+      "P043",
+      "P022",
+      "P096",
+      "P302"
+     ]
+    }
+   ],
+   "specialized_summary": "Logistic regression, PCA or HVG embeddings, XGBoost and scVI often beat Geneformer, SSL and several other scFMs. The best scFM in each benchmark (SCimilarity, scFoundation, UCE or scGPT) stayed ahead, sometimes only marginally. In one benchmark, scGPT and Geneformer beat scANVI and a plain neural network.",
+   "methods": [
+    {
+     "name": "Logistic regression",
+     "what_it_is": "Regularized linear classifier on highly variable genes",
+     "kind": "simple_baseline",
+     "n_papers": 3,
+     "versus_scfms": "Beat Geneformer, SSL and several other scFMs in 3 benchmarks. Each benchmark's top scFM (SCimilarity, scFoundation or UCE) stayed ahead, sometimes narrowly."
+    },
+    {
+     "name": "scVI",
+     "what_it_is": "Embedding from a variational autoencoder pretrained or trained on each dataset",
+     "kind": "specialized_method",
+     "n_papers": 2,
+     "versus_scfms": "Beat SSL, Geneformer and most other scFMs in 2 benchmarks, but trailed SCimilarity, scFoundation and UCE."
+    },
+    {
+     "name": "scANVI",
+     "what_it_is": "Semi-supervised deep generative model for annotation and integration",
+     "kind": "specialized_method",
+     "n_papers": 2,
+     "versus_scfms": "Lost to fine-tuned scGPT and Geneformer in one benchmark. A second benchmark did not say which performed better."
+    },
+    {
+     "name": "Pretrained PCA",
+     "what_it_is": "Evaluation data projected onto 50 principal components fitted to the pretraining data",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Beat SSL and Geneformer both zero-shot and after fine-tuning. SCimilarity ranked first."
+    },
+    {
+     "name": "XGBoost",
+     "what_it_is": "Gradient-boosted tree classifier used as a baseline",
+     "kind": "general_ml",
+     "n_papers": 1,
+     "versus_scfms": "Beat Geneformer in all five comparisons and scGPT on two of three OOD datasets. Always trailed scFoundation."
+    },
+    {
+     "name": "PCA baseline",
+     "what_it_is": "Embedding from the top 50 principal components of the evaluation data",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Beat SSL and Geneformer in zero-shot nearest-neighbor classification. SCimilarity ranked first."
+    },
+    {
+     "name": "HVG baseline",
+     "what_it_is": "Highly variable genes used directly as the embedding",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Beat SSL and Geneformer in zero-shot nearest-neighbor classification. SCimilarity ranked first by a narrow margin."
+    },
+    {
+     "name": "Vanilla neural network",
+     "what_it_is": "Plain neural network with fewer parameters than the scFMs",
+     "kind": "general_ml",
+     "n_papers": 1,
+     "versus_scfms": "Lost to fine-tuned scGPT and Geneformer on cross-dataset annotation. The authors report that the gain varied."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V093",
+     "where": "Results, 'Cell-type classification performance plateaus with limited pretraining data'; Fig. 2a; Methods, 'Classification tasks and evaluation metrics'",
+     "quote": "the absolute classification accuracy of more complex methods such as SSL and Geneformer was exceeded by both simpler approaches (that is, pretrained PCA and scVI) and baselines (that is, PCA and logistic regression)",
+     "finding": "In zero-shot classification, HVG and PCA embeddings, pretrained PCA and scVI beat SSL and Geneformer. Only SCimilarity beat them all, by a small margin.",
+     "name": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+     "url": "https://www.nature.com/articles/s41592-026-03120-y",
+     "year": 2026,
+     "venue": "Nature Methods",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V093",
+     "where": "Results, 'Cell-type classification performance plateaus with limited pretraining data'; Fig. 2b",
+     "quote": "While SCimilarity, regardless of downsampling strategy, outperformed all approaches, including the logistic regression baseline (albeit marginally in absolute terms), it still did not exhibit improvements from increasing pretraining dataset size.",
+     "finding": "After fine-tuning, logistic regression on HVGs, pretrained PCA and scVI beat SSL and Geneformer. SCimilarity ranked first, only narrowly ahead of logistic regression.",
+     "name": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+     "url": "https://www.nature.com/articles/s41592-026-03120-y",
+     "year": 2026,
+     "venue": "Nature Methods",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V107",
+     "where": "Results, 'Benchmarking analysis on cell type annotation', Intra-dataset validation (Fig. 3a)",
+     "quote": "One-vs-rest logistic regression (LR) and scVI serve as strong baselines, outperforming other scFMs.",
+     "finding": "On intra-dataset annotation, scFoundation and UCE led, but logistic regression and scVI beat the other scFMs.",
+     "name": "Biology-driven insights into the power of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V110",
+     "where": "Table 1 and Section 2 (Benchmarking Study)",
+     "quote": "In contrast, Geneformer consistently exhibited the lowest performance among all foundation models, showing comparable or worse performance than the baseline models.",
+     "finding": "On out-of-distribution data, scFoundation had the highest macro F1 on all three datasets, while Geneformer was comparable to or worse than logistic regression and XGBoost.",
+     "name": "A Systematic Evaluation of Single-Cell Foundation Models on Cell-Type Classification Task",
+     "url": "https://dl.acm.org/doi/10.1145/3701551.3708811",
+     "year": 2025,
+     "venue": "WSDM",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V110",
+     "where": "Table 2 and Section 2 (Evaluation on Out-of-Distribution and In-Distribution Data)",
+     "quote": "For instance, in the simple mixed in-distribution dataset, XGBoost achieved a macro F1 score of 0.771 (Table 2), which is 18.8% increase compared to the F1 of 0.649 from the OOD dataset (Table 1).",
+     "finding": "With in-distribution training data, baseline performance improved sharply but stayed below scGPT and scFoundation. The baselines matched or beat Geneformer in three of four comparisons.",
+     "name": "A Systematic Evaluation of Single-Cell Foundation Models on Cell-Type Classification Task",
+     "url": "https://dl.acm.org/doi/10.1145/3701551.3708811",
+     "year": 2025,
+     "venue": "WSDM",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V099",
+     "where": "Section 2.6.1 (Exploring Model Scaling Analysis), Figure 4b",
+     "quote": "We observed that scGPT and Geneformer outperform vanilla NNs and scANVI [], suggesting that, in some cases, models with parameter counts above 10 million may yield performance gains.",
+     "finding": "On cross-dataset annotation, fine-tuned scGPT and Geneformer beat a plain neural network and scANVI. The authors report that the gain varied across models.",
+     "name": "scEval",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "cell_clustering": {
+   "key": "cell_clustering",
+   "how_summary": "Clustering uses cell embeddings to predict groups of cells. Most methods embed cells zero-shot. They group cells with Leiden, Louvain or k-means and score the clusters against known cell types using ARI, NMI or silhouette. Some methods first fine-tune the encoder or cluster outputs such as enhanced expression or predicted proteins. Most comparisons used zero-shot embeddings.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Zero-shot embeddings with standard clustering",
+     "kind": "embedding_readout",
+     "description": "Embed cells with the frozen model, build a neighbor graph or run k-means, and compare the clusters with known cell types.",
+     "examples": [
+      "P050",
+      "P023",
+      "P054",
+      "P095"
+     ]
+    },
+    {
+     "label": "Fine-tuned embeddings",
+     "kind": "predictive",
+     "description": "Adapt the encoder on the target data, for example with contrastive or triplet losses, then cluster the updated embeddings.",
+     "examples": [
+      "P087",
+      "P210",
+      "P108"
+     ]
+    },
+    {
+     "label": "Clustering generated profiles",
+     "kind": "generative",
+     "description": "Use the model to improve the data, for example by generating higher-depth expression profiles or predicting protein levels. Cluster the resulting profiles or levels in place of the raw measurements.",
+     "examples": [
+      "P045",
+      "P204"
+     ]
+    },
+    {
+     "label": "Cluster captions in text",
+     "kind": "text",
+     "description": "scFMs built on language models use the gene sentences of cells in a cluster to describe that cluster in natural language.",
+     "examples": [
+      "P263"
+     ]
+    }
+   ],
+   "specialized_summary": "Both clustering benchmarks favored specialized methods or simple baselines. In scCluBench, average ACC ranged from 49.48 to 81.29 for 14 dedicated methods. Scores for scGPT, GeneFormer and GeneCompass embeddings ranged from 8.34 to 62.71, though scGPT did better on a few datasets. In the other benchmark, zero-shot scGPT and Geneformer did not consistently beat HVG, scVI or Harmony embeddings.",
+   "methods": [
+    {
+     "name": "scCDCG",
+     "what_it_is": "Cut-informed graph embedding clustering for scRNA-seq",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Led 14 methods with an average ACC of 81.29. On Muris Brain, it scored 95.55 versus GeneFormer's 62.71."
+    },
+    {
+     "name": "scMAE",
+     "what_it_is": "Masked-autoencoder clustering for scRNA-seq",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Ranked second on average ACC (78.24). Beat scGPT on Sapiens Trachea (65.78 vs 39.14) but trailed it on Muris Kidney (55.52 vs 61.92)."
+    },
+    {
+     "name": "scNAME",
+     "what_it_is": "Masked-autoencoder neighborhood contrastive clustering",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Ranked third on average ACC (74.88). Beat scGPT on Sapiens Testis (63.05 vs 50.99) and Trachea (70.71 vs 39.14)."
+    },
+    {
+     "name": "SC3",
+     "what_it_is": "Traditional consensus clustering for scRNA-seq",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Averaged 70.34 ACC. Beat scGPT on Sapiens Ear Utricle but trailed scGPT and GeneFormer on Muris Brain."
+    },
+    {
+     "name": "Leiden",
+     "what_it_is": "Graph community clustering in Seurat",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Averaged 65.06 ACC. Beat scGPT on Sapiens Testis (62.86 vs 50.99) but trailed it on Muris Brain (40.84 vs 59.54)."
+    },
+    {
+     "name": "HVG",
+     "what_it_is": "Represents each cell using 2,000 highly variable genes",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Zero-shot scGPT and Geneformer did not consistently beat this baseline across datasets."
+    },
+    {
+     "name": "scVI",
+     "what_it_is": "Scalable generative model trained on each dataset",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Zero-shot scGPT and Geneformer had mixed results against its embeddings. The authors give no numerical results."
+    },
+    {
+     "name": "Harmony",
+     "what_it_is": "Shared embedding adjustment method trained on each dataset",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Zero-shot scGPT and Geneformer had mixed results against its embeddings. The authors give no numerical results."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V097",
+     "where": "Results, 'Performance of Biological Foundation Models'; Table 2 (clustering ACC of 14 methods on 36 datasets) and Table 3 (foundation models on 11 datasets)",
+     "quote": "Compared with the clustering methods listed in Tab. 2, biological foundation models exhibit a marked performance gap in clustering tasks.",
+     "finding": "The authors report a marked gap in clustering performance. Foundation-model embeddings scored 8.34 to 62.71 on ACC, while 14 dedicated methods averaged 49.48 to 81.29. scGPT did moderately better on a few datasets.",
+     "name": "scCluBench",
+     "url": "https://ojs.aaai.org/index.php/AAAI/article/view/37110",
+     "year": 2026,
+     "venue": "AAAI",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V108",
+     "where": "Results and discussion (cell embedding section); Fig. 1A-B; Conclusions",
+     "quote": "Overall, our findings demonstrate that scGPT and Geneformer in zero-shot configurations perform inconsistently compared to cell embeddings derived from HVG or generated using scVI or Harmony.",
+     "finding": "In zero-shot cell-type separation, scGPT and Geneformer did not consistently beat HVG, scVI or Harmony embeddings across datasets.",
+     "name": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03574-x",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "batch_integration": {
+   "key": "batch_integration",
+   "how_summary": "Batch integration is a predictive task that uses cell embeddings. Most methods embed cells from all batches zero-shot. Benchmarks score these embeddings with scIB-style metrics for batch mixing and biology conservation. Some models use fine-tuning on the batches or training with batch tokens or adversarial losses. A few integrate generated profiles instead of raw data. Benchmarks most often tested zero-shot use (6 settings), with 5 mixed settings and 1 fine-tuned setting.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Zero-shot embeddings",
+     "kind": "embedding_readout",
+     "description": "Embed cells from every batch with the frozen model, without batch labels, and check whether cells group by type rather than by donor, study or technology.",
+     "examples": [
+      "P023",
+      "P040",
+      "P054",
+      "P043"
+     ]
+    },
+    {
+     "label": "Fine-tuning on the batches",
+     "kind": "predictive",
+     "description": "Update the model on the datasets to be merged, sometimes with contrastive or optimal-transport losses or LoRA, then use the new embeddings.",
+     "examples": [
+      "P044",
+      "P203",
+      "P052",
+      "P156"
+     ]
+    },
+    {
+     "label": "Batch-aware tokens or losses",
+     "kind": "predictive",
+     "description": "Give the model batch or assay tokens, or add an adversarial loss, so it learns cell embeddings that ignore the technical source of the data.",
+     "examples": [
+      "P183",
+      "P187",
+      "P109"
+     ]
+    },
+    {
+     "label": "Integrating generated profiles",
+     "kind": "generative",
+     "description": "Generate cleaner data, such as imputed or denoised expression or predicted protein levels, and use those outputs in place of raw measurements for integration.",
+     "examples": [
+      "P303",
+      "P101",
+      "P204"
+     ]
+    },
+    {
+     "label": "Embeddings built from text",
+     "kind": "text",
+     "description": "Build cell embeddings using language model embeddings of gene descriptions or cell sentences, or by aligning cells with text. Use the resulting embeddings for zero-shot prediction.",
+     "examples": [
+      "P233",
+      "P226",
+      "P232",
+      "P234"
+     ]
+    }
+   ],
+   "specialized_summary": "Across five benchmarks, specialized methods and simple baselines usually matched or beat scFMs. Harmony, ResPAN, scVI, Scanorama, PCA and HVG embeddings beat most zero-shot scFMs. In one benchmark, HVG selection alone scored best on every dataset. Fine-tuned scGPT and SCimilarity came closer to scVI. One benchmark found that scFM embeddings preserved biological relationships better than simple baselines.",
+   "methods": [
+    {
+     "name": "scVI",
+     "what_it_is": "Variational autoencoder for single-cell integration",
+     "kind": "specialized_method",
+     "n_papers": 5,
+     "versus_scfms": "Matched or beat scFMs in most comparisons across 5 benchmarks. It trailed zero-shot scGPT on complex datasets, and one paper reported overcorrection."
+    },
+    {
+     "name": "Harmony",
+     "what_it_is": "Iterative batch correction in PCA space",
+     "kind": "specialized_method",
+     "n_papers": 4,
+     "versus_scfms": "Beat all zero-shot scFMs and fine-tuned scGPT overall in scEval. Results elsewhere varied. It trailed fine-tuned scGPT on scIB and zero-shot scGPT on complex data."
+    },
+    {
+     "name": "HVG",
+     "what_it_is": "Highly variable genes used directly as the embedding",
+     "kind": "simple_baseline",
+     "n_papers": 3,
+     "versus_scfms": "Scored best on every dataset in one benchmark and often beat SSL and Geneformer in another. Its rank in a third benchmark depended on the metric."
+    },
+    {
+     "name": "PCA",
+     "what_it_is": "Embedding from the top principal components of the expression data",
+     "kind": "simple_baseline",
+     "n_papers": 2,
+     "versus_scfms": "Often beat SSL and Geneformer. On scIB, it beat zero-shot scGPT and Geneformer and roughly matched fine-tuned scGPT."
+    },
+    {
+     "name": "ResPAN",
+     "what_it_is": "Task-specific batch-effect correction method",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Beat all zero-shot scFMs in scEval. Fine-tuned scGPT beat it on only 1 of 11 datasets."
+    },
+    {
+     "name": "Scanorama",
+     "what_it_is": "Batch integration method",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Scored 0.587 on scIB versus 0.515 for zero-shot Geneformer and 0.488 for zero-shot scGPT, about level with fine-tuned scGPT (0.584)."
+    },
+    {
+     "name": "scANVI",
+     "what_it_is": "Extension of scVI that uses cell-type labels",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Scored 0.592 on scIB, ahead of zero-shot Geneformer and scGPT and fine-tuned scGPT (0.584). Results on scGraph were mixed."
+    },
+    {
+     "name": "BBKNN",
+     "what_it_is": "Batch-balanced nearest-neighbor alignment",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Roughly matched zero-shot Geneformer on scIB (0.509 vs 0.515). Had the highest scGraph scores on fetal lung but scored 0.075 on fibroblasts."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V108",
+     "where": "Results and discussion (batch integration section); Fig. 1C-E; Table S2",
+     "quote": "Surprisingly, the best batch integration scores for all datasets were achieved by selecting HVG (Additional file 1: Table S2).",
+     "finding": "HVG selection scored best on every dataset. scVI and Harmony beat scGPT only on batches with purely technical differences. Geneformer trailed most methods.",
+     "name": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03574-x",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V099",
+     "where": "Section 2.3.1 (Batch Effect Correction), zero-shot comparison figure",
+     "quote": "According to this figure, task‐specific methods such as Harmony and ResPAN surpass the rest of the single‐cell FMs, implying that the ability of FMs to remove the batch effect is limited under the zero‐shot setting.",
+     "finding": "In zero-shot batch correction, Harmony and ResPAN scored higher than all eight scFMs tested.",
+     "name": "scEval",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V099",
+     "where": "Section 2.3.1 (Batch Effect Correction); Section 2.6.2 (Stability Analysis); Table 2",
+     "quote": "scGPT outperformed ResPAN in one of the 11 datasets and outperformed Harmony in 2 of the 11 datasets, while Harmony had an overall best performance.",
+     "finding": "With fine-tuning, scGPT beat ResPAN on 1 of 11 datasets and Harmony on 2 of 11. Harmony had the best overall score.",
+     "name": "scEval",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V093",
+     "where": "Results, 'Saturation behavior replicates for zero-shot batch integration'; Fig. 4a; Supplementary Figs. 11-14",
+     "quote": "As observed with cell-type classification, the absolute performances of SSL and Geneformer were often exceeded by both simpler approaches (that is, pretrained PCA and scVI) and baselines (that is, using HCGs as embeddings and PCA).",
+     "finding": "HVG and PCA baselines, pretrained PCA and scVI often beat SSL and Geneformer. SCimilarity performed similarly to scVI.",
+     "name": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+     "url": "https://www.nature.com/articles/s41592-026-03120-y",
+     "year": 2026,
+     "venue": "Nature Methods",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V101",
+     "where": "Extended Data Tables 2 and 3; Fig. 1b; main text, first results paragraph",
+     "quote": "Across all datasets, Islander consistently outperformed all baseline strategies across all 12 metrics11 (Fig. 1b,c, Extended Data Table 2 and Supplementary Tables 3–12).",
+     "finding": "On the fetal lung atlas, zero-shot Geneformer (0.515) and scGPT (0.488) scored below PCA and most integration methods on scIB. Islander, trained with labels, scored highest.",
+     "name": "Limitations of cell embedding metrics assessed using drifting islands",
+     "url": "https://www.nature.com/articles/s41587-025-02702-z",
+     "year": 2025,
+     "venue": "Nature Biotechnology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V107",
+     "where": "Results, 'Diving deep into the cell representation space' (Fig. 2); Discussion; Methods, Baselines",
+     "quote": "Overall, the integrated cell representation space learned by scFMs better preserves biologically relevant relationships than simple baseline models, a strength overlooked in previous studies.",
+     "finding": "Zero-shot scFM embeddings preserved biological relationships among cell types better than simple baselines. The authors also report that scFMs did not consistently beat those baselines.",
+     "name": "Biology-driven insights into the power of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "multiomic_integration": {
+   "key": "multiomic_integration",
+   "how_summary": "Multi-omic integration is a predictive task that uses embeddings. Some scFMs fine-tune on paired data to produce one joint embedding per cell. Others train separate modality encoders with a contrastive loss that places RNA-only and ATAC-only cells in a shared space for cross-modal matching and label transfer. The benchmarks tested scFMs both zero-shot and after adaptation. Model papers mostly used fine-tuning.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Fine-tuning on paired multi-omic data",
+     "kind": "predictive",
+     "description": "Add tokens for the second layer, such as peaks or proteins, and fine-tune so one embedding summarizes all measured layers of each cell.",
+     "examples": [
+      "P044",
+      "P203"
+     ]
+    },
+    {
+     "label": "Contrastively aligned modality encoders",
+     "kind": "embedding_readout",
+     "description": "Train separate RNA and chromatin encoders with a CLIP-style loss, then match unpaired cells from the two assays in a shared embedding space.",
+     "examples": [
+      "P212",
+      "P108",
+      "P205",
+      "P199"
+     ]
+    },
+    {
+     "label": "Zero-shot embedding and label transfer in a shared space",
+     "kind": "embedding_readout",
+     "description": "Use the shared embedding without retraining to integrate new datasets or transfer labels from cells with RNA measurements to cells with only chromatin measurements.",
+     "examples": [
+      "P210",
+      "P216"
+     ]
+    },
+    {
+     "label": "Multimodal language model",
+     "kind": "text",
+     "description": "A gene encoder supplies input to a language model trained on questions and answers about cells from different assays. The resulting cell representations serve to integrate RNA and ATAC data.",
+     "examples": [
+      "P288"
+     ]
+    }
+   ],
+   "specialized_summary": "In both benchmarks, specialized methods beat scFMs at integrating RNA and chromatin accessibility. In SCMBench, GLUE, scJoint, scMDC and Seurat4 outperformed scGPT, Geneformer, scFoundation and UCE. In scEval, fine-tuned scGPT scored below 0.5 and trailed scJoint and GLUE.",
+   "methods": [
+    {
+     "name": "GLUE (scGLUE)",
+     "what_it_is": "Graph-guided variational autoencoder for integrating modalities",
+     "kind": "specialized_method",
+     "n_papers": 2,
+     "versus_scfms": "Beat scGPT, Geneformer, scFoundation and UCE in SCMBench and fine-tuned scGPT in scEval. Both benchmarks recommended it."
+    },
+    {
+     "name": "scJoint",
+     "what_it_is": "Semi-supervised transfer learning that aligns paired or unpaired RNA and ATAC data",
+     "kind": "specialized_method",
+     "n_papers": 2,
+     "versus_scfms": "Ranked among the top two for integration accuracy in SCMBench and first in unpaired settings. Beat fine-tuned scGPT in scEval."
+    },
+    {
+     "name": "Seurat4",
+     "what_it_is": "Weighted-nearest-neighbor integration of modalities",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Ranked among the top methods for integration accuracy in SCMBench, especially on unpaired data, ahead of all four scFMs."
+    },
+    {
+     "name": "scMDC",
+     "what_it_is": "Multimodal deep clustering with a shared encoder",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "SCMBench named it a top method for integration accuracy, ahead of the four scFMs."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V095",
+     "where": "Results: Benchmarking data integration on paired and unpaired datasets; Tailored method selection guide; Foundation models section",
+     "quote": "Our analysis reveals that FMs generally underperform compared to state-of-the-art DMs in single-cell multi-omics data alignment and integration tasks.",
+     "finding": "GLUE, scJoint, scMDC and Seurat4 beat all four scFMs on integration accuracy. Zero-shot scFMs performed worse than specialized deep learning methods.",
+     "name": "SCMBench",
+     "url": "https://www.nature.com/articles/s41467-026-72570-x",
+     "year": 2026,
+     "venue": "Nature Communications",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V099",
+     "where": "Section 2.3.2; Discussion; Table 2",
+     "quote": "For the Batch Effect Correction and Multi‐omic Data Integration tasks, single‐cell FMs did not outperform task‐specific SOTA methods.",
+     "finding": "scGPT, the only scFM tested, scored below 0.5 on RNA and ATAC integration and trailed scJoint and scGLUE.",
+     "name": "scEval",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "multiomic_translation_or_imputation": {
+   "key": "multiomic_translation_or_imputation",
+   "how_summary": "Cross-modality translation uses scFMs to predict an unmeasured modality, such as protein from RNA, RNA from chromatin, or expression from histology. Most approaches are generative. Models fine-tuned on paired data decode the missing modality. Some models predict it zero-shot using a shared vocabulary or aligned embedding space. Image models pair a pathology encoder with an expression decoder or retrieve matching profiles. Chromatin models predict expression directly by regression.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Fine-tuned cross-modal decoder",
+     "kind": "generative",
+     "description": "Fine-tune the model on paired cell data so it can use RNA or chromatin measurements to predict a missing layer, such as protein abundance or peak accessibility.",
+     "examples": [
+      "P204",
+      "P199",
+      "P203",
+      "P001"
+     ]
+    },
+    {
+     "label": "Zero-shot cross-modal generation",
+     "kind": "generative",
+     "description": "Predict an unmeasured layer for a new dataset without paired training data, using a joint vocabulary or modality alignment learned in pretraining.",
+     "examples": [
+      "P203",
+      "P210",
+      "P212",
+      "P213"
+     ]
+    },
+    {
+     "label": "Histology to expression",
+     "kind": "generative",
+     "description": "Encode H&E image patches to predict spot- or cell-level gene expression. Use a trained decoder or retrieve matching profiles from an embedding space shared by images and expression profiles.",
+     "examples": [
+      "P128",
+      "P132",
+      "P176",
+      "P151"
+     ]
+    },
+    {
+     "label": "Expression from chromatin or methylation",
+     "kind": "predictive",
+     "description": "Use regression to predict gene expression in a cell type from its chromatin accessibility or DNA methylation, with regulatory-region or CpG tokens as inputs.",
+     "examples": [
+      "P103",
+      "P101",
+      "P100",
+      "P302"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "expression_imputation": {
+   "key": "expression_imputation",
+   "how_summary": "Imputation is a generative use of scFMs. Models directly use the masked-expression objective from pretraining to fill in masked, dropped-out or low-depth values, often zero-shot. Other models fine-tune on the target dataset, upsample counts to a target read depth or decode expression from frozen embeddings to test what information the embeddings retain.",
+   "approach": "generative",
+   "modes": [
+    {
+     "label": "Zero-shot masked-value prediction",
+     "kind": "generative",
+     "description": "Hide some genes or values and use the pretrained model to predict them from the remaining data for that cell. This repeats the task the model learned during pretraining.",
+     "examples": [
+      "P028",
+      "P053",
+      "P069",
+      "P120"
+     ]
+    },
+    {
+     "label": "Denoising and read-depth enhancement",
+     "kind": "generative",
+     "description": "Treat a sparse cell as a low-depth sample and generate a denoised or higher-depth profile, sometimes by setting a target total count.",
+     "examples": [
+      "P045",
+      "P037",
+      "P089",
+      "P101"
+     ]
+    },
+    {
+     "label": "Fine-tuned imputation",
+     "kind": "generative",
+     "description": "Continue masked-value training on the target dataset, then fill in its missing or dropped-out values.",
+     "examples": [
+      "P050"
+     ]
+    },
+    {
+     "label": "Decoding from frozen embeddings",
+     "kind": "embedding_readout",
+     "description": "Train a lightweight decoder or linear probe on frozen cell embeddings to reconstruct expression, mainly to test how much detail the embeddings retain.",
+     "examples": [
+      "P086",
+      "P077",
+      "P119",
+      "P066"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one benchmark tested expression imputation, and it tested only scGPT. Zero-shot scGPT reconstructed masked expression no better than a naive baseline that predicts the mean. Adding cell embeddings helped only marginally.",
+   "methods": [
+    {
+     "name": "Naive mean baseline",
+     "what_it_is": "Predicts the mean expression value (averaged bin prediction)",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Beat zero-shot scGPT without cell embeddings. Adding embeddings improved scGPT only marginally, and it still did not outperform the baseline."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V108",
+     "where": "Results and discussion (gene expression reconstruction); Fig. 2D; Conclusions",
+     "quote": "Notably, scGPT without embeddings underperforms against a naive baseline of predicting the mean, and only marginally improves with the cell embeddings (Fig. D).",
+     "finding": "Zero-shot scGPT reconstructed masked expression no better than a naive mean predictor and improved only marginally with cell embeddings.",
+     "name": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03574-x",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "trajectory_or_dynamics": {
+   "key": "trajectory_or_dynamics",
+   "how_summary": "Most scFMs use cell embeddings for trajectory prediction. Standard tools such as PAGA, Slingshot or diffusion pseudotime take the embeddings as input, usually in a zero-shot setting. A few newer models generate cell states at unseen time points or ages, and some use in silico perturbation to move cells along a trajectory. The one benchmark setting tested zero-shot embeddings.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Using embeddings in trajectory tools",
+     "kind": "embedding_readout",
+     "description": "Embed cells with the model, then apply PAGA, Slingshot or diffusion pseudotime to the embeddings to order cells along a developmental trajectory.",
+     "examples": [
+      "P008",
+      "P013",
+      "P054",
+      "P106"
+     ]
+    },
+    {
+     "label": "Generating later cell states",
+     "kind": "generative",
+     "description": "Use the starting cell state and a specified time or step to generate the expected later state, for example during aging or development.",
+     "examples": [
+      "P084",
+      "P125"
+     ]
+    },
+    {
+     "label": "In silico perturbation along a trajectory",
+     "kind": "in_silico_perturbation",
+     "description": "Change a gene or factor in silico and check whether cells move toward an older, younger or reprogrammed state.",
+     "examples": [
+      "P084",
+      "P214"
+     ]
+    },
+    {
+     "label": "Attribution of transition drivers",
+     "kind": "interpretation",
+     "description": "Use integrated gradients on a trained model to rank the genes that drive a cell-state transition.",
+     "examples": [
+      "P208"
+     ]
+    }
+   ],
+   "specialized_summary": "Evidence comes from a single multi-omics benchmark, SCMBench. MOFA preserved trajectories best in paired data and Cobolt in unpaired data. scGPT preserved trajectory information better than many specialized methods, and UCE did well on mouse data and developmental trajectories.",
+   "methods": [
+    {
+     "name": "MOFA",
+     "what_it_is": "Multi-omic factor analysis with variational Bayesian inference",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Best trajectory conservation in paired settings, with the top score on PBMC-10k (0.9307)."
+    },
+    {
+     "name": "Cobolt",
+     "what_it_is": "Multimodal variational autoencoder with a hierarchical generative model",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Best trajectory conservation in unpaired settings."
+    },
+    {
+     "name": "Harmony",
+     "what_it_is": "Batch correction on PCA features of concatenated RNA and ATAC",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Performance varied with dataset characteristics."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V095",
+     "where": "Results: Assessing trajectory alignment for enhanced biological dynamics",
+     "quote": "Our comprehensive assessment of TC across diverse settings reveals that MOFA excels in paired integration scenarios while Cobolt performs best in unpaired settings.",
+     "finding": "MOFA preserved trajectories best in paired data and Cobolt in unpaired data. scGPT preserved trajectory information better than many specialized methods.",
+     "name": "SCMBench",
+     "url": "https://www.nature.com/articles/s41467-026-72570-x",
+     "year": 2026,
+     "venue": "Nature Communications",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "cell_generation": {
+   "key": "cell_generation",
+   "how_summary": "For cell generation, autoregressive or masked scFMs generate a cell's genes or expression values given a cell type, donor, metadata or text prompt. Language-model-based scFMs represent each generated cell as a sentence of gene names. Some models decode edited latent representations of cells or generate cell images. Benchmarks tested fine-tuned and mixed settings.",
+   "approach": "generative",
+   "modes": [
+    {
+     "label": "Conditional gene-sequence generation",
+     "kind": "generative",
+     "description": "Generate a cell's genes one token at a time, in expression rank order or as learned codes. Condition generation on tokens for cell type, tissue, age or other metadata.",
+     "examples": [
+      "P043",
+      "P084",
+      "P274"
+     ]
+    },
+    {
+     "label": "Text-prompted cell sentences",
+     "kind": "text",
+     "description": "Given a prompt such as a cell type name or description, a language model generates a sentence of ranked gene names or decodes an expression vector.",
+     "examples": [
+      "P235",
+      "P263",
+      "P262",
+      "P229"
+     ]
+    },
+    {
+     "label": "Decoding edited latent cells",
+     "kind": "generative",
+     "description": "Edit or sample a cell embedding, for example to switch species or sex, then decode it into a full expression profile.",
+     "examples": [
+      "P089",
+      "P187"
+     ]
+    },
+    {
+     "label": "Generating cell images",
+     "kind": "generative",
+     "description": "Use flow matching on joint image and expression representations to generate images of cell morphology as it changes from a control state toward a target condition.",
+     "examples": [
+      "P145"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one benchmark, scEval, tested cell generation, and fine-tuned scGPT was the only scFM it tested. scEval rated task-specific simulators higher for generating scRNA-seq data. The authors recommend scDesign3 as a starting point given its clear advantage.",
+   "methods": [
+    {
+     "name": "scDesign3",
+     "what_it_is": "Statistical simulator for scRNA-seq data",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Clearly outperformed fine-tuned scGPT in UMAP comparisons. The authors recommend it as a starting point."
+    },
+    {
+     "name": "Splatter",
+     "what_it_is": "scRNA-seq data simulator",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "The authors group it with task-specific methods that beat scFMs. The available text gives no direct comparison with scGPT."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V099",
+     "where": "Section 2.5.2 (Simulation Analysis); Table 2",
+     "quote": "scFMs performed worse than task‐specific methods for simulating scRNA‐seq datasets.",
+     "finding": "The benchmark rated scGPT below task-specific methods overall for simulating scRNA-seq data. scDesign3 had a clear advantage.",
+     "name": "scEval",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "gene_function_or_embedding": {
+   "key": "gene_function_or_embedding",
+   "how_summary": "scFMs use gene embeddings to predict gene function. Models take a gene's vector from the input token table or its contextual output in cells. They use a simple classifier or compare the vector by similarity to labels such as dosage sensitivity, chromatin state, pathway membership or protein interactions. Common approaches use frozen embeddings with a small head, which some papers call zero-shot, or Geneformer-style fine-tuning on labeled genes. The peer-reviewed benchmarks in the catalog used fine-tuned models. Text-based models derive gene vectors from descriptions in the literature rather than from expression.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Frozen gene embeddings with a simple classifier",
+     "kind": "embedding_readout",
+     "description": "Extract static or contextual gene embeddings without further training. Fit logistic regression, a random forest or a linear layer to labeled genes, for example to distinguish dosage-sensitive from dosage-insensitive transcription factors.",
+     "examples": [
+      "P028",
+      "P039",
+      "P002",
+      "P127"
+     ]
+    },
+    {
+     "label": "Fine-tuning on labeled genes",
+     "kind": "predictive",
+     "description": "Fine-tune the whole model with a gene-token classification head to label each gene in context across many cells. Geneformer reported strong results with about 10,000 cells.",
+     "examples": [
+      "P052",
+      "P010",
+      "P073",
+      "P048"
+     ]
+    },
+    {
+     "label": "Embedding similarity, clustering and pair prediction",
+     "kind": "embedding_readout",
+     "description": "Compare gene embeddings by cosine similarity or cluster them and test the clusters for GO, pathway or STRING enrichment. Use paired embeddings to score gene-gene, protein-protein or ligand-receptor interactions, either directly or with a small classifier.",
+     "examples": [
+      "P098",
+      "P059",
+      "P016",
+      "P312"
+     ]
+    },
+    {
+     "label": "Gene embeddings from text and language models",
+     "kind": "text",
+     "description": "Embed gene summaries with a general language model, or train an LLM on cell sentences made of ranked gene names. Use the resulting gene vectors as inputs to the same classifiers.",
+     "examples": [
+      "P233",
+      "P232",
+      "P244",
+      "P259"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one benchmark assessed gene embeddings, with scGPT as the only scFM. Simple Gene Ontology feature vectors produced embeddings that best reflected pathway membership. The text-based scELMO ranked next, followed by scGPT. scGPT beat scELMO only on the CollecTRI regulatory network.",
+   "methods": [
+    {
+     "name": "Gene Ontology (GO) feature vectors",
+     "what_it_is": "Gene-by-GO-term matrix reduced to 256 principal components",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "In the only benchmark, its gene embeddings reflected pathways better than scGPT's."
+    },
+    {
+     "name": "scELMO",
+     "what_it_is": "Gene embeddings built from GPT-3.5 text descriptions of genes",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Beat scGPT on pathway similarity but lost to it on the CollecTRI regulatory network."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V016",
+     "where": "Results (Supplementary Fig. 2); Discussion; Methods 'Gene embedding similarities'",
+     "quote": "We found that GO feature similarity had the highest intra-pathway similarity, followed by scELMO and scGPT, except in case of the CollecTRI gene regulatory network database, where scGPT outperformed scELMO (Supplementary Fig. 2).",
+     "finding": "GO feature vectors produced gene embeddings that reflected pathways better than scELMO or scGPT embeddings. scGPT beat scELMO only on the CollecTRI network.",
+     "name": "Benchmarking foundation cell models for post-perturbation RNA-seq prediction",
+     "url": "https://doi.org/10.1186/s12864-025-11600-2",
+     "year": 2025,
+     "venue": "BMC Genomics",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "gene_regulatory_network": {
+   "key": "gene_regulatory_network",
+   "how_summary": "scFMs infer regulatory networks mostly by reading a trained model rather than by training a new one. Edge scores come from attention or attributions between gene tokens, from cosine similarity of gene embeddings, or from the shift in other genes after a regulator is deleted or ablated in silico, and they are ranked against curated TF–target references such as TRRUST, DoRothEA or Omnipath. Some papers instead train a classifier on frozen or fine-tuned embeddings to label TF–target edges or a gene's network role, and a few prompt a generative model to list a regulator's likely targets. Peer-reviewed benchmarks used zero-shot attention or ablation scores and frozen embeddings with a simple head.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Scoring edges with attention and attribution",
+     "kind": "interpretation",
+     "description": "The method averages attention weights or gradient attributions between gene tokens across heads, layers and cells. It uses the averages as regulator-target scores and compares them with curated TF-target databases.",
+     "examples": [
+      "P037",
+      "P044",
+      "P204",
+      "P270"
+     ]
+    },
+    {
+     "label": "Gene-embedding similarity networks",
+     "kind": "embedding_readout",
+     "description": "Build a gene graph from cosine similarities between pretrained gene embeddings. Cluster the genes into modules or rank the edges. The resulting graph sometimes helps refine the output of a classical method such as DeepSEM.",
+     "examples": [
+      "P048",
+      "P027",
+      "P081",
+      "P022"
+     ]
+    },
+    {
+     "label": "Classifiers on frozen or fine-tuned representations",
+     "kind": "predictive",
+     "description": "A prediction head trained on frozen gene embeddings or a fine-tuned model labels gene pairs as TF-target edges. It can also classify genes as central or peripheral or identify targets of a known regulator.",
+     "examples": [
+      "P052",
+      "P028",
+      "P071",
+      "P077"
+     ]
+    },
+    {
+     "label": "In silico deletion, ablation or mutation",
+     "kind": "in_silico_perturbation",
+     "description": "The method removes a regulator from the input, ablates it or mutates its promoter sequence. It identifies the genes whose embeddings or predicted expression change most as the regulator's targets.",
+     "examples": [
+      "P092",
+      "P298",
+      "P214",
+      "P048"
+     ]
+    },
+    {
+     "label": "Prompting a generative model",
+     "kind": "generative",
+     "description": "The method predicts target genes by prompting a generative model with a regulator or inspecting a decoder pretrained to generate regulon sequences. It checks the predictions against STRING or collections of TF-target pairs.",
+     "examples": [
+      "P035",
+      "P254"
+     ]
+    }
+   ],
+   "specialized_summary": "In four benchmarks, scGPT-derived edge scores matched or beat classical GRN methods such as GENIE3, GRNBoost2, SCENIC and simple correlation. The margins were small and often not significant. Absolute accuracy remained low for every method. In one study, expression level confounded Geneformer attention edges more than it did plain Spearman correlation.",
+   "methods": [
+    {
+     "name": "Spearman correlation",
+     "what_it_is": "Rank correlation of TF and target expression across cells",
+     "kind": "simple_baseline",
+     "n_papers": 3,
+     "versus_scfms": "Trailed scGPT in two benchmarks and tied it in immune cells. After expression correction, it retained more TRRUST signal than Geneformer attention."
+    },
+    {
+     "name": "Pearson correlation",
+     "what_it_is": "Linear correlation of TF and target expression across cells",
+     "kind": "simple_baseline",
+     "n_papers": 2,
+     "versus_scfms": "Trailed scGPT on matched AUPR in both benchmarks, though it beat scGPT causal scores in immune cells in the original runs."
+    },
+    {
+     "name": "GENIE3",
+     "what_it_is": "Random-forest regression of each target gene on candidate TFs",
+     "kind": "specialized_method",
+     "n_papers": 2,
+     "versus_scfms": "Trailed scGPT in both benchmarks and scored near the random control in one."
+    },
+    {
+     "name": "GRNBoost2",
+     "what_it_is": "Gradient-boosted tree regression of each target gene on candidate TFs",
+     "kind": "specialized_method",
+     "n_papers": 2,
+     "versus_scfms": "Trailed scGPT in both benchmarks and scored near the random control in one."
+    },
+    {
+     "name": "Partial correlation (GGM)",
+     "what_it_is": "Partial correlation from a regularized precision matrix (graphical model)",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Came closest to scGPT in lung (0.652 vs 0.727 AUPR). It exceeded scGPT's 0.62 on the reproducible substrate but trailed scGPT elsewhere."
+    },
+    {
+     "name": "SCENIC",
+     "what_it_is": "Regulon inference pipeline tested with GRNBoost2 and pruned variants",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Both variants matched the random control and trailed all six scGPT probe edge sets."
+    },
+    {
+     "name": "Confound plus Pearson and GENIE3-style model",
+     "what_it_is": "Logistic regression on expression confounds, co-expression and GENIE3-style scores",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Adding scFM geometry raised its AUROC by 0.02 to 0.09. The authors did not compare the two separately."
+    },
+    {
+     "name": "ARACNE",
+     "what_it_is": "Mutual-information network with pruning of indirect edges",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Below scGPT in all three tissues (AUPR 0.50 to 0.52 vs 0.60 to 0.73)."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V077",
+     "where": "Table 6, Fig. 6 and Table 7 (Results: Comparison with classical GRN inference methods; Equal-information study); Table 2 for coexpression and attention baselines",
+     "quote": "On the matched benchmark scGPT leads classical and neural baselines at the shared 120-cell budget, but the lead narrows as the classical methods are given more cells, confirming this is a signal-efficiency result, not general superiority.",
+     "finding": "At a matched 120-cell budget, scGPT's AUPR was at or above every classical and neural GRN method, but the margins were small (immune 0.596 vs Spearman 0.594).",
+     "name": "Causal intervention validation of gene regulatory signals in scGPT",
+     "url": "https://doi.org/10.1016/j.jbi.2026.105080",
+     "year": 2026,
+     "venue": "Journal of Biomedical Informatics",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V078",
+     "where": "Section 4.2, Tables 2 and 3; Section 4.5, Table 8; Fig. 2",
+     "quote": "The probe-derived methods occupy the top six positions under both schemes, with at most a one-position perturbation after normalization, confirming that the probe-to-classical separation is genuine and not an artifact of coverage differences.",
+     "finding": "Six scGPT probe edge sets ranked above GENIE3, GRNBoost2, SCENIC, PIDC, correlation and a random control. The gap was not significant, and all stayed far below the ceiling.",
+     "name": "Partial-label metric ceilings for evaluating gene regulatory networks inferred from single-cell foundation models",
+     "url": "https://doi.org/10.1016/j.biosystems.2026.105864",
+     "year": 2026,
+     "venue": "Biosystems",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V075",
+     "where": "Tables 1, 2, 6, 7, 9 and 10; Results sections on cross-domain signal, grouped cross-validation and GRN complementarity; Abstract",
+     "quote": "The geometric signal is therefore a usable orthogonal evidence channel for re-ranking candidate edges within a known gene universe, while its modest absolute AUROC (0.60–0.69) means it is not a stand-alone GRN caller.",
+     "finding": "Adding embedding geometry from scGPT and Geneformer slightly improved AUROC over confound-only and Pearson plus GENIE3-style models. The gain disappeared when folds shared no TF or target.",
+     "name": "Residual-stream geometry of single-cell foundation models carries incremental gene-regulatory signal across tissues",
+     "url": "https://link.springer.com/article/10.1186/s12859-026-06538-5",
+     "year": 2026,
+     "venue": "BMC Bioinformatics",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V089",
+     "where": "Results, 'No incremental pairwise value on the perturbation-target prediction task' (residualisation, Fig. S4) and 'Cross-cell-type generalization of confound pattern'",
+     "quote": "attention edges lose 76% of their above-chance TRRUST signal under expression-covariate residualisation (AUROC ; OLS , GBDT ), while correlation edges retain 91%",
+     "finding": "In K562 cells, correcting for expression removed most of the TRRUST signal from Geneformer attention edges. Spearman correlation edges retained most of their signal.",
+     "name": "Systematic evaluation of single-cell foundation model interpretability: attention-derived edge scores add no incremental value over gene-level features for perturbation-target prediction",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13390336/",
+     "year": 2026,
+     "venue": "BMC Genomics",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "gene_programs_interpretability": {
+   "key": "gene_programs_interpretability",
+   "how_summary": "This task identifies gene programs by examining trained scFMs. Studies cluster pretrained or fine-tuned gene embeddings, examine attention maps between gene tokens or use gradient attributions to score each gene's contribution to a cell's embedding or label. They then test the resulting gene sets for pathway enrichment. Some studies average attribution scores to obtain gene-signature scores or factorize them across studies to find shared programs. Most use frozen pretrained models zero-shot, though some examine a fine-tuned model.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Clustering gene embeddings into programs",
+     "kind": "embedding_readout",
+     "description": "Build a nearest-neighbor graph from pretrained or fine-tuned gene embeddings. Cluster the graph, for example with Leiden, then test each cluster for enrichment in Reactome or other pathways.",
+     "examples": [
+      "P038",
+      "P044",
+      "P125",
+      "P039"
+     ]
+    },
+    {
+     "label": "Attention maps",
+     "kind": "interpretation",
+     "description": "The method aggregates attention between gene tokens or from the cell token to genes for each cell type or condition. It uses these scores to rank genes, identify hubs and group genes that receive attention together into programs.",
+     "examples": [
+      "P082",
+      "P013",
+      "P054",
+      "P069"
+     ]
+    },
+    {
+     "label": "Gradient attributions and saliency",
+     "kind": "interpretation",
+     "description": "Integrated gradients or saliency score each gene's influence on a cell embedding or prediction. Use the scores to rank genes within each cell, use them as signature scores, or factorize them with NMF to identify programs across studies.",
+     "examples": [
+      "P040",
+      "P043",
+      "P011",
+      "P153"
+     ]
+    },
+    {
+     "label": "Programs built into the input",
+     "kind": "interpretation",
+     "description": "The model represents cells as pathway, module or gene-set tokens. The learned token representations and their attention weights provide direct measures of program activity.",
+     "examples": [
+      "P063",
+      "P061",
+      "P008",
+      "P072"
+     ]
+    },
+    {
+     "label": "Text-aligned and language-model readouts",
+     "kind": "text",
+     "description": "Models aligned with text, or LLMs trained on cell sentences made of gene names, identify pathways or gene modules. They do this by matching cells to text or grouping genes in the language model's embedding space.",
+     "examples": [
+      "P234",
+      "P259",
+      "P292"
+     ]
+    }
+   ],
+   "specialized_summary": "One benchmark provides all the evidence and mostly tested SCimilarity attributions. Attribution scores ranked marker genes better than raw expression and identified cross-study gene programs better than expression-based NMF and topic models. They also beat five expression-based signature scoring methods. A topic model trained with batch labels did about as well as the attributions.",
+   "methods": [
+    {
+     "name": "Expression-based NMF",
+     "what_it_is": "Non-negative matrix factorization of log-normalized expression into gene programs",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Less stable than attribution-based NMF. It performed worse on the lung atlas, with no difference in cell-type performance on the ocular atlas."
+    },
+    {
+     "name": "Log-normalized expression",
+     "what_it_is": "Expression level used directly as the gene importance score",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Ranked cell type markers lower and tracked sequencing depth more than scFM attributions."
+    },
+    {
+     "name": "Mean expression",
+     "what_it_is": "Average expression of a signature's genes",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Lower F1 than mean SCimilarity attributions for predicting cell types from marker sets."
+    },
+    {
+     "name": "Supervised scETM (batch labels)",
+     "what_it_is": "scETM topic model trained with batch labels",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Performed about as well as SCimilarity attributions, slightly better at cell typing and equally well at reducing study effects."
+    },
+    {
+     "name": "Scanpy score_genes",
+     "what_it_is": "Scores signatures against background genes with similar expression levels",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Had lower F1 than mean attributions and incorrectly ranked CD4+ and CD8+ T cells across studies."
+    },
+    {
+     "name": "UCell",
+     "what_it_is": "Rank-based signature scoring using Mann-Whitney U statistics",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Had lower F1 than mean attributions (0.01 vs 0.29 in the club-cell example)."
+    },
+    {
+     "name": "ANS",
+     "what_it_is": "Adjusted neighborhood scoring with expression-matched control genes",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Had lower F1 than mean attributions (0.08 vs 0.29 in the club-cell example). Mean attributions won 23 of 32 tests."
+    },
+    {
+     "name": "JASMINE",
+     "what_it_is": "Scores signatures using gene ranks within each cell",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Had lower F1 than mean attributions (0.01 vs 0.29 in the club-cell example)."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V094",
+     "where": "Results 'Attributions enable signature scoring across scRNA-seq datasets'; Fig. 4b-f; Extended Data Figs. 6 and 8; Methods 'Supervised and unsupervised cell type prediction'",
+     "quote": "Mean attributions achieved the highest F1 score in 23/32 tests (Fig. 4b) and was the best-performing method across both supervised and unsupervised classification tasks (Fig. 4c,d and Extended Data Fig. 8).",
+     "finding": "Mean SCimilarity attributions beat ANS, JASMINE, Scanpy, UCell and mean expression at predicting cell types from marker gene sets.",
+     "name": "Scoring gene importance by interpreting single-cell foundation models",
+     "url": "https://www.nature.com/articles/s41587-026-03112-5",
+     "year": 2026,
+     "venue": "Nature Biotechnology",
+     "kind": "application"
+    },
+    {
+     "paper_id": "V094",
+     "where": "Fig. 1d, Fig. 2, Fig. 3b-h, Extended Data Figs. 2-3; Results 'Scoring the importance of genes using FM attributions' and 'Attribution scores capture biological importance'",
+     "quote": "In fact, when ranking detected genes in each cell, cell type markers rank significantly higher in attribution scores than in expression levels (two-sided Wilcoxon signed-rank P < 0.01).",
+     "finding": "Attributions from pretrained scFMs ranked cell type markers higher and tracked sequencing depth less than log-normalized expression.",
+     "name": "Scoring gene importance by interpreting single-cell foundation models",
+     "url": "https://www.nature.com/articles/s41587-026-03112-5",
+     "year": 2026,
+     "venue": "Nature Biotechnology",
+     "kind": "application"
+    },
+    {
+     "paper_id": "V094",
+     "where": "Results 'Attributions facilitate cross-study gene program discovery'; Fig. 3i-k; Extended Data Fig. 4",
+     "quote": "For this multistudy dataset, attribution-based NMF yielded more stable results across various random seeds, feature sets and numbers of components than expression-based NMF (Methods).",
+     "finding": "NMF on SCimilarity attributions found a Treg program with FOXP3 in its top ten genes far more often than NMF on expression.",
+     "name": "Scoring gene importance by interpreting single-cell foundation models",
+     "url": "https://www.nature.com/articles/s41587-026-03112-5",
+     "year": 2026,
+     "venue": "Nature Biotechnology",
+     "kind": "application"
+    },
+    {
+     "paper_id": "V094",
+     "where": "Results 'Attributions facilitate cross-study gene program discovery'; Extended Data Fig. 5; Discussion",
+     "quote": "Notably, attributions perform similarly to a supervised version of scETM topic modeling that incorporates batch labels.",
+     "finding": "On the lung atlas, attribution factors beat expression-based NMF, LDA and scETM and matched batch-supervised scETM. They gave no cell-type gain on the ocular atlas.",
+     "name": "Scoring gene importance by interpreting single-cell foundation models",
+     "url": "https://www.nature.com/articles/s41587-026-03112-5",
+     "year": 2026,
+     "venue": "Nature Biotechnology",
+     "kind": "application"
+    }
+   ]
+  },
+  "biomarker_detection": {
+   "key": "biomarker_detection",
+   "how_summary": "scFMs find markers mainly by reading a trained model. Attention, attributions or in silico gene perturbations on a model that separates cell states point to the genes that matter, and pipelines built on frozen cell embeddings turn them into candidate biomarker programs for outcomes such as therapy response. Generative models are also used to denoise, impute or augment expression before standard differential expression, and text-aligned models rank genes against a free-text query such as an organ name. Most uses are zero-shot or rely on frozen embeddings with a small head.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Attention and attribution in a state classifier",
+     "kind": "interpretation",
+     "description": "Attention or gradient-based scores identify which features rank highest in a model trained or fine-tuned to distinguish cell types, diseases or responders. The top genes, markers or regions become candidate biomarkers.",
+     "examples": [
+      "P142",
+      "P069",
+      "P187"
+     ]
+    },
+    {
+     "label": "Programs from frozen cell embeddings",
+     "kind": "embedding_readout",
+     "description": "Cluster or pool frozen cell or tissue embeddings without labels. Use the clusters most strongly associated with an outcome as multivariate biomarkers.",
+     "examples": [
+      "P142"
+     ]
+    },
+    {
+     "label": "Differential expression analysis using reconstructed or augmented expression",
+     "kind": "generative",
+     "description": "The model denoises or imputes cell data or generates extra cells. Standard differential expression or pathway tests then identify markers from the output, which helps when cells are few or their measurements are sparse.",
+     "examples": [
+      "P187",
+      "P066",
+      "P303"
+     ]
+    },
+    {
+     "label": "Text queries in a shared embedding space",
+     "kind": "text",
+     "description": "Cells and text share an embedding space. The method scores each cell against a free-text query, such as an organ name, and reports genes that track the score as markers.",
+     "examples": [
+      "P230"
+     ]
+    },
+    {
+     "label": "In silico perturbation of genes or gene pairs",
+     "kind": "in_silico_perturbation",
+     "description": "Perturb genes or gene pairs in the input. Use the change in a predicted property, such as cell-cell co-localization, to rank the genes that drive that property.",
+     "examples": [
+      "P141"
+     ]
+    }
+   ],
+   "specialized_summary": "Evidence comes from a single benchmark, SCMBench. Three specialized integration tools (bindSC, Seurat4 and scJoint) and a simple PCA baseline led biomarker detection. Results varied among scFMs. UCE performed about as well as several specialized methods, and zero-shot scGPT did well for NK cells.",
+   "methods": [
+    {
+     "name": "bindSC",
+     "what_it_is": "Integrates unpaired multi-omics data with a transition matrix and CCA",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Ranked among the top biomarker detection methods in one benchmark. Results varied among scFMs."
+    },
+    {
+     "name": "Seurat4",
+     "what_it_is": "Weighted-nearest-neighbor integration of multiple modalities",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Ranked among the top biomarker detection methods in one benchmark. Results varied among scFMs."
+    },
+    {
+     "name": "PCA",
+     "what_it_is": "Uses the top principal components for RNA and latent semantic indexing for ATAC",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "This simple baseline ranked among the top biomarker detection methods in one benchmark."
+    },
+    {
+     "name": "scJoint",
+     "what_it_is": "Semi-supervised transfer learning that aligns RNA and ATAC data",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Ranked among the top biomarker detection methods in one benchmark. Results varied among scFMs."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V095",
+     "where": "Results: Preservation of cellular identity supported by biomarker discovery; Foundation models section",
+     "quote": "Consistently, bindSC, Seurat4, PCA, and scJoint demonstrate superior performance, establishing themselves as effective methods for multi-omics biomarker discovery.",
+     "finding": "bindSC, Seurat4, PCA and scJoint led multi-omics biomarker detection, while scGPT, UCE, scFoundation and Geneformer gave mixed results.",
+     "name": "SCMBench",
+     "url": "https://www.nature.com/articles/s41467-026-72570-x",
+     "year": 2026,
+     "venue": "Nature Communications",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "perturbation_prediction": {
+   "key": "perturbation_prediction",
+   "how_summary": "Perturbation prediction is the main generative use of scFMs. Some studies fine-tune an scFM to predict expression after unseen genetic or chemical perturbations. Others use its frozen gene and cell embeddings in a dedicated perturbation model such as GEARS, CPA, CellOT or a state-transition decoder. Geneformer-style models delete or overexpress a gene in silico and measure the shift in the cell embedding. Language-model variants represent perturbed cells in text or give up/down answers. Most peer-reviewed benchmarks used fine-tuning or a mix of settings. A few tested probes on frozen embeddings.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Fine-tuning to generate post-perturbation expression",
+     "kind": "generative",
+     "description": "Fine-tune the pretrained model with a perturbation token or condition. Given control cells, it decodes the full post-perturbation profile, including for genes or combinations it did not see during training.",
+     "examples": [
+      "P044",
+      "P038",
+      "P050",
+      "P025"
+     ]
+    },
+    {
+     "label": "Frozen embeddings in a perturbation model",
+     "kind": "embedding_readout",
+     "description": "Replace the native features of GEARS, CPA, CellOT or a state-transition decoder with scFM gene or cell embeddings. Train only the downstream model on perturbation data.",
+     "examples": [
+      "P045",
+      "P048",
+      "P053",
+      "P127"
+     ]
+    },
+    {
+     "label": "Zero-shot in silico deletion or overexpression",
+     "kind": "in_silico_perturbation",
+     "description": "The method removes a gene token or moves it to the top of the ranked input. It scores the perturbation by how far the cell embedding shifts toward a target state, without using perturbation data.",
+     "examples": [
+      "P052",
+      "P314",
+      "P294",
+      "P084"
+     ]
+    },
+    {
+     "label": "Set-level transition and cell prompting",
+     "kind": "generative",
+     "description": "A decoder trained on large perturbation atlases takes a control cell or set of cells and a perturbation as input and predicts the perturbed cells. Prompts can specify new cell types, samples or time points.",
+     "examples": [
+      "P114",
+      "P088",
+      "P078",
+      "P125"
+     ]
+    },
+    {
+     "label": "Reverse perturbation retrieval",
+     "kind": "predictive",
+     "description": "Match observed perturbed cells to the profiles the model predicts for candidate perturbations to infer which gene or gene pair was perturbed.",
+     "examples": [
+      "P044",
+      "P038",
+      "P077",
+      "P312"
+     ]
+    },
+    {
+     "label": "Language-model generation",
+     "kind": "text",
+     "description": "The model generates perturbed cells as sentences of ranked gene names, or answers in text whether each gene's expression rises, falls or stays the same after a perturbation.",
+     "examples": [
+      "P235",
+      "P249",
+      "P247",
+      "P252"
+     ]
+    }
+   ],
+   "specialized_summary": "Perturbation prediction has the most evidence, and most of it favors baselines or specialized methods. In many benchmarks, simple baselines such as the training mean, an additive model or a linear model matched or beat scGPT, scFoundation and other scFMs. GEARS, PerturbNet or CPA often did better still. scGPT tied for first on single perturbations in one large benchmark. Some rankings reversed with the choice of metric.",
+   "methods": [
+    {
+     "name": "GEARS",
+     "what_it_is": "Graph neural network using Gene Ontology priors to predict perturbation effects",
+     "kind": "specialized_method",
+     "n_papers": 8,
+     "versus_scfms": "Far outperformed zero-shot scFM embeddings in one benchmark and beat them on DEGs in another. It performed similarly in most others and trailed in two."
+    },
+    {
+     "name": "Mean baseline (training mean)",
+     "what_it_is": "Uses the mean response to training perturbations as its prediction for every test perturbation",
+     "kind": "simple_baseline",
+     "n_papers": 6,
+     "versus_scfms": "Beat scFMs outright in two benchmarks and had mixed results in four. scGPT pulled ahead with more fine-tuning data."
+    },
+    {
+     "name": "Additive baseline",
+     "what_it_is": "Predicts the effect of a double perturbation by adding the two single-perturbation effects",
+     "kind": "simple_baseline",
+     "n_papers": 4,
+     "versus_scfms": "Beat all scFMs on combined perturbations in two benchmarks and remained hard to beat in a third. scGPT outperformed it only on some metrics."
+    },
+    {
+     "name": "Linear model",
+     "what_it_is": "Linear regression on PCA-style gene and perturbation embeddings",
+     "kind": "simple_baseline",
+     "n_papers": 4,
+     "versus_scfms": "Matched or beat scFMs on single perturbations in one benchmark and did relatively poorly in another. With pretrained embeddings, it beat all other methods."
+    },
+    {
+     "name": "CPA",
+     "what_it_is": "Autoencoder model of cell responses to perturbations and their combinations",
+     "kind": "specialized_method",
+     "n_papers": 3,
+     "versus_scfms": "Performed in the same range as frozen scFM decoders. It was the most accurate with abundant data in one benchmark but performed poorly on double perturbations in another."
+    },
+    {
+     "name": "No-change / control-mean baseline",
+     "what_it_is": "Assumes no perturbation effect and predicts the expression of unperturbed controls",
+     "kind": "simple_baseline",
+     "n_papers": 3,
+     "versus_scfms": "Beat fine-tuned scFMs for three of four drugs. No model beat it on genetic interactions. In one benchmark, it mostly trailed scFMs."
+    },
+    {
+     "name": "MLP baseline",
+     "what_it_is": "Small multilayer perceptron on raw expression or one-hot perturbation inputs",
+     "kind": "general_ml",
+     "n_papers": 3,
+     "versus_scfms": "Matched or beat zero-shot scFM embeddings on most datasets in one benchmark and had mixed results in another."
+    },
+    {
+     "name": "PerturbNet",
+     "what_it_is": "VAE-based model combining a convolutional network with a VAE",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Clearly beat fine-tuned scGPT and scFoundation at recovering differentially expressed genes for both single and combined perturbations."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V012",
+     "where": "Results, 'Double perturbation prediction' paragraph and Fig. 1; Methods, double perturbation benchmark setup",
+     "quote": "All models had a prediction error substantially higher than the additive baseline (Fig. ).",
+     "finding": "For double perturbations, adding the two single-perturbation effects gave lower error than scGPT, scFoundation, Geneformer, scBERT, UCE, GEARS or CPA.",
+     "name": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+     "url": "https://www.nature.com/articles/s41592-025-02772-6",
+     "year": 2025,
+     "venue": "Nature Methods",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V016",
+     "where": "Abstract; Results 'Benchmarking of post-perturbation RNA-seq prediction methods' (Fig. 1B-E, Supplementary Table 2); Discussion",
+     "quote": "Surprisingly, we found that even the simplest baseline model—taking the mean of training examples—outperformed scGPT and scFoundation.",
+     "finding": "The training-mean baseline beat fine-tuned scGPT and scFoundation on all four datasets. Random forests using Gene Ontology features beat the two scFMs by a larger margin.",
+     "name": "Benchmarking foundation cell models for post-perturbation RNA-seq prediction",
+     "url": "https://doi.org/10.1186/s12864-025-11600-2",
+     "year": 2025,
+     "venue": "BMC Genomics",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V015",
+     "where": "Section 3.1; Table 1 (Norman), Table 2 (Replogle), Figure 2",
+     "quote": "Our results across all datasets demonstrate that current-generation scFM embeddings offer no improvement over baseline models when evaluated on 2,000 HVGs or the top 20 DEGs.",
+     "finding": "Zero-shot embeddings from five scFMs did not consistently beat a mean baseline or a raw-expression MLP. GEARS ranked first on every dataset.",
+     "name": "PertEval-scFM",
+     "url": "https://proceedings.mlr.press/v267/wenteler25a.html",
+     "year": 2025,
+     "venue": "ICML",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V010",
+     "where": "Results, 'Prediction of unseen single-gene perturbations' (Fig. 2); Methods, 'Baseline model' and 'Model selection and setup'",
+     "quote": "PerturbNet emerged as the clear top performer, achieving a mean overlap accuracy of 0.56",
+     "finding": "Scores on absolute metrics were similar across models, but PerturbNet clearly beat fine-tuned scGPT and scFoundation at recovering differentially expressed genes.",
+     "name": "A systematic comparison of single-cell perturbation response prediction models",
+     "url": "https://www.science.org/doi/10.1126/sciadv.aed3414",
+     "year": 2026,
+     "venue": "Science Advances",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V011",
+     "where": "Results, 'Genetic perturbation setting'; Fig. 4a; limitations section",
+     "quote": "Across the 9 single-perturbation datasets, GenePert, scGPT and scouter demonstrated the best overall performance (Fig. 4a).",
+     "finding": "On nine single-perturbation datasets, scGPT tied with GenePert and scouter for best overall, while the linear and mean baselines did relatively poorly.",
+     "name": "Benchmarking algorithms for generalizable single-cell perturbation response prediction",
+     "url": "https://www.nature.com/articles/s41592-025-02980-0",
+     "year": 2025,
+     "venue": "Nature Methods",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V009",
+     "where": "Results text on unseen genetic perturbation; Fig. 2a–d; Extended Data Figs. 6–7; Supplementary Table 2",
+     "quote": "Under well-calibrated metrics, however, even these earlier models mostly outperform uninformative baselines (Fig. 2b–d and Extended Data Fig. 6c), suggesting that their perturbation-specific signal was present but obscured by metric choice.",
+     "finding": "scGPT did not beat the mean and control baselines on MSE or Pearson delta, but it usually beat them on better-calibrated metrics.",
+     "name": "Deep learning perturbation models can outperform baselines on calibrated metrics",
+     "url": "https://www.nature.com/articles/s41587-026-03307-w",
+     "year": 2026,
+     "venue": "Nature Biotechnology",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "drug_response": {
+   "key": "drug_response",
+   "how_summary": "scFMs predict drug response. Most papers keep the scFM frozen and use its cell embeddings in an existing drug-response model, such as DeepCDR for IC50 regression or SCAD for bulk-to-single-cell sensitivity transfer. Others fine-tune the scFM, often with LoRA, on labels that distinguish sensitive from resistant cells. To predict patient-level response, models pool cell or tissue embeddings with attention-based multiple-instance learning. A few instruction-tuned language models answer sensitivity questions in text. Peer-reviewed benchmarks most often used frozen embeddings with a prediction head and sometimes used fine-tuning.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Frozen embeddings in a drug-response model",
+     "kind": "embedding_readout",
+     "description": "Use scFM cell embeddings in place of the expression encoder in DeepCDR, SCAD, DeepDDS or a similar tool. Train only the drug model to predict IC50, sensitivity or synergy.",
+     "examples": [
+      "P045",
+      "P027",
+      "P177",
+      "P053"
+     ]
+    },
+    {
+     "label": "Fine-tuning with a response head",
+     "kind": "predictive",
+     "description": "Fine-tune the scFM, fully or with LoRA, together with a classification or regression head. Use sensitivity or resistance labels or IC50 values from cell lines or single cells.",
+     "examples": [
+      "P001",
+      "P096",
+      "P094"
+     ]
+    },
+    {
+     "label": "Patient-level pooling with multiple-instance learning",
+     "kind": "predictive",
+     "description": "Use attention-based multiple-instance learning or a set model to pool embeddings of cells, tiles or image tokens from one patient and predict that patient's response to therapy.",
+     "examples": [
+      "P142",
+      "P320",
+      "P018",
+      "P186"
+     ]
+    },
+    {
+     "label": "Instruction-tuned language models",
+     "kind": "text",
+     "description": "A text prompt represents cells as tokens or ranked gene names. The model answers in words whether the cells are sensitive or resistant to a drug.",
+     "examples": [
+      "P262",
+      "P317"
+     ]
+    },
+    {
+     "label": "Simulated perturbation as a proxy for response",
+     "kind": "in_silico_perturbation",
+     "description": "The model predicts the transcriptional effect of a drug or its target. It uses that shift, or the reversal of a disease signature, to predict which patients will respond or which drugs will produce a response.",
+     "examples": [
+      "P093",
+      "P115"
+     ]
+    }
+   ],
+   "specialized_summary": "Evidence is limited to three benchmarks with weak or undescribed comparison methods. scFMs beat a raw-count SCAD model, and substituting scFM embeddings improved DeepCDR's IC50 predictions. After fine-tuning, scFMs beat unnamed baselines in scDrugMap. With frozen layers, only some scFMs beat those baselines. The benchmarks report few numbers for the comparison methods.",
+   "methods": [
+    {
+     "name": "Baseline models (scDrugMap)",
+     "what_it_is": "The available text neither names nor defines the baseline models",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Every fine-tuned scFM beat the baseline. With frozen layers, some scFMs failed to beat it. Few-shot GPT4o-mini performed about as well as the baseline."
+    },
+    {
+     "name": "SCAD (raw counts)",
+     "what_it_is": "Bulk-to-single-cell transfer-learning model trained on raw counts of shared genes",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "All six scFMs beat it on AUROC and AUPRC when their embeddings replaced raw counts."
+    },
+    {
+     "name": "DeepCDR",
+     "what_it_is": "Cancer drug response model that predicts IC50 values",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Replacing its expression features with scFM embeddings generally improved IC50 prediction. Geneformer and scGPT gave the largest gains."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V109",
+     "where": "Results, 'Pooled-data evaluation in primary data collection' (Fig. 2b)",
+     "quote": "Unlike the results under the layer-freezing strategy, all models in the fine-tuning setting outperformed the baseline models across various tissue types.",
+     "finding": "After fine-tuning, all eight scFMs beat the unnamed baselines across tissue types, and scFoundation scored highest. With frozen layers, some scFMs failed to beat the baselines.",
+     "name": "scDrugMap",
+     "url": "https://www.nature.com/articles/s41467-025-67481-2",
+     "year": 2025,
+     "venue": "Nature Communications",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V107",
+     "where": "Results, 'Benchmarking analysis on drug sensitivity prediction' (Fig. 5a-b); Conclusion",
+     "quote": "In summary, our findings highlight that the state-of-the-art scFMs offer more informative cellular representations, outperform traditional approaches, and hold significant potential for tackling practical challenges in the single-cell research field.",
+     "finding": "With SCAD as the task model, embeddings from all six scFMs beat the raw-count SCAD baseline on four drugs. The authors give no numerical results for this comparison.",
+     "name": "Biology-driven insights into the power of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V114",
+     "where": "Results, 'BioLLM enables seamless integration of scFMs and specific bioinformatics tools'; Figure 5B-D; Methods, Drug response",
+     "quote": "The results indicated that replacing the gene expression feature extraction in DeepCDR with scFMs generally led to improved performance",
+     "finding": "Replacing DeepCDR's own expression feature extractor with scFM embeddings generally improved IC50 prediction, most clearly for Geneformer and scGPT.",
+     "name": "BioLLM",
+     "url": "https://www.sciencedirect.com/science/article/pii/S2666389925001746",
+     "year": 2024,
+     "venue": "Patterns",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V109",
+     "where": "Results, 'Few-shot learning for drug response prediction' (Fig. 5)",
+     "quote": "Overall, GPT4o-mini exhibited limited predictive performance, performing near or below baseline levels in most evaluation settings.",
+     "finding": "With few-shot examples, the general-purpose language model GPT4o-mini scored near or below the baseline in most settings.",
+     "name": "scDrugMap",
+     "url": "https://www.nature.com/articles/s41467-025-67481-2",
+     "year": 2025,
+     "venue": "Nature Communications",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "spatial_analysis": {
+   "key": "spatial_analysis",
+   "how_summary": "scFMs use cell or spot embeddings for spatial prediction. Studies cluster embeddings zero-shot to identify domains and niches, use linear probes or fine-tuning to assign niche, region and neighborhood labels, or supply embeddings to existing clustering or deconvolution tools. Generative models impute expression for genes missing from a targeted panel, predict expression from H&E images or simulate tissue responses to edits in a cell or neighborhood. Spatial models include neighboring cells, coordinates or image patches in the input. Model papers report zero-shot models, heads on frozen embeddings and fine-tuned models. The one benchmark (scEval) tested spatial imputation in mixed settings.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Clustering zero-shot embeddings into domains and niches",
+     "kind": "embedding_readout",
+     "description": "Use the pretrained model to embed cells or spots, then cluster the embeddings into spatial domains or niches without further training. Spatial models include neighboring cells or coordinates so the embeddings reflect tissue context.",
+     "examples": [
+      "P149",
+      "P183",
+      "P162",
+      "P190"
+     ]
+    },
+    {
+     "label": "Frozen embeddings with a small prediction head",
+     "kind": "predictive",
+     "description": "Train a linear probe, k-NN or small MLP on frozen embeddings to predict niche or region labels, neighborhood composition or cell density, or to transfer labels from dissociated to spatial cells.",
+     "examples": [
+      "P148",
+      "P182",
+      "P195",
+      "P091"
+     ]
+    },
+    {
+     "label": "Fine-tuning on spatial labels",
+     "kind": "predictive",
+     "description": "Use labeled spatial data to update the whole model or its LoRA adapters to predict domains, niches, regions or neighborhood composition.",
+     "examples": [
+      "P148",
+      "P149",
+      "P194",
+      "P183"
+     ]
+    },
+    {
+     "label": "Using embeddings in existing spatial tools",
+     "kind": "embedding_readout",
+     "description": "Use foundation model embeddings in place of the usual input features for an established spatial clustering, graph or deconvolution method, such as STAIG, STAGATE or GraphSAGE.",
+     "examples": [
+      "P128",
+      "P003",
+      "P013",
+      "P189"
+     ]
+    },
+    {
+     "label": "Cell-type deconvolution of spots",
+     "kind": "predictive",
+     "description": "Estimate the cell-type mix of each multi-cell spot by combining the model's spot or cell representations with a single-cell reference.",
+     "examples": [
+      "P194",
+      "P147",
+      "P151",
+      "P068"
+     ]
+    },
+    {
+     "label": "Imputing expression for genes missing from a spatial panel",
+     "kind": "generative",
+     "description": "Use the cell's measured genes, its neighbors or a dissociated reference to predict expression for genes the spatial assay did not measure. Some models need no single-cell reference.",
+     "examples": [
+      "P194",
+      "P130",
+      "P187",
+      "P068"
+     ]
+    },
+    {
+     "label": "Virtual spatial transcriptomics from histology",
+     "kind": "generative",
+     "description": "Predict spot- or cell-level expression from H&E image patches, usually with a pathology image encoder aligned to an expression encoder. Some methods also use the predicted maps to find domains or niches.",
+     "examples": [
+      "P150",
+      "P185",
+      "P140",
+      "P132"
+     ]
+    },
+    {
+     "label": "Simulating tissue changes in silico",
+     "kind": "in_silico_perturbation",
+     "description": "Edit a cell or its neighborhood, for example by knocking out a gene or by injecting or transplanting cells. Then predict how the cell and its neighbors respond.",
+     "examples": [
+      "P258",
+      "P306",
+      "P191"
+     ]
+    },
+    {
+     "label": "Spatial sentences for language models",
+     "kind": "text",
+     "description": "Represent cells and their neighbors as text listing ranked genes, with coordinates or sector prefixes. Use a language model to predict niches, neighbors or domains, or to answer questions about a region.",
+     "examples": [
+      "P263",
+      "P252",
+      "P258"
+     ]
+    },
+    {
+     "label": "Attention and perturbation analysis of spatial interactions",
+     "kind": "interpretation",
+     "description": "Examine attention weights between genes and neighboring cells, or perturb gene pairs, to identify the genes and cell contacts that drive niche structure, signaling or co-localization.",
+     "examples": [
+      "P161",
+      "P144",
+      "P141",
+      "P146"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one benchmark, scEval, compared two scFMs with Tangram, a specialized method for imputing spatial gene expression. scGPT did well against Tangram, but CellPLM did not beat it on clustering or correlation.",
+   "methods": [
+    {
+     "name": "Tangram",
+     "what_it_is": "Method for imputing gene expression in spatial transcriptomics",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "In 1 benchmark, scGPT did well against this method, but CellPLM did not beat it on clustering or correlation."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V099",
+     "where": "Section 2.5.1 (Imputation), Figure 2b; Table 2",
+     "quote": "According to Figure b, scGPT performed well in the spatial transcriptomic data imputation task compared to the SOTA spatial imputation method, Tangram",
+     "finding": "scGPT did well against Tangram at spatial imputation, but CellPLM did not beat Tangram.",
+     "name": "scEval",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "clinical_or_disease_prediction": {
+   "how_summary": "scFMs predict one label or outcome per sample, donor, patient or tissue section. Most pool the embeddings of many cells, spots or image patches into one sample embedding, by averaging, pseudo-bulk or attention-based multiple-instance learning. A trained head then predicts diagnosis, subtype, stage, severity, therapy response or survival. Cytometry models apply the same idea to flow and mass cytometry specimens. Models of bulk RNA-seq, DNA methylation or cell-free DNA embed each sample directly. Language-linked models match sample embeddings to disease text zero-shot. Some papers group patients by risk without outcome labels, and one forecasts therapy response by simulating treatment in silico. No peer-reviewed benchmark in the catalog tested this task.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Pooling cell embeddings into donor or sample embeddings",
+     "kind": "predictive",
+     "description": "Treat each patient or sample as a bag of cells. Pool the cell embeddings by averaging, pseudo-bulk or attention-based multiple-instance learning to predict diagnosis, severity, therapy response or disease conversion.",
+     "examples": [
+      "P018",
+      "P090",
+      "P072",
+      "P008"
+     ]
+    },
+    {
+     "label": "Classifying cytometry specimens",
+     "kind": "predictive",
+     "description": "Encode the cells of a flow or mass cytometry specimen with a model pretrained on cytometry data, pool them, and classify the specimen by diagnosis, stage, severity or treatment response.",
+     "examples": [
+      "P277",
+      "P318",
+      "P164",
+      "P293"
+     ]
+    },
+    {
+     "label": "Slide- and tissue-level prediction from spatial and image models",
+     "kind": "predictive",
+     "description": "Aggregate frozen embeddings of image patches, spots or cells across a tissue section, often with attention-based multiple-instance learning, to predict subtype, grade, stage, receptor or mutation status, survival or treatment response. Some models first predict spatial gene expression from H&E and use it as input.",
+     "examples": [
+      "P139",
+      "P142",
+      "P188",
+      "P150"
+     ]
+    },
+    {
+     "label": "Embedding bulk, methylation or cell-free DNA samples",
+     "kind": "embedding_readout",
+     "description": "Apply the model to a bulk transcriptome, a methylation profile or the cell-free DNA fragments of one sample, then classify the sample, score its tumor fraction or relate model features to survival.",
+     "examples": [
+      "P094",
+      "P107",
+      "P054",
+      "P302"
+     ]
+    },
+    {
+     "label": "Zero-shot disease labeling with text",
+     "kind": "text",
+     "description": "Match sample embeddings to text descriptions of diseases, or prompt a multimodal language model to classify a case or summarize its findings.",
+     "examples": [
+      "P230",
+      "P219",
+      "P170"
+     ]
+    },
+    {
+     "label": "Label-free patient stratification",
+     "kind": "embedding_readout",
+     "description": "Cluster sample embeddings or per-patient cell-state compositions, or average a per-cell score per donor, without outcome labels. Then test the groups or scores against diagnosis, severity or survival.",
+     "examples": [
+      "P142",
+      "P320",
+      "P059",
+      "P065"
+     ]
+    },
+    {
+     "label": "Forecasting response by in silico perturbation",
+     "kind": "in_silico_perturbation",
+     "description": "Simulate a treatment on each patient's profile, then map the predicted profile to a clinical score to forecast response.",
+     "examples": [
+      "P093"
+     ]
+    }
+   ],
+   "specialized_summary": "No peer-reviewed benchmark in the catalog compared scFMs with specialized methods on sample-, donor- or patient-level prediction.",
+   "methods": [],
+   "evidence": [],
+   "key": "clinical_or_disease_prediction"
+  },
+  "age_prediction": {
+   "key": "age_prediction",
+   "how_summary": "Few scFMs in the catalog target age directly. Two use predictive methods. CellVQ predicts donor age as one of several cell properties, and scMOBA builds cell-type-specific aging clocks and scores rejuvenation interventions. MaxToki is a generative model that predicts the time between aging cell states and generates cells for a time interval specified in a prompt. It also infers age acceleration in disease and ranks pro-aging targets by in silico perturbation. The only benchmark evidence comes from logistic regression on frozen Geneformer and scGPT embeddings.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Predicting donor age with a cell-property head",
+     "kind": "predictive",
+     "description": "Use the model's quantized cell embedding to predict donor age along with cell type, tissue, sex and disease. Age is one of the pretraining targets.",
+     "examples": [
+      "P024"
+     ]
+    },
+    {
+     "label": "Frozen embeddings with a simple probe",
+     "kind": "embedding_readout",
+     "description": "The benchmark tested how much information frozen cell embeddings retained about age by fitting logistic regression to predict donor age group and accounting for donors in the evaluation.",
+     "examples": [
+      "P052"
+     ]
+    },
+    {
+     "label": "Cell-type-specific aging clocks",
+     "kind": "predictive",
+     "description": "Build an aging clock for each cell type with the model, then score how interventions such as Yamanaka factors or exercise shift predicted age.",
+     "examples": [
+      "P288"
+     ]
+    },
+    {
+     "label": "Generating a time-lapse between aging states",
+     "kind": "generative",
+     "description": "Prompt the model with cell states and their ages. Use it to predict the time gap to a new state or generate the expected cell state, then use the result to infer age acceleration in disease.",
+     "examples": [
+      "P084"
+     ]
+    },
+    {
+     "label": "In silico perturbation of aging",
+     "kind": "in_silico_perturbation",
+     "description": "Perturb genes in silico to predict pro-aging and rejuvenating targets in cardiac cells. Researchers then tested some predictions in cells and mice.",
+     "examples": [
+      "P084"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one benchmark tested age prediction with a simple classifier on frozen scGPT and Geneformer embeddings. A 50-component PCA of gene expression matched or beat the best foundation-model probe in all five cohorts. In tests with randomized weights, Geneformer lost its age signal without pretraining, but scGPT layer 9 did just as well without it.",
+   "methods": [
+    {
+     "name": "Gene-expression PCA-50 baseline",
+     "what_it_is": "The same logistic-regression probe using 50-component PCA of gene expression",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Matched or beat the best frozen scFM probe on balanced accuracy in all 5 cohorts."
+    },
+    {
+     "name": "Geneformer (randomized weights)",
+     "what_it_is": "Geneformer architecture with all weights reinitialized and no pretraining",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Balanced accuracy dropped to chance (0.236), well below pretrained Geneformer (0.344)."
+    },
+    {
+     "name": "scGPT layer 9 (randomized weights)",
+     "what_it_is": "scGPT architecture with all weights reinitialized and no pretraining",
+     "kind": "simple_baseline",
+     "n_papers": 1,
+     "versus_scfms": "Matched pretrained scGPT layer 9 (0.278 vs 0.276), so pretraining added no age signal."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V074",
+     "where": "Results section 3.1, Table 2 and Fig. 2",
+     "quote": "Table 2 shows that in 5 of 5 cohorts the PCA baseline matches or exceeds the best foundation-model probe.",
+     "finding": "A 50-component PCA of gene expression matched or beat the best frozen scFM probe at predicting age in all five cohorts.",
+     "name": "Inflammation-linked aging signals in frozen single-cell foundation models: donor-aware detection and robustness testing",
+     "url": "https://doi.org/10.1007/s10522-026-10471-8",
+     "year": 2026,
+     "venue": "Biogerontology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V074",
+     "where": "Results, Randomized-weights ablations section",
+     "quote": "Pretrained probe BA = 0.344 ± 0.036; randomized-weights probe BA = 0.236 ± 0.032 (statistically at chance for 4 classes).",
+     "finding": "Randomizing Geneformer's weights reduced age prediction to chance. Randomizing scGPT layer 9 had no effect on age prediction.",
+     "name": "Inflammation-linked aging signals in frozen single-cell foundation models: donor-aware detection and robustness testing",
+     "url": "https://doi.org/10.1007/s10522-026-10471-8",
+     "year": 2026,
+     "venue": "Biogerontology",
+     "kind": "benchmark"
+    }
+   ]
+  },
+  "target_and_regulator_nomination": {
+   "key": "target_and_regulator_nomination",
+   "how_summary": "scFMs nominate targets mainly through in silico perturbation. They delete or knock out a gene in the input, then rank genes by the size of the predicted shift in cell state. Predictive encoders measure the shift in embeddings. Generative decoders such as MaxToki and PerturbGen produce the perturbed or aged state. Other models score regulators, gene pairs and ligand-receptor candidates using embeddings, attention or attributions, often zero-shot. They use fine-tuning for tasks such as genetic interaction scoring. These examples come from model papers. None of the peer-reviewed benchmarks in the catalog tested this task.",
+   "approach": "both",
+   "modes": [
+    {
+     "label": "Measuring embedding shifts after in silico deletion",
+     "kind": "in_silico_perturbation",
+     "description": "Delete or knock out a gene in the input, then measure how far the cell embedding or predicted expression moves toward or away from a target state. Genes with the largest shifts become candidates.",
+     "examples": [
+      "P052",
+      "P048",
+      "P214",
+      "P314"
+     ]
+    },
+    {
+     "label": "Simulating perturbed or aged states with generative models",
+     "kind": "generative",
+     "description": "A decoder generates the cell state expected after a gene perturbation or across a time interval. Targets are ranked by how strongly they push cells toward an aged, diseased or rejuvenated state.",
+     "examples": [
+      "P084",
+      "P125"
+     ]
+    },
+    {
+     "label": "Scoring regulators and elements with chromatin-aware models",
+     "kind": "interpretation",
+     "description": "Models use DNA motifs or chromatin accessibility to score which transcription factors, enhancers or distal elements control a gene and which factors act together. They use attention, attributions or in silico element knockout.",
+     "examples": [
+      "P103",
+      "P214"
+     ]
+    },
+    {
+     "label": "Inferring gene relationships zero-shot from embeddings",
+     "kind": "embedding_readout",
+     "description": "Compare pretrained gene embeddings or gene neighborhoods without task-specific training. The comparison can suggest receptor-ligand pairs, co-regulated genes, regulatory relationships between gene pairs or genes whose neighbors change in disease.",
+     "examples": [
+      "P059",
+      "P036"
+     ]
+    },
+    {
+     "label": "Scoring genes and gene pairs after fine-tuning",
+     "kind": "predictive",
+     "description": "Fine-tune the model or train a head on its embeddings to score genes for properties such as dosage sensitivity or gene pairs for genetic interactions. Then rank unmeasured candidates for testing.",
+     "examples": [
+      "P115",
+      "P052",
+      "P048"
+     ]
+    },
+    {
+     "label": "Spatial and niche-level perturbation",
+     "kind": "in_silico_perturbation",
+     "description": "Perturb genes in a cell or its spatial neighbors and track the predicted change in the cell or its niche. Use that change to identify candidate ligands, gene pairs or niche signals that drive cell-cell interactions.",
+     "examples": [
+      "P191",
+      "P141",
+      "P146"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "lab_tested_response_prediction": {
+   "key": "lab_tested_response_prediction",
+   "how_summary": "In this task, new wet-lab experiments test a model's prediction as a hypothesis. SCMG and TERRA both use predictive methods. SCMG predicts responses to new perturbations with a mixture-of-experts model trained on a few measured perturbations in its shared latent space. TERRA runs in silico knockouts of immune-checkpoint genes in spatial kidney data. MaxToki, PertFormer and PerturbGen, listed under target nomination, also tested their in silico predictions in cells, organoids or mice. These results come from model papers. None of the peer-reviewed benchmarks in the catalog tested this task.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Few-shot perturbation response prediction",
+     "kind": "predictive",
+     "description": "Embed cells in a shared latent space, train a mixture-of-experts model on a few measured perturbations, and decode predicted expression responses to new perturbations or cell types.",
+     "examples": [
+      "P119"
+     ]
+    },
+    {
+     "label": "Projection onto a reference manifold",
+     "kind": "embedding_readout",
+     "description": "Project new profiles, such as those of fibroblasts converted by transcription factors, onto a pretrained reference map without fine-tuning. The map shows which cell state the cells moved toward.",
+     "examples": [
+      "P119"
+     ]
+    },
+    {
+     "label": "In silico gene knockout in a spatial context",
+     "kind": "in_silico_perturbation",
+     "description": "Knock out a gene in the input for a cell and its spatial neighbors, then measure how the cell or niche representation changes. An application in kidney tissue examined immune-checkpoint targets.",
+     "examples": [
+      "P183"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "cell_captioning": {
+   "key": "cell_captioning",
+   "how_summary": "scFMs generate cell captions. A language model reads a cell profile and writes a description, label or summary. It receives the cell as a ranked gene list in text, soft tokens from a cell encoder or discrete cell tokens added to its vocabulary. Nearly all models use fine-tuning on paired cell and text data, often with LoRA or QLoRA adapters. Several also use reinforcement learning with ontology-based rewards. The catalog records no peer-reviewed benchmark settings for this task.",
+   "approach": "generative",
+   "modes": [
+    {
+     "label": "Reading cell sentences with a fine-tuned LLM",
+     "kind": "text",
+     "description": "Rank genes by expression and write them as a “cell sentence” in a prompt. A fine-tuned LLM reads the sentence and returns a cell type, cluster caption or summary.",
+     "examples": [
+      "P235",
+      "P263",
+      "P247",
+      "P158"
+     ]
+    },
+    {
+     "label": "Projecting cell encoder embeddings into an LLM",
+     "kind": "text",
+     "description": "A cell encoder, often a pretrained scFM such as scGPT, scFoundation or Nicheformer, converts a cell profile into a few soft tokens. A Q-Former, projection or adapter uses these tokens to condition the LLM that writes the description.",
+     "examples": [
+      "P229",
+      "P262",
+      "P170",
+      "P240"
+     ]
+    },
+    {
+     "label": "Discrete cell tokens in the LLM vocabulary",
+     "kind": "text",
+     "description": "A VQ-VAE or residual vector-quantization tokenizer compresses each cell into a short sequence of codebook tokens. Adding these tokens to the LLM vocabulary lets the model read cells and write text in one sequence.",
+     "examples": [
+      "P260",
+      "P255"
+     ]
+    },
+    {
+     "label": "Reinforcement learning with ontology-based rewards",
+     "kind": "text",
+     "description": "After supervised fine-tuning, GRPO or similar reinforcement learning rewards answers close to the true label in the Cell Ontology. This encourages the model to generate biologically similar labels.",
+     "examples": [
+      "P240",
+      "P247",
+      "P255"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "question_answering_and_reasoning": {
+   "key": "question_answering_and_reasoning",
+   "how_summary": "scFMs use generation to answer questions. An LLM uses cell data to write free-text answers, explanations or reasoning chains. It receives cells in three forms: embeddings from an aligned encoder, ranked gene lists or tokens in text, or serialized spatial neighborhoods. Most systems use instruction tuning on question-and-answer pairs. Several also use GRPO or reward-weighted reinforcement learning. In one system, an LLM agent uses a contrastive scFM to analyze the data.",
+   "approach": "generative",
+   "modes": [
+    {
+     "label": "Chat assistant using aligned cell embeddings",
+     "kind": "text",
+     "description": "A cell or transcriptome encoder passes its embedding to an LLM as soft tokens. Tuning the LLM on question-and-answer conversations and instructions lets it discuss cells or user datasets.",
+     "examples": [
+      "P230",
+      "P262",
+      "P170",
+      "P249"
+     ]
+    },
+    {
+     "label": "Instruction-tuned LLM using cell sentences or tokens",
+     "kind": "text",
+     "description": "Instruction prompts represent cells as ranked gene lists, spatial sentences or discrete tokens. A fine-tuned LLM follows analysis instructions and answers questions, including questions about tissue regions in conversation.",
+     "examples": [
+      "P263",
+      "P252",
+      "P258",
+      "P260"
+     ]
+    },
+    {
+     "label": "Training models to reason with reinforcement learning",
+     "kind": "text",
+     "description": "After supervised fine-tuning, GRPO or reward-weighted reinforcement learning rewards correct, well-reasoned answers. Uses include answering single-cell questions, addressing omics questions across multiple samples and reasoning through pathology cases.",
+     "examples": [
+      "P263",
+      "P249",
+      "P170"
+     ]
+    },
+    {
+     "label": "An LLM agent using an scFM for analysis",
+     "kind": "embedding_readout",
+     "description": "An LLM agent plans the analysis and uses a contrastive scFM's cell embeddings as its main tool, for example to re-test published findings across species. The scFM itself writes no text.",
+     "examples": [
+      "P065"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "text_cell_retrieval": {
+   "key": "text_cell_retrieval",
+   "how_summary": "Text–cell retrieval is a predictive, embedding-based use of scFMs. A cell or tissue-image encoder and a text encoder are trained contrastively, so matching cells and descriptions land close together in one space. Retrieval then ranks candidates by similarity, cell-to-text or text-to-cell, usually zero-shot with no task-specific training. No peer-reviewed benchmark settings are recorded for this task; results come from model papers.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Contrastive cell–text embedding space",
+     "kind": "embedding_readout",
+     "description": "Use contrastive learning to align separate cell and text encoders, often initialized from an scFM and a biomedical language model, respectively. Rank candidates by similarity in either direction in a zero-shot setting.",
+     "examples": [
+      "P234",
+      "P241",
+      "P230"
+     ]
+    },
+    {
+     "label": "Free-text search over atlases",
+     "kind": "embedding_readout",
+     "description": "A user types a query, such as a disease or cell state. The model scores every cell or dataset in an atlas against it and highlights matches for exploration.",
+     "examples": [
+      "P230",
+      "P237"
+     ]
+    },
+    {
+     "label": "Tri-modal tissue retrieval",
+     "kind": "embedding_readout",
+     "description": "Encoders for H&E, multiplexed immunofluorescence and text share an embedding space. A text query retrieves matching tissue patches, and a patch from either imaging modality retrieves matching patches from the other.",
+     "examples": [
+      "P329"
+     ]
+    },
+    {
+     "label": "Text-derived gene embeddings as queries",
+     "kind": "predictive",
+     "description": "Represent each gene as a query vector built from precomputed embeddings, including text embeddings. A decoder uses the vector to predict expression from histology, even for genes the model did not see during training.",
+     "examples": [
+      "P185"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "zero_shot_text_annotation": {
+   "key": "zero_shot_text_annotation",
+   "how_summary": "Zero-shot annotation from text uses scFMs to predict labels. Contrastive training aligns cell and text embeddings. The model embeds a text description of each candidate label and assigns the label closest to the cell embedding, with no task-specific training. Papers often report fine-tuned or few-shot variants alongside zero-shot results for comparison. The catalog records no peer-reviewed benchmark settings for this task.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "CLIP-style matching to label descriptions",
+     "kind": "embedding_readout",
+     "description": "Cell and text encoders trained contrastively place cells and label descriptions in one space. Each cell gets the cell type, tissue or disease label whose text embedding most closely matches the cell embedding.",
+     "examples": [
+      "P230",
+      "P234",
+      "P237"
+     ]
+    },
+    {
+     "label": "Plug-in omics encoders paired with a text encoder",
+     "kind": "embedding_readout",
+     "description": "The method aligns a text encoder with the supplied omics representation, which may use selected genes, PCA, scVI, Geneformer or cell sentences. Different encoders can then be swapped in and compared for zero-shot labeling.",
+     "examples": [
+      "P219"
+     ]
+    },
+    {
+     "label": "Ontology-aware hierarchical labeling",
+     "kind": "embedding_readout",
+     "description": "Contrastive training masks negative examples that are close in the cell ontology and adds a classification task for ontology labels. The model can then assign zero-shot labels at several levels of the hierarchy.",
+     "examples": [
+      "P241"
+     ]
+    },
+    {
+     "label": "Zero-shot labeling of tissue images",
+     "kind": "embedding_readout",
+     "description": "Image and text encoders share an embedding space. Use text prompts to classify tissue patches by organ or disease, or assign each patch the label of its nearest annotated neighbor.",
+     "examples": [
+      "P329"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "text_conditioned_generation": {
+   "key": "text_conditioned_generation",
+   "how_summary": "Text-conditioned generation with scFMs almost always uses fine-tuned LLMs. A prompt specifies a cell type, tissue, disease, perturbation or clinical metadata. The model writes a ranked gene list as text or passes its output to a dedicated expression decoder. Most studies use LoRA or QLoRA for fine-tuning, or full continual pretraining. The catalog records no peer-reviewed benchmark settings for this task.",
+   "approach": "generative",
+   "modes": [
+    {
+     "label": "Writing cell sentences from a prompt",
+     "kind": "generative",
+     "description": "An LLM fine-tuned on cell sentences writes a ranked gene list from a prompt that names a cell type, tissue or clinical condition. Ranks can be converted back to approximate expression values.",
+     "examples": [
+      "P235",
+      "P263",
+      "P292",
+      "P158"
+     ]
+    },
+    {
+     "label": "LLM paired with an expression decoder",
+     "kind": "generative",
+     "description": "The LLM reads the instruction. A dedicated decoder, such as a CVAE with a zero-inflated negative binomial likelihood or a cross-attention projector, turns its output into an expression profile.",
+     "examples": [
+      "P262",
+      "P229"
+     ]
+    },
+    {
+     "label": "Spatially conditioned generation",
+     "kind": "generative",
+     "description": "Represent tissue as spatial sentences containing coordinates, metadata and ranked genes. The LLM uses a cell's neighbors to generate a new cell that reflects the tissue context.",
+     "examples": [
+      "P258"
+     ]
+    },
+    {
+     "label": "Generating cells under new conditions",
+     "kind": "in_silico_perturbation",
+     "description": "The prompt states a perturbation or new context, such as an unseen cytokine or a transplant to another tissue region. The model then generates the expected cells.",
+     "examples": [
+      "P235",
+      "P258"
+     ]
+    }
+   ],
+   "specialized_summary": "",
+   "methods": [],
+   "evidence": []
+  },
+  "malignant_or_disease_cell_identification": {
+   "how_summary": "scFMs give each cell its own label: malignant or normal, diseased or healthy, infected or uninfected, or the disease of the donor it came from. The most common approaches train a classifier head on frozen cell embeddings or fine-tune the model on cells that inherit their donor's diagnosis. Language-linked models match cells to text descriptions of diseases or write the disease label. A few papers score cells without disease labels, by distance from healthy reference cells, outlier rank or clustering. Spatial and histology models label cells, spots or small image patches as tumor or non-tumor. The one peer-reviewed benchmark in the catalog used frozen embeddings with a classifier head to identify malignant cells across 10 TISCH2 datasets.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Classifier head on frozen cell embeddings",
+     "kind": "embedding_readout",
+     "description": "Embed cells with the frozen model, then train logistic regression, an MLP or another light classifier to separate malignant from normal, diseased from healthy or infected from uninfected cells. Testing often uses held-out donors.",
+     "examples": [
+      "P035",
+      "P088",
+      "P001",
+      "P233"
+     ]
+    },
+    {
+     "label": "Fine-tuning on per-cell disease labels",
+     "kind": "predictive",
+     "description": "Fine-tune the model, fully or with LoRA adapters, on cells labeled with their donor's diagnosis, such as cardiomyopathy subtypes, Parkinson's disease, lung disease or one of 77 diseases.",
+     "examples": [
+      "P052",
+      "P010",
+      "P120",
+      "P028"
+     ]
+    },
+    {
+     "label": "Matching cells to disease text or writing the label",
+     "kind": "text",
+     "description": "Score a cell embedding against text descriptions of diseases zero-shot, or fine-tune a language model that reads cell tokens or ranked gene names and writes each cell's disease state.",
+     "examples": [
+      "P234",
+      "P247",
+      "P255",
+      "P260"
+     ]
+    },
+    {
+     "label": "Scoring cells without disease labels",
+     "kind": "embedding_readout",
+     "description": "Rank cells by distance from healthy reference cells or by outlier score in the embedding, or cluster embeddings and name tumor clusters from markers. Then check the result against known disease labels.",
+     "examples": [
+      "P244",
+      "P065",
+      "P214"
+     ]
+    },
+    {
+     "label": "Per-cell scores from a donor-level classifier",
+     "kind": "interpretation",
+     "description": "Train an attention-based multiple-instance learning head on donor tumor or normal labels, then read its attention weights as tumor scores for single cells and check them against copy-number calls.",
+     "examples": [
+      "P008"
+     ]
+    },
+    {
+     "label": "Tumor calls in tissue images and spatial data",
+     "kind": "predictive",
+     "description": "Label cells, spots or small image patches as tumor or non-tumor from H&E, multiplexed imaging or spatial transcriptomics. Methods include the model's own cell-type decoder, a linear probe on patch embeddings and a tumor classifier applied to expression predicted from histology.",
+     "examples": [
+      "P153",
+      "P192",
+      "P170",
+      "P185"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one peer-reviewed benchmark tested how well models distinguished cancer cells from normal cells. Cancer-Finder on raw gene expression did well on Brain and Eye but trailed scFM embeddings on Blood and Bone. Both scVI and scFMs improved on raw counts. The authors favored scFMs mainly because they need no batch key. The rankings showed no clear advantage of scFMs over scVI.",
+   "methods": [
+    {
+     "name": "Raw (Cancer-Finder baseline)",
+     "what_it_is": "Cancer-Finder classifier on raw expression of the top 5,000 highly variable genes",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "In 1 benchmark, it did well on Brain and Eye but trailed scFM embeddings on Blood and Bone."
+    },
+    {
+     "name": "scVI",
+     "what_it_is": "Variational autoencoder trained jointly on the 10 datasets to extract features",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "Like scFMs, it improved on raw counts. The benchmark gave no clear direct ranking against scFMs."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V107",
+     "where": "Results, 'Benchmarking analysis on cancer cell identification' (Fig. 4a)",
+     "quote": "The tissue-specific performance (Fig. a) demonstrates that the baseline model using gene expressions (Raw) performs well on the Brain and Eye tissues but fails to achieve satisfactory results on the Blood and Bone tissues.",
+     "finding": "Cancer-Finder on raw expression did well on Brain and Eye but trailed scFM embeddings on Blood and Bone.",
+     "name": "Biology-driven insights into the power of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V107",
+     "where": "Results, 'Benchmarking analysis on cancer cell identification' (Fig. 4c-e)",
+     "quote": "These results prove that the performance gains of scFMs and scVI are attributable to a smoother landscape with enhanced modellability for ML algorithms",
+     "finding": "scFMs and scVI both improved on raw counts. AUROC tracked the roughness of the embedding landscape (r = −0.83).",
+     "name": "Biology-driven insights into the power of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V107",
+     "where": "Results, 'Benchmarking analysis on cancer cell identification' (Fig. 4b)",
+     "quote": "Compared to scVI, a significant advantage of scFMs is that they can remove batch effects implicitly and provide a universal cell representation space.",
+     "finding": "The authors favored scFMs over scVI mainly because scFMs need no batch key, while scVI results depended on which batch key was chosen.",
+     "name": "Biology-driven insights into the power of single-cell foundation models",
+     "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-025-03781-6",
+     "year": 2025,
+     "venue": "Genome Biology",
+     "kind": "benchmark"
+    }
+   ],
+   "key": "malignant_or_disease_cell_identification"
+  },
+  "cross_species_annotation_integration": {
+   "how_summary": "scFMs move cell labels between species or put cells from several species into one space. To embed a species other than the one they were trained on, models represent genes by protein or DNA sequence or map genes to orthologs. Labels then transfer by nearest neighbors, cell-type centroids or a classifier trained on the reference species, either zero-shot or after fine-tuning or adaptation on the target species. Other papers build multi-species atlases and score how well species mix while cell types stay apart. Language-linked models name the cell type of a cell from another species. The one peer-reviewed benchmark in the catalog compared foundation models with SATURN on cross-species annotation that used only orthologous genes.",
+   "approach": "predictive",
+   "modes": [
+    {
+     "label": "Sequence-based gene tokens for zero-shot embedding",
+     "kind": "embedding_readout",
+     "description": "Represent genes with protein or DNA sequence embeddings so that cells from a new species land in the same space without retraining. Then transfer labels with nearest neighbors, cell-type centroids or a linear classifier.",
+     "examples": [
+      "P023",
+      "P035",
+      "P062",
+      "P065"
+     ]
+    },
+    {
+     "label": "Mapping orthologs to a shared vocabulary",
+     "kind": "predictive",
+     "description": "Convert genes to orthologs of the training species, then apply a model trained on one species to another, zero-shot or after fine-tuning.",
+     "examples": [
+      "P314",
+      "P069",
+      "P291",
+      "P252"
+     ]
+    },
+    {
+     "label": "Training on a labeled reference species",
+     "kind": "predictive",
+     "description": "Fine-tune a classifier on labeled cells from one or more reference species, then annotate cells from a species held out of training.",
+     "examples": [
+      "P191",
+      "P288",
+      "P067"
+     ]
+    },
+    {
+     "label": "Adapting to the target species",
+     "kind": "predictive",
+     "description": "Before transferring labels, fine-tune on a few labeled target cells, adapt the model on unlabeled target cells, or continue training on data from a species not seen in pretraining.",
+     "examples": [
+      "P069",
+      "P089",
+      "P065",
+      "P106"
+     ]
+    },
+    {
+     "label": "Building multi-species atlases",
+     "kind": "embedding_readout",
+     "description": "Embed cells from several species in one space, sometimes treating species as a batch, and check that matching cell types co-localize, with scIB mixing and conservation scores or by inspection.",
+     "examples": [
+      "P023",
+      "P119",
+      "P288",
+      "P291"
+     ]
+    },
+    {
+     "label": "Using gene embeddings in a specialized tool",
+     "kind": "embedding_readout",
+     "description": "Supply the model's gene embeddings to an existing cross-species annotation tool, such as CAME, in place of its own gene features.",
+     "examples": [
+      "P048"
+     ]
+    },
+    {
+     "label": "Prompting a language model",
+     "kind": "text",
+     "description": "Represent a cell from another species as gene tokens or ranked gene names and ask a language model to name its cell type.",
+     "examples": [
+      "P288",
+      "P252"
+     ]
+    }
+   ],
+   "specialized_summary": "Only one peer-reviewed benchmark compared scFMs with a specialized method on this task. In cross-species cell type annotation restricted to orthologous genes, the foundation models did not outperform SATURN, a smaller expert model for cross-species analysis. The text gives no scores or ranking.",
+   "methods": [
+    {
+     "name": "SATURN",
+     "what_it_is": "Expert cross-species model that links genes across species through protein language model embeddings",
+     "kind": "specialized_method",
+     "n_papers": 1,
+     "versus_scfms": "In 1 benchmark, foundation models did not outperform it on cross-species annotation with orthologous genes. The text gives no scores."
+    }
+   ],
+   "evidence": [
+    {
+     "paper_id": "V099",
+     "where": "Section 2.6.1 (Exploring Model Scaling Analysis)",
+     "quote": "For the task of cross‐species analysis, we compared other single‐cell FMs with expert model SATURN [].",
+     "finding": "As part of a test of model scale, the benchmark compared single-cell foundation models with SATURN on cross-species cell type annotation.",
+     "name": "scEval: Evaluating the Utilities of Foundation Models in Single-Cell Data Analysis",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    },
+    {
+     "paper_id": "V099",
+     "where": "Section 2.6.1 (Exploring Model Scaling Analysis), Figure 4c",
+     "quote": "Nonetheless, there was no enhancement in performance",
+     "finding": "With only orthologous genes as input, the larger foundation models gave no gain in accuracy over SATURN. No scores are given in the text.",
+     "name": "scEval: Evaluating the Utilities of Foundation Models in Single-Cell Data Analysis",
+     "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202514490",
+     "year": 2026,
+     "venue": "Advanced Science",
+     "kind": "benchmark"
+    }
+   ],
+   "key": "cross_species_annotation_integration"
+  }
+ }
+}

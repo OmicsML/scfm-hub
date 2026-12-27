@@ -1,0 +1,27 @@
+[
+ {
+  "key": "cell_level",
+  "label": "Cell-level: describing cell states",
+  "description": "These tasks describe cell states. They include naming and grouping cells, picking out malignant or diseased cells, and matching cells across species. Others merge datasets and molecular layers, fill in missing measurements, order cells in time or generate new cell profiles."
+ },
+ {
+  "key": "gene_level",
+  "label": "Gene-level: inferring gene function and regulation",
+  "description": "These tasks examine what genes do and how they are regulated. They cover gene function, regulatory networks, programs and markers, as well as changes in gene expression after genetic or chemical perturbations and sensitivity or resistance to drugs."
+ },
+ {
+  "key": "cross_scale",
+  "label": "Cross-scale: connecting cells to tissues and donors",
+  "description": "These tasks connect cells to the tissues and donors they come from. They cover spatial neighborhoods, disease and clinical outcomes of samples and patients, and donor age."
+ },
+ {
+  "key": "guiding_experiments",
+  "label": "Guiding experiments: biological discovery",
+  "description": "In some tasks, models rank genes, regulators, interactions or driver cell populations for testing at the bench. In others, researchers test predicted cell states or responses to perturbations in new lab experiments."
+ },
+ {
+  "key": "language",
+  "label": "Language-based tasks: connecting cells with text",
+  "description": "These tasks use text to describe cells, answer questions and converse about them, find cells with a text query, label cells from written descriptions and generate cells from text."
+ }
+]

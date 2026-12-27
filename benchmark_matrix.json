@@ -1,0 +1,4800 @@
+{
+ "note": "Each row covers a study of single-cell foundation models (scFMs) or their design, a benchmark of large language models (LLMs) on single-cell or gene set tasks, or a perspective on benchmarking. Where applicable, each row summarizes the data set aside for testing, how the study used the models, the baseline methods, the metrics and the main finding. Supplementary information (SI) numbers refer to Table S7 of the review. Rows without an SI number appear only on this site.",
+ "rows": [
+  {
+   "key": "haber_2026",
+   "group": "Design factors",
+   "task": "Tokenizer designs in a shared transformer",
+   "study": "Heimdall (2026)",
+   "title": "Heimdall: Disentangling tokenizer design in single-cell foundation models",
+   "venue": "Cell Genomics, 101458 (2026)",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+   "type": "Method paper with comparisons",
+   "scfms": [
+    "scGPT-tok",
+    "Geneformer-tok",
+    "scFoundation-tok",
+    "scBERT-tok",
+    "UCE-tok"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "linear baseline on raw gene expression (single linear layer)",
+    "same linear baseline with orthology mapping (cross-species task)",
+    "linear baseline with difference-based paired-cell aggregator (reverse perturbation task)",
+    "Linear model on raw expression",
+    "Linear model on paired expression differences"
+   ],
+   "split": "Held-out tissue, human to mouse, partly overlapping gene panels. IID control on spatial data.",
+   "regime": [
+    "Trained from scratch",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "Matthews correlation coefficient (mean and s.d. over seeds)",
+    "hit-rate at k (reverse perturbation)",
+    "confusion matrices",
+    "UMAP (qualitative)",
+    "paired tests with Holm correction",
+    "Matthews correlation coefficient (MCC)",
+    "Top-k hit rate",
+    "GO-term cohesion"
+   ],
+   "conclusion": "Tokenizer choice changed cross-tissue annotation little. It mattered more across species, across gene panels and for identifying the perturbation behind paired control and perturbed cells. No tokenizer was best everywhere.",
+   "setting_note": "From scratch, fine-tuned. Held-out tissue, human to mouse, partly overlapping gene panels.",
+   "si_ref": "S152"
+  },
+  {
+   "key": "zhang_2026_512_dimensions",
+   "group": "Design factors",
+   "task": "Tokenization or value encoding",
+   "study": "Zhang et al. (2026)",
+   "title": "Do single-cell foundation models need 512 dimensions for one number?",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2611.40040",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "Geneformer-V2",
+    "State (SE-100M)",
+    "EpiAgent",
+    "ChromFound",
+    "State"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "cohort-mean predictor",
+    "out-of-cohort gene-mean predictor",
+    "identity-permuted input (lower reference)",
+    "binary-detection PCA",
+    "TF-IDF with LSI",
+    "Deep Sets (set pooling)",
+    "cohort gene means",
+    "PCA of binary gene detection"
+   ],
+   "split": "Disjoint donors for RNA tissue, CITE-seq, and three scATAC-seq cohorts, and library-grouped folds for DOGMA. Perturb-seq uses split halves within each perturbation. Several cohorts post-date pretrained model cutoffs.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "masked-prediction net gain over cohort mean",
+    "retention of gain under clamping",
+    "cell-type macro-F1",
+    "surface-protein Pearson r",
+    "perturbation split-half cosine",
+    "white-box distillation R2",
+    "masked mean squared error",
+    "net gain retained"
+   ],
+   "conclusion": "From scratch, a 4-dimensional value channel beside a wide gene-identity embedding kept nearly all masked-prediction gain. In pretrained scFMs, constant detected-gene values kept most annotation, surface-protein and perturbation-shift gain.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned, from scratch. Held-out donors or libraries. Some cohorts post-date model pretraining.",
+   "si_ref": null
+  },
+  {
+   "key": "sadalski_2026_encoding_strategies",
+   "group": "Design factors",
+   "task": "Gene identity encoding",
+   "study": "Sadalski (2026)",
+   "title": "Large-Scale Benchmarking of Gene and Expression Encoding Strategies for Single-Cell Foundation Models",
+   "venue": "Gen2 Workshop at ICLR 2026",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://openreview.net/forum?id=K7M2ee1I2F",
+   "type": "Comparative study",
+   "scfms": [
+    "in-house learned genes + raw expression",
+    "in-house learned genes + hard binning",
+    "in-house learned genes + log binning",
+    "in-house learned genes + soft binning",
+    "in-house ESM-2 genes + raw expression",
+    "in-house ESM-2 genes + hard binning",
+    "in-house ESM-2 genes + log binning",
+    "in-house ESM-2 genes + soft binning"
+   ],
+   "n_scfms": 8,
+   "baselines": [],
+   "split": "Pretrained on 101 datasets, tested on 26 Tabula Sapiens v2 tissues. Overlap not stated.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "scib batch metrics (iLISI, ASW batch, graph connectivity)",
+    "scib biology metrics (ASW label, cLISI, NMI, ARI, isolated-label F1 and silhouette)",
+    "kNN accuracy",
+    "kNN macro F1",
+    "masked-expression MSE during pretraining",
+    "Cell type accuracy",
+    "Macro F1",
+    "Batch correction score"
+   ],
+   "conclusion": "Learned gene embeddings beat ESM-2 embeddings, with a 29% average relative gain across metrics. Soft binning with learned embeddings performed best, and hard binning lowered all metrics.",
+   "setting_note": "Zero-shot, frozen probe (kNN). Pretrained on 101 datasets, tested on 26 Tabula Sapiens tissues.",
+   "si_ref": null
+  },
+  {
+   "key": "qi_2025_aaai_benchmark",
+   "group": "Design factors",
+   "task": "Architecture comparison with a reproduced scGPT model",
+   "study": "Qi et al. (2025)",
+   "title": "A Simple and Comprehensive Benchmark for Single-Cell Transcriptomics",
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 39, 676-684",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1609/aaai.v39i1.32049",
+   "type": "Method paper with comparisons",
+   "scfms": [
+    "scGPT (reproduced and re-pretrained by the authors at small scale, not the released checkpoint)"
+   ],
+   "n_scfms": 1,
+   "baselines": [
+    "raw expression values as input (no pretraining)",
+    "reproduced scGPT recipe (Baseline, Baseline2)",
+    "direct MLP and CNN implementations",
+    "Raw expression with a linear classifier or 10-nearest neighbors",
+    "MLP and adapted MLP",
+    "CNN and adapted CNN",
+    "Mamba"
+   ],
+   "split": "70% train, 30% test within each downstream dataset. Split type and pretraining overlap not stated.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "test accuracy of linear classifier on frozen features",
+    "test accuracy of KNN (10 neighbors) on frozen features",
+    "perturbation classification accuracy (linear)",
+    "perturbation regression test loss (squared error)",
+    "parameters",
+    "FLOPs",
+    "Expression classification accuracy",
+    "Perturbed gene classification accuracy"
+   ],
+   "conclusion": "On ten cell classification datasets, probes on MLP, CNN and Mamba encoders came within about 1.3 percentage points of a transformer's mean accuracy. Transformers led on three perturbation datasets.",
+   "setting_note": "Zero-shot, frozen probe. 70/30 split within each dataset, split unit not stated.",
+   "si_ref": null
+  },
+  {
+   "key": "richter_2025_ssl",
+   "group": "Design factors",
+   "task": "Pretraining objective",
+   "study": "Richter et al. (2025)",
+   "title": "Delineating the effective use of self-supervised learning in single-cell genomics",
+   "venue": "Nature Machine Intelligence 7, 68-78",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s42256-024-00934-3",
+   "type": "Method paper with comparisons",
+   "scfms": [
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "randomly initialized model",
+    "PCA embeddings",
+    "supervised or unsupervised MLP trained without pre-training",
+    "scVI (integration)",
+    "totalVI and a linear model (cross-modality)",
+    "scTab classifier (Supp. Fig. 3)",
+    "randomly initialized network",
+    "supervised classifier"
+   ],
+   "split": "Donor-held-out scTab test set, plus five unseen datasets published after the scTab census",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "macro F1",
+    "micro F1",
+    "weighted explained variance",
+    "Pearson correlation (cross-modality)",
+    "scIB total, bio-conservation and batch-correction scores",
+    "Pearson correlation",
+    "total scIB score"
+   ],
+   "conclusion": "Self-supervised pretraining on extra data helped cell type annotation of smaller and unseen datasets. Random or gene-program masking beat contrastive objectives before fine-tuning, but scores converged afterward.",
+   "setting_note": "Zero-shot, fine-tuned, from scratch. Held-out donors and five later unseen datasets.",
+   "si_ref": "S154"
+  },
+  {
+   "key": "ovcharenko_2025_scssl_bench",
+   "group": "Design factors",
+   "task": "Pretraining objective",
+   "study": "Ovcharenko et al. (2025)",
+   "title": "scSSL-Bench: Benchmarking Self-Supervised Learning for Single-Cell Data",
+   "venue": "ICML 2025, PMLR 267",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://arxiv.org/abs/2506.10031",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "scBERT"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "PCA",
+    "SCDC",
+    "scVI / totalVI",
+    "7 generic SSL methods trained from scratch (SimCLR, VICReg, and 5 more)",
+    "single-cell SSL methods (CLEAR, CLAIRE, Concerto, scCLIP, scButterfly, scTEL)",
+    "scVI",
+    "CLAIRE",
+    "CLEAR"
+   ],
+   "split": "Cell typing and protein prediction: held-out batches, studies or one technology as query.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "scIB bio conservation, batch correction and total (0.6 Bio + 0.4 Batch)",
+    "kNN cell typing macro F1 and accuracy",
+    "Pearson correlation of predicted protein (kNN)",
+    "scIB biological conservation",
+    "scIB batch correction",
+    "scIB total score",
+    "macro F1",
+    "accuracy"
+   ],
+   "conclusion": "Single-cell self-supervised methods had no clear edge over generic ones, except scVI, fine-tuned scGPT and CLAIRE, which the authors link to training batch information. SimCLR and VICReg led on multi-omics.",
+   "setting_note": "Zero-shot, fine-tuned, from scratch. Held-out batches, studies or one sequencing technology.",
+   "si_ref": "S228"
+  },
+  {
+   "key": "denadel_2026_pretraining_data",
+   "group": "Design factors",
+   "task": "Pretraining data",
+   "study": "DenAdel et al. (2026)",
+   "title": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+   "venue": "Nature Methods 23, 1447-1457",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41592-026-03120-y",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer",
+    "SCimilarity",
+    "scVI",
+    "SSL masked autoencoder",
+    "pretrained PCA"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "HVG embedding with nearest neighbors",
+    "top-50 PCA embedding with nearest neighbors",
+    "regularized logistic regression on HVGs",
+    "non-pretrained (random initial weights) version of each model",
+    "no-change (identity) prediction for perturbation",
+    "pretrained PCA",
+    "scVI",
+    "SSL masked autoencoder"
+   ],
+   "split": "Classification datasets absent from scTab, split within dataset, one cell line held out per drug.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "micro F1 (also macro F1, accuracy, precision, recall)",
+    "AvgBIO (ARI, NMI, ASW)",
+    "R2",
+    "MSE",
+    "learning saturation point",
+    "Shannon, Gini-Simpson, Vendi diversity",
+    "micro F1",
+    "macro F1"
+   ],
+   "conclusion": "With training steps fixed per model, all five models generally plateaued at a small fraction of the 22.2-million-cell scTab corpus. More diverse pretraining subsets did not consistently improve performance.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned. Classification datasets absent from scTab. Drug response held out cell lines.",
+   "si_ref": "S158"
+  },
+  {
+   "key": "shakeel_2026_training_scale",
+   "group": "Design factors",
+   "task": "Pretraining data",
+   "study": "Shakeel et al. (2026)",
+   "title": "Re-evaluating the benefit of training scale in cell foundation models",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.04.730272",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer second-generation (104M parameters, pretrained from scratch by the authors)",
+    "Geneformer first-generation (10M parameters, pretrained from scratch by the authors)",
+    "Geneformer V1",
+    "Geneformer V2"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "no non-scFM baseline",
+    "random subsampling (comparator for balanced subsampling)",
+    "original Genecorpus-pretrained Geneformer",
+    "Original Geneformer checkpoints pretrained on Genecorpus"
+   ],
+   "split": "Five-fold CV split by cell, patient, dataset or gene per task. Norman: one fixed split.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "macro-F1",
+    "Pearson delta",
+    "L2 distance (Supplementary Table 2)",
+    "HLA genes in largest HLA-enriched Leiden cluster",
+    "ChIP-Atlas-supported targets in top 20 attention-change genes",
+    "saturation corpus size (95% of maximum)",
+    "L2 error (reported as RMSE)",
+    "HLA gene count in the largest HLA-enriched cluster"
+   ],
+   "conclusion": "Partial fine-tuning largely hid the effect of pretraining corpus size on classification. With the encoder frozen, small corpora lowered performance, most strongly for Geneformer-V2 (104M).",
+   "setting_note": "Zero-shot, frozen probe, partial fine-tuning. Five-fold splits by cell, patient, dataset or gene.",
+   "si_ref": null
+  },
+  {
+   "key": "yan_2026_learnability",
+   "group": "Design factors",
+   "task": "Pretraining data",
+   "study": "Yan et al. (2026)",
+   "title": "Evaluating the learnability of single-cell large language models on multiple tasks",
+   "venue": "BMC Genomics 27, 668",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1186/s12864-026-12975-6",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "none external",
+    "same architectures trained from scratch (no pretraining)",
+    "fine-tuning on scDesign3 synthetic data instead of real data",
+    "Geneformer trained from scratch",
+    "scGPT trained from scratch"
+   ],
+   "split": "Annotation: reference-to-query splits (Methods also say random 70/30). Perturbation: held-out conditions, 75/25.",
+   "regime": [
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Macro F1 (cell type annotation)",
+    "Delta Pearson correlation (perturbation)",
+    "PR AUC for differential expression gene recovery (Supplementary Fig. 7)",
+    "L2 distance (example perturbations)",
+    "Macro F1",
+    "Delta Pearson correlation",
+    "PR AUC for differentially expressed gene recovery",
+    "L2 distance for example perturbations"
+   ],
+   "conclusion": "Pretraining gave substantial gains for cell type annotation but limited gains for perturbation prediction. Larger models did not guarantee better performance.",
+   "setting_note": "Fine-tuned, from scratch. Annotation used reference-to-query splits. Perturbation held out 25% of conditions.",
+   "si_ref": null
+  },
+  {
+   "key": "borra_2026_scaling_recipes",
+   "group": "Design factors",
+   "task": "Model scale",
+   "study": "Borra et al. (2026)",
+   "title": "Scaling recipes for single-cell RNA sequencing foundation models: when do scaling laws hold?",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.08.31.747783",
+   "type": "Comparative study",
+   "scfms": [
+    "Ranked Gene Identity model (Geneformer-like, trained in house)",
+    "Binned Gene Expression model (scGPT-like, trained in house)",
+    "Ranked Gene Identity (Geneformer-like)",
+    "Binned Gene Expression (scGPT-like)"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "none for downstream tasks"
+   ],
+   "split": "Random cell-level split of 96,591,226 CELLxGENE Census cells into 96,531,226 training, 30,000 validation, and 30,000 unused test cells without donor or dataset grouping. Linear probes used a stratified 80/20 split of validation cells.",
+   "regime": [
+    "Trained from scratch",
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "pre-training loss (cross-entropy or MSE) and fitted scaling exponent k",
+    "BIOscore (composite of clustering metrics and ridge probe accuracy)",
+    "RMSE of predicted log10 optimal learning rate (dex)",
+    "R2 and RMSE of held-out loss-surface predictions",
+    "bootstrap interval of optimal depth-to-width ratio",
+    "Masked gene cross-entropy",
+    "Expression MSE on masked nonzero targets",
+    "Loss scaling exponent"
+   ],
+   "conclusion": "For Geneformer-like models predicting masked genes in ranked lists, pretraining loss fell predictably with model size and compute. For scGPT-like models predicting binned values, scaling was weaker and less stable.",
+   "setting_note": "From scratch, zero-shot, frozen probe. Random cell-level pretraining split, without donor or dataset grouping.",
+   "si_ref": null
+  },
+  {
+   "key": "kalfon_2025_scprint2",
+   "group": "Design factors",
+   "task": "Several design factors",
+   "study": "scPRINT-2 (2025)",
+   "title": "scPRINT-2: Towards the next-generation of cell foundation models and benchmarks",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2025.12.11.693702",
+   "type": "Method paper with comparisons",
+   "scfms": [
+    "scPRINT-2",
+    "scPRINT-1",
+    "UCE",
+    "Scimilarity-KNN",
+    "scGPT",
+    "SCimilarity"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "PCA",
+    "MAGIC",
+    "Liger (supervised)",
+    "SATURN",
+    "scGEN",
+    "untrained negative control",
+    "logistic regression",
+    "scVI"
+   ],
+   "split": "Held-out lung and pancreas sets, unseen organisms and Xenium. Open Problems data mostly in pretraining.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "scIB score",
+    "cell type accuracy and macro-F1",
+    "denoising correlation gain",
+    "gene network odds ratio and AUPRC",
+    "Wasserstein-2 distance",
+    "Cell type accuracy",
+    "Macro-F1",
+    "Percent improvement in expression correlation"
+   ],
+   "conclusion": "In ablations, denoising beat masking for classification and embedding. A neighbor-cell encoder helped denoising but hurt embedding and classification. Training on 200 human datasets, not the CELLxGENE corpus, cost little.",
+   "setting_note": "Zero-shot, fine-tuned, from scratch. Held-out lung and pancreas, unseen organisms, Xenium.",
+   "si_ref": ""
+  },
+  {
+   "key": "de_waele_2026_bento_sc",
+   "group": "Design factors",
+   "task": "Input encoding and pretraining objectives in a shared architecture",
+   "study": "De Waele et al. (2026)",
+   "title": "A systematic assessment of single-cell language model configurations",
+   "venue": "NAR Genomics and Bioinformatics 8, lqag095",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1093/nargab/lqag095",
+   "type": "Comparative study",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [
+    "PCA",
+    "logistic regression",
+    "unpre-trained transformers",
+    "linear model (cell-type identification)",
+    "coexpression",
+    "MLP",
+    "MLP-Mixer",
+    "transformer trained from scratch"
+   ],
+   "split": "scTab train, validation and test cell splits (15.2M, 3.5M and 3.4M cells, plus a 100,000-cell validation subset) for pretraining, upscaling and cell-type tasks. Four other tasks use six external datasets (NeurIPS 2023 Perturbation, Perturb-seq, NeurIPS 2021 CITE-seq and three batch datasets), with split details in Supplementary Section S4.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Pearson correlation",
+    "R (GRN inference)",
+    "balanced accuracy",
+    "scIB score",
+    "min-max scaled mean across tasks",
+    "average rank across tasks",
+    "Per-cell Pearson r for expression upscaling",
+    "Predictive R² for inferred regulators"
+   ],
+   "conclusion": "Pretrained transformers did not give the large gains over baselines that foundation models promise. The best setups used minimally processed counts, count-distribution losses, and masking with contrastive and cell-type objectives.",
+   "setting_note": "Zero-shot, fine-tuned, from scratch. scTab cell splits, external datasets for four of six tasks.",
+   "si_ref": null
+  },
+  {
+   "key": "alsabbagh_2023_imbalanced",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Alsabbagh et al. (2023)",
+   "title": "Foundation Models Meet Imbalanced Single-Cell Data When Learning Cell Type Annotations",
+   "venue": "bioRxiv preprint",
+   "year": 2023,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2023.10.24.563625",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scBERT",
+    "Geneformer"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "none (the unmodified training set is the reference setting)",
+    "Each model fine-tuned without resampling"
+   ],
+   "split": "Within-dataset train and test splits on MS (7,844 train, 13,468 test) and Zheng68K (54,760 train, 13,690 test). Resampling was applied to training sets only.",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "macro F1",
+    "time per training epoch",
+    "peak memory",
+    "peak memory use"
+   ],
+   "conclusion": "All three models did worse on rare cell types, and Geneformer had the lowest macro F1 on both datasets. Random oversampling improved all three models, but random undersampling did not.",
+   "setting_note": "Fine-tuned. Within-dataset splits on multiple sclerosis and Zheng68K data. Only training data resampled.",
+   "si_ref": "S175"
+  },
+  {
+   "key": "boiarsky_2023_deep_dive",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Boiarsky et al. (2023)",
+   "title": "A Deep Dive into Single-Cell RNA Sequencing Foundation Models",
+   "venue": "bioRxiv preprint",
+   "year": 2023,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2023.10.19.563100",
+   "type": "Benchmark",
+   "scfms": [
+    "scBERT",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "L1-regularized logistic regression",
+    "scBERT without pretraining (random frozen transformer weights)",
+    "scGPT without pretraining (all weights trained, or pre-decoder frozen)",
+    "scBERT without pretraining",
+    "scGPT without pretraining"
+   ],
+   "split": "PBMC 80/20 split. scGPT sets split by donor group, cancer type or study.",
+   "regime": [
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "accuracy",
+    "macro F1",
+    "accuracy and F1 on 'hard to predict' cell types",
+    "masked pre-training accuracy",
+    "two-tailed t-test p-value",
+    "Cell type accuracy",
+    "Masked expression bin accuracy",
+    "Loss"
+   ],
+   "conclusion": "Even with few labels, logistic regression matched or beat scBERT (PBMCs) and scGPT (myeloid), but scGPT won on multiple sclerosis. Without pretraining, scGPT accuracy fell. scBERT's did not change significantly.",
+   "setting_note": "Fine-tuned, from scratch. Random-weight scBERT frozen. PBMC 80/20, others by donor, cancer type or study.",
+   "si_ref": "S176"
+  },
+  {
+   "key": "khan_2023_reusability_scbert",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Khan et al. (2023)",
+   "title": "Reusability report: Learning the transcriptional grammar in single-cell RNA-sequencing data using transformers",
+   "venue": "Nature Machine Intelligence 5, 1437-1446",
+   "year": 2023,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s42256-023-00757-8",
+   "type": "Comparative study",
+   "scfms": [
+    "scBERT"
+   ],
+   "n_scfms": 1,
+   "baselines": [
+    "Seurat",
+    "scBERT with original imbalanced data and cross-entropy loss"
+   ],
+   "split": "Within-dataset 70/30 split with fivefold CV. Leave-one-cell-type-out for novel cells.",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "accuracy",
+    "F1 score",
+    "novel cell-type detection accuracy at a probability threshold",
+    "confusion matrices",
+    "paired t-test P value versus Seurat",
+    "Annotation accuracy",
+    "Novel cell type detection accuracy"
+   ],
+   "conclusion": "The authors largely reproduced scBERT's published results, and scBERT beat Seurat on a new dataset. Cell-type imbalance strongly affected scBERT, and subsampling raised F1 but lowered accuracy.",
+   "setting_note": "Fine-tuned. 70/30 split, fivefold cross-validation. Novel cell type tests left one type out.",
+   "si_ref": null
+  },
+  {
+   "key": "steiner_2025_wsdm",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Steiner et al. (2025)",
+   "title": "A Systematic Evaluation of Single-Cell Foundation Models on Cell-Type Classification Task",
+   "venue": "Proceedings of the Eighteenth ACM International Conference on Web Search and Data Mining, March 10-14, 2025, Hannover, Germany, pp. 1112-1113",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1145/3701551.3708811",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "scFoundation"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "logistic regression",
+    "XGBoost"
+   ],
+   "split": "MS: healthy train, patient test. Also mixed and 5-fold CV splits. Myeloid, hPancreas unstated.",
+   "regime": [
+    "Fine-tuned",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "macro F1"
+   ],
+   "conclusion": "With full training sets, scFoundation had the highest macro F1 on all three datasets, and Geneformer matched or trailed baselines. A healthy-to-patient split hurt scFoundation least, relative to mixed splits.",
+   "setting_note": "Fine-tuned (scGPT), frozen probe (Geneformer, scFoundation). Healthy-to-patient multiple sclerosis split, plus mixed and five-fold splits.",
+   "si_ref": "S179"
+  },
+  {
+   "key": "atti_2025_fundamental_limitations",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Atti and Subramaniam (2025)",
+   "title": "Fundamental Limitations of Foundation Models in Single-Cell Transcriptomics",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2025.06.26.661767",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "SCMAMBA-2",
+    "Geneformer",
+    "SC-MAMBA2"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "Seurat v5 (statistical baseline)",
+    "Seurat v5"
+   ],
+   "split": "Fixed train/test split per dataset, method not stated. Test-time Gaussian noise added to test data.",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "accuracy",
+    "macro precision",
+    "macro recall",
+    "macro F1",
+    "accuracy drop under Gaussian noise",
+    "predicted vs true class counts"
+   ],
+   "conclusion": "Without noise, Seurat v5 beat each scFM on all metrics and datasets. Under noise, Geneformer lost less accuracy than scGPT and SC-MAMBA2, which the authors credit, untested, to rank-based encoding.",
+   "setting_note": "Fine-tuned. Fixed train/test split per dataset, Gaussian noise added at test.",
+   "si_ref": "S195"
+  },
+  {
+   "key": "naziri_2025_aml_failure_modes",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Naziri et al. (2025)",
+   "title": "From Bias to Breakdown: Benchmarking Failure Mode Analysis of Single-cell RNA Sequencing Foundation Models in Acute Myeloid Leukemia",
+   "venue": "Proceedings of the AAAI Symposium Series 7, 553-557",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1609/aaaiss.v7i1.36931",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scBERT",
+    "scFoundation",
+    "scGPT"
+   ],
+   "n_scfms": 4,
+   "baselines": [],
+   "split": "Patient-disjoint 80/10/10 train/validation/test split stratified across all cell types and clinical timepoints. Results are reported from 5-fold cross-validation.",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "F1 score, overall",
+    "subgroup performance by cell type",
+    "subgroup performance by disease condition (clinical timepoint)",
+    "Overall F1",
+    "F1 by clinical timepoint",
+    "F1 by cell type"
+   ],
+   "conclusion": "Across four scFMs, cell type F1 was lower in acute myeloid leukemia than healthy donors, most at relapse, despite timepoint-balanced data. All four struggled on some underrepresented cell types.",
+   "setting_note": "Fine-tuned (linear head). 80/10/10 split by patient, stratified by cell type and timepoint. Fivefold cross-validation.",
+   "si_ref": "S225"
+  },
+  {
+   "key": "benhayon_2026_low_data",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Benhayon et al. (2026)",
+   "title": "Benchmarking single-cell foundation models reveals an advantage in the low-data regime for cell-type and disease-state prediction",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.10.12.758421",
+   "type": "Benchmark",
+   "scfms": [
+    "scVI",
+    "Geneformer",
+    "TranscriptFormer-Sapiens",
+    "BMFM-RNA"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "log-normalized counts",
+    "PCA (50 components)",
+    "random 50-dimensional projection",
+    "PCA with 50 components",
+    "50-dimensional random projection"
+   ],
+   "split": "Donor-stratified 5-fold CV within each CELLxGENE dataset, all cells of a donor in one fold",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "macro-F1",
+    "Matthews correlation coefficient (MCC)",
+    "Friedman average rank",
+    "paired Wilcoxon test (Holm)",
+    "Matthews correlation coefficient"
+   ],
+   "conclusion": "TranscriptFormer-Sapiens beat log-normalized counts (macro F1) up to 64 cells per class for cell type and through 128 for disease. With all labels, counts matched or beat it.",
+   "setting_note": "Frozen probe (logistic regression). Donor-grouped five-fold cross-validation. Low-data runs: 2 to 256 cells per class.",
+   "si_ref": "S211"
+  },
+  {
+   "key": "wardhana_2026_factorial_annotation",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Wardhana (2026)",
+   "title": "Cell-type separability predicts annotation accuracy and outweighs algorithm choice: a factorial benchmark across seven scRNA paradigms",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.08.28.747622",
+   "type": "Benchmark",
+   "scfms": [
+    "scBERT",
+    "scGPT",
+    "scFoundation",
+    "Geneformer V2",
+    "C2S (Cell2Sentence)",
+    "C2S"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "similarity-based (e.g., Seurat label transfer, scmap)",
+    "classical ML (e.g., singleCellNet, scPred)",
+    "deep learning (e.g., scBalance)",
+    "semi-supervised (e.g., scArches)",
+    "marker-based (e.g., scType, SCINA)",
+    "LLM-based (GPTCelltype, CASSIA, mLLMCelltype)",
+    "Seurat label transfer (PCA-anchor)",
+    "singleCellNet"
+   ],
+   "split": "Stratified 80/20 cell split within each of nine real datasets. No cross-dataset test.",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "Cohen's kappa (primary)",
+    "macro F1",
+    "MCC",
+    "runtime",
+    "peak memory",
+    "kNN purity vs kappa fit (R2)",
+    "Cohen’s κ",
+    "multiclass Matthews correlation coefficient"
+   ],
+   "conclusion": "The five scFMs matched but did not broadly exceed the strongest conventional baselines. Their mean Cohen's kappa rose almost linearly with kNN purity across nine datasets (R² = 0.98).",
+   "setting_note": "Fine-tuned. Stratified 80/20 cell split within nine datasets, no cross-dataset test.",
+   "si_ref": "S226"
+  },
+  {
+   "key": "dong_2026_class_imbalance",
+   "group": "Downstream tasks",
+   "task": "Cell type annotation",
+   "study": "Dong and Zhong (2026)",
+   "title": "Rethinking Class Imbalance for Single-Cell Foundation Models: A Systematic Benchmark Across Architectures and Long-Tail Loss Functions",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2609.23325",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scBERT",
+    "Geneformer"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "plain cross-entropy fine-tuning (reference loss)",
+    "distance-weighted 5-NN on raw expression (MS only)",
+    "class-balanced random forest, 300 trees, raw expression (MS only)",
+    "plain cross-entropy",
+    "distance-weighted 5-nearest neighbors (multiple sclerosis only)",
+    "class-balanced random forest (multiple sclerosis only)"
+   ],
+   "split": "MS: held-out donors (9 train, 12 test). Zheng68K: class-proportion-preserving. Pancreas: tutorial split.",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "accuracy",
+    "Macro-F1",
+    "rare-class recall",
+    "rare-class precision",
+    "rare-class AUPRC",
+    "ΔF1 over cross-entropy",
+    "per-class F1",
+    "rare-class macro-AUPRC"
+   ],
+   "conclusion": "Class-balanced and LDAM losses were the most consistent of six. Recoverable rare types with fewer training cells gained more from reweighting, but four types stayed poorly classified under every loss.",
+   "setting_note": "Fine-tuned (scBERT mostly frozen). Held-out donors (multiple sclerosis), class-proportion split (Zheng68K), tutorial split (pancreas).",
+   "si_ref": "S227"
+  },
+  {
+   "key": "xu_2025_scclubench",
+   "group": "Downstream tasks",
+   "task": "Clustering",
+   "study": "Xu et al. (2025)",
+   "title": "scCluBench: Comprehensive Benchmarking of Clustering Algorithms for Single-Cell RNA Sequencing",
+   "venue": "The Fortieth AAAI Conference on Artificial Intelligence, PDF pages 1364-1372. Also arXiv:2512.02471.",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.48550/arXiv.2512.02471",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "GeneCompass"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "SC3",
+    "Louvain",
+    "Leiden",
+    "scMAE",
+    "scNAME",
+    "scCDCG",
+    "+8 more clustering methods",
+    "scDeepCluster"
+   ],
+   "split": "Clustering: k-means on pre-trained embeddings, split not stated. Classification: 8:2 train-validation split.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "ACC",
+    "macro-F1",
+    "NMI",
+    "ARI",
+    "embedding cosine-similarity distribution",
+    "marker-overlap annotation ACC",
+    "Accuracy"
+   ],
+   "conclusion": "Zero-shot scGPT, Geneformer and GeneCompass generally trailed dedicated clustering methods. On all 11 datasets, each had higher accuracy and macro F1 when fine-tuned for classification than in zero-shot clustering.",
+   "setting_note": "Zero-shot (k-means on frozen embeddings) for clustering, split not stated. Fine-tuned for classification, 80/20 split.",
+   "si_ref": "S236"
+  },
+  {
+   "key": "wang_2025_batch_effects",
+   "group": "Downstream tasks",
+   "task": "Batch integration",
+   "study": "Wang et al. (2025)",
+   "title": "Batch Effects Remain a Fundamental Barrier to Universal Embeddings in Single-Cell Foundation Models",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2025.12.19.695371",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scGPT",
+    "scFoundation",
+    "GeneCompass",
+    "CellPLM",
+    "UCE",
+    "Nicheformer",
+    "scCello"
+   ],
+   "n_scfms": 8,
+   "baselines": [
+    "PCA (uncorrected, highly variable genes)",
+    "Harmony",
+    "scVI",
+    "Scanorama",
+    "PCA"
+   ],
+   "split": "Batches differ by tissue, donor, disease, assay, RNA source or species. Immune, liver data unseen.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "scIB aggregate score (5:5 bio conservation to batch correction)",
+    "BRAS and graph connectivity",
+    "NMI, ARI, label silhouette",
+    "logistic-probe accuracy and macro-F1 (cell type and batch, 5-fold CV)",
+    "Aggregate scIB score",
+    "Batch prediction accuracy",
+    "Batch prediction macro-F1",
+    "Cell type prediction accuracy"
+   ],
+   "conclusion": "Batch effects persisted in zero-shot embeddings. All scFMs except scCello generally trailed Harmony and scVI on scIB score, most for assay and RNA-source batches. Batch-mean subtraction helped only partly.",
+   "setting_note": "Zero-shot, frozen probe. Batches differ by tissue, donor, disease, assay, RNA source or species.",
+   "si_ref": "S182"
+  },
+  {
+   "key": "han_2026_realworld_integration",
+   "group": "Downstream tasks",
+   "task": "Batch integration",
+   "study": "Han et al. (2026)",
+   "title": "Benchmarking single-cell foundation models for real-world RNA-seq data integration",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.04.17.719314",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scGPT_CP",
+    "scFoundation",
+    "scMulan",
+    "CellFM"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "PCA (unintegrated)",
+    "scVI",
+    "Harmony",
+    "PCA"
+   ],
+   "split": "Sample-level integration, no held-out split stated. Fine-tuned on benchmark data. CAR-T product framed out-of-distribution.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "batch correction score (scib-metrics)",
+    "bio conservation score (scib-metrics)",
+    "scGraph score (Corr-Weighted)",
+    "Leximax rank",
+    "Pareto Front-1 hits and Chebyshev gap",
+    "computation time",
+    "Batch correction score",
+    "Biological conservation score"
+   ],
+   "conclusion": "No scFM, even after fine-tuning, matched scVI's first-place overall rank, which reflected the most even performance across metrics. Fine-tuned scGPT_CP scored best on batch correction and ranked highest among scFMs.",
+   "setting_note": "Zero-shot, fine-tuned on benchmark data. Sample-level integration, no held-out split stated.",
+   "si_ref": "S188"
+  },
+  {
+   "key": "wang_2025_drifting_islands",
+   "group": "Downstream tasks",
+   "task": "Integration metrics",
+   "study": "Wang et al. (2026a)",
+   "title": "Limitations of cell embedding metrics assessed using drifting islands",
+   "venue": "Nature Biotechnology 44, 574-577",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41587-025-02702-z",
+   "type": "Method paper with comparisons",
+   "scfms": [
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "PCA",
+    "UMAP",
+    "tSNE",
+    "Harmony",
+    "Scanorama",
+    "BBKNN",
+    "fastMNN",
+    "scVI"
+   ],
+   "split": "None. Islander trained on all cells to maximize overfitting, then scored on those cells.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "scIB overall score (12 metrics: bio conservation and batch correction)",
+    "scIB score with coarser cell type annotations",
+    "scGraph score (new metric)",
+    "airway fibroblast neighborhood distances across Islander runs (L2 of centroids)",
+    "scIB and scGraph on fibroblast subset",
+    "scIB overall score",
+    "scIB biological conservation",
+    "scIB batch correction"
+   ],
+   "conclusion": "Islander had the highest overall scIB score across 11 atlases, above Geneformer and scGPT. Yet it split continuous fetal lung fibroblasts into islands, and the authors call current metrics incomplete.",
+   "setting_note": "Zero-shot, fine-tuned, from scratch. Islander trained on cell type labels, scored on the same cells.",
+   "si_ref": "S202"
+  },
+  {
+   "key": "wang_2026_scmbench",
+   "group": "Downstream tasks",
+   "task": "Multi-omics integration",
+   "study": "SCMBench (2026)",
+   "title": "SCMBench: benchmarking domain-specific and foundation models for single-cell multi-omics data integration",
+   "venue": "Nature Communications 17, 5967",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41467-026-72570-x",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "UCE",
+    "Geneformer",
+    "scFoundation"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "PCA",
+    "scVI",
+    "GLUE",
+    "scJoint",
+    "Seurat4",
+    "MOFA",
+    "+13 more domain-specific methods",
+    "scMDC"
+   ],
+   "split": "Embeddings scored on the same datasets they integrate. No held-out split described.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "MAP, NMI, ASW, ARI (integration accuracy)",
+    "trajectory conservation (Spearman)",
+    "biomarker, DAR and motif Jaccard consistency",
+    "iLISI, kBET, graph connectivity, batch-ASW",
+    "runtime and memory",
+    "Mean average precision",
+    "Normalized mutual information",
+    "Adjusted Rand index"
+   ],
+   "conclusion": "scFMs generally integrated RNA and chromatin accessibility less accurately than leading domain-specific methods. An scVI adapter let scGPT beat scVI alone on PBMC-10k and raised UCE accuracy by over 65%.",
+   "setting_note": "Zero-shot, frozen with scVI adapter, fine-tuned (scGPT, Geneformer), from scratch (scGPT). No held-out split.",
+   "si_ref": "S180"
+  },
+  {
+   "key": "zhou_2026_cellular_dynamics",
+   "group": "Downstream tasks",
+   "task": "Trajectory inference",
+   "study": "Zhou et al. (2026)",
+   "title": "Benchmarking zero-shot single-cell foundation model embeddings for cellular dynamics reconstruction",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.03.10.710748",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer (V2, 12L-4096i-104M)",
+    "GeneCompass",
+    "scGPT (whole-human)",
+    "UCE (33-layer)",
+    "scFoundation",
+    "Geneformer",
+    "scGPT",
+    "UCE"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "HVG-PCA (top 2,000 highly variable genes, then PCA)",
+    "PCA on 2,000 highly variable genes (HVG–PCA)"
+   ],
+   "split": "Held-out sampling time points within each dataset (first, intermediate, or last)",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Wasserstein-1 (EMD) to held-out cells",
+    "Spearman pseudotime correlation",
+    "local velocity coherence",
+    "time variance ratio (diagnostic)",
+    "Wasserstein-1 distance",
+    "Spearman correlation with reference pseudotime"
+   ],
+   "conclusion": "Across four optimal transport trajectory methods, HVG-PCA beat zero-shot embeddings from five scFMs on most tasks and metrics, most clearly in recovering cell-state distributions at held-out time points.",
+   "setting_note": "Zero-shot. Held-out time points (first, intermediate or last) within each dataset.",
+   "si_ref": "S187"
+  },
+  {
+   "key": "kan_tor_2024_gene_properties",
+   "group": "Downstream tasks",
+   "task": "Gene function",
+   "study": "Kan-Tor et al. (2024)",
+   "title": "Does your model understand genes? A benchmark of gene properties for biological and text models",
+   "venue": "arXiv 2412.04075 [cs.AI]",
+   "year": 2024,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2412.04075",
+   "type": "Benchmark",
+   "scfms": [
+    "CellPLM",
+    "Geneformer",
+    "scGPT (two checkpoints: human and blood)",
+    "scGPT-H",
+    "scGPT-B"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "bag-of-words on NCBI gene descriptions",
+    "Gene2vec (word2vec on bulk RNA-seq)",
+    "non-scFM encoders: MTEB-L, MTEB-S and MPNet text models, ESM-2 3B, DNABERT-2",
+    "Bag of words",
+    "Gene2vec",
+    "MTEB-L",
+    "MTEB-S",
+    "MPNet"
+   ],
+   "split": "5-fold cross-validation over genes within each task (stratified for binary and multiclass).",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "AUC-ROC (one versus rest for multiclass)",
+    "F1",
+    "precision and recall",
+    "accuracy",
+    "Hamming loss (multi-label)",
+    "R-squared, RMSE and MAE (regression)",
+    "AUROC",
+    "Precision"
+   ],
+   "conclusion": "Text and protein language models generally outperformed expression-based models on genomic-property and regulatory-function tasks. Expression-based models tended to lead on tissue and subcellular localization tasks.",
+   "setting_note": "Frozen probe. Five-fold cross-validation over genes within each task.",
+   "si_ref": "S224"
+  },
+  {
+   "key": "zhong_2025_gene_embeddings",
+   "group": "Downstream tasks",
+   "task": "Gene function",
+   "study": "Zhong et al. (2025)",
+   "title": "Benchmarking gene embeddings from sequence, expression, network, and text models for functional prediction tasks",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2025.01.29.635607",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer (GF-6L30M, GF-12L30M, GF-12L95M, GF-12L95MCANCER, GF-20L95M)",
+    "scGPT (scGPT-human, scGPT-pancancer)",
+    "GenePT (GenePT-ADA, GenePT-Model3)",
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "PPI-raw (adjacency matrix)",
+    "PFAM domain profiles",
+    "Node2Vec and Mashup (network)",
+    "BioConceptVec (literature)",
+    "ESM2 and ProtT5 (sequence)",
+    "Gene2Vec and FRoGS (bulk RNA)",
+    "GenePT-Model3",
+    "BioConceptVec-FastText"
+   ],
+   "split": "Gene-disjoint splits. Temporal GO holdout after March 2024. S. pombe cross-species test.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Zero-shot"
+   ],
+   "metrics": [
+    "AUROC",
+    "normalized rank (ANDES gene set matching)",
+    "training and prediction time",
+    "ANOVA share of variance",
+    "paired Wilcoxon test",
+    "CCA between embeddings",
+    "normalized rank",
+    "training time"
+   ],
+   "conclusion": "Across 38 gene embeddings, literature-based ones performed best, while expression-based ones, including scGPT and Geneformer, were weak. Training data type mattered more than how each embedding was built.",
+   "setting_note": "Zero-shot, frozen probe. Gene-disjoint splits, Gene Ontology annotations added after March 2024, fission yeast.",
+   "si_ref": "S201"
+  },
+  {
+   "key": "nourisa_2025_genernib",
+   "group": "Downstream tasks",
+   "task": "Gene regulatory network inference",
+   "study": "GeneRNIB (2025)",
+   "title": "geneRNIB: a living benchmark for gene regulatory network inference",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2025.02.25.640181",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer-V2",
+    "scGPT",
+    "scPRINT"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "Pearson correlation",
+    "GRNBoost2",
+    "Portia, PPCOR, SCENIC",
+    "Scenic+, CellOracle, GRaNIE, scGLUE, FigR (multiomics)",
+    "random network (negative control)",
+    "Pearson on inference plus evaluation data (positive control)",
+    "Portia",
+    "Scenic+"
+   ],
+   "split": "Separate inference and evaluation sets per dataset: held-out perturbations (6 datasets), held-out donors (MSCIC), later time points (300BCG, SoundLife, SoundLife:Vaccine), or baseline multiomics to drug perturbations (OPSCA).",
+   "regime": [
+    "zero-shot attention"
+   ],
+   "metrics": [
+    "Regression",
+    "Structural equation model (SEM)",
+    "Virtual cell",
+    "Wasserstein (WS) distance",
+    "TF recovery",
+    "TF binding, gene set recovery, replicate consistency",
+    "Regression R²",
+    "Virtual cell R²"
+   ],
+   "conclusion": "In attention-based inference, Geneformer-V2 outperformed scGPT and scPRINT, but all three ranked below simple expression baselines such as GRNBoost2 and Pearson correlation.",
+   "setting_note": "Zero-shot, networks read from attention weights. Separate inference and evaluation data, often held-out perturbations.",
+   "si_ref": "S173"
+  },
+  {
+   "key": "kendiukhov_2026_residual_stream",
+   "group": "Downstream tasks",
+   "task": "Gene regulatory network inference",
+   "study": "Kendiukhov (2026a)",
+   "title": "Residual-stream geometry of single-cell foundation models carries incremental gene-regulatory signal across tissues",
+   "venue": "BMC Bioinformatics 27, 162",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1186/s12859-026-06538-5",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT (whole-human)",
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "confound-only logistic regression (mean expression, variance, detection frequency)",
+    "Pearson co-expression",
+    "GENIE3-style random forest",
+    "Logistic regression on expression means, variances and detection frequencies",
+    "The same model with absolute Pearson correlation and GENIE3-style feature importance"
+   ],
+   "split": "Random edge CV, then leave-TF-out, leave-target-out and leave-both-out gene splits. Four tissue domains.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "ΔAUROC (geometry-augmented minus confound-only)",
+    "absolute AUROC and AUPRC",
+    "ΔAUPRC",
+    "bootstrap 95% CI on ΔAUROC",
+    "label-permutation and geometry-shuffle nulls",
+    "top-50 edge enrichment over prevalence",
+    "ΔAUROC",
+    "AUROC"
+   ],
+   "conclusion": "scGPT and Geneformer features improved ranking of curated TRRUST transcription factor-target pairs beyond expression statistics. The scGPT gain fell near zero when training and test shared no factor or target.",
+   "setting_note": "Frozen probe (logistic regression). Random edge splits, then held-out transcription factors, targets or both.",
+   "si_ref": "S212"
+  },
+  {
+   "key": "kendiukhov_2026_transfer",
+   "group": "Downstream tasks",
+   "task": "Gene regulatory network inference",
+   "study": "Kendiukhov (2026)",
+   "title": "Cross-tissue transfer of probes and thresholds for gene regulatory network evaluation with scGPT and geneformer",
+   "venue": "PLOS ONE",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1371/journal.pone.0352924",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT (whole-human checkpoint)",
+    "Geneformer V2-104M",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "absolute Pearson coexpression",
+    "signed Pearson coexpression",
+    "exact random-ranking AP",
+    "degree-preserving curveball reference nulls",
+    "cross-fitted degree prior",
+    "co-detection and mean-expression product",
+    "Random ranking",
+    "Degree-preserving null networks"
+   ],
+   "split": "Probe chosen on one tissue, tested on another. Compared with selection on a same-tissue resample.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "prevalence-normalized fold-enrichment (expected tied-order AP divided by prevalence)",
+    "total, within-context and excess transfer regret",
+    "reference-mean F1 regret for probe-and-threshold rules",
+    "absolute and relative AP regret",
+    "split-plot ANOVA shares and partial eta-squared",
+    "top-50 Jaccard stability versus accuracy (Spearman)",
+    "Expected average precision (AP)",
+    "Mean fold-enrichment (AP/prevalence)"
+   ],
+   "conclusion": "At 1,000 cells, held-out comparisons favored expression statistics over model-derived probes in kidney, lung and immune cells. Cross-context probe choice cost accuracy, but not robustly with shared candidate pairs.",
+   "setting_note": "Zero-shot. Probe chosen in one context, tested in another, versus same-context choice.",
+   "si_ref": null
+  },
+  {
+   "key": "ye_2026_grn_static_dynamic",
+   "group": "Downstream tasks",
+   "task": "Gene regulatory network inference",
+   "study": "Ye et al. (2026)",
+   "title": "Benchmarking Static Gene Regulatory Network Reconstruction and Dynamic Transition Probing in Single-Cell Foundation Models",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.05.17.725083",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "Geneformer",
+    "LangCell",
+    "scCello",
+    "scPRINT"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "GENIE3",
+    "DeepSEM",
+    "GRNBoost",
+    "random predictor (ratio metrics)",
+    "randomly initialized scGPT (dynamic probing only)",
+    "random edge ranking",
+    "randomly initialized scGPT"
+   ],
+   "split": "Pretrained models used frozen on BEELINE data. Baselines fit on each test matrix.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Early precision ratio (EPR)",
+    "AUPRC ratio",
+    "TF-level recall and F1",
+    "Topology vs STRING (path length, clustering, modularity, degree, assortativity)",
+    "Directional accuracy on top 30% changing genes",
+    "early precision ratio",
+    "F1 score per transcription factor",
+    "network modularity"
+   ],
+   "conclusion": "scGPT token similarity beat three classical methods on STRING and non-specific ChIP-seq, but GRNBoost led on OmniPath. In dynamic probing, without non-scFM comparators, scFoundation best predicted direction for most-changing genes.",
+   "setting_note": "Zero-shot. Frozen scFMs on BEELINE expression data. Classical methods fit separately to each expression matrix.",
+   "si_ref": "S223"
+  },
+  {
+   "key": "alwani_2026_effect_size_grn",
+   "group": "Downstream tasks",
+   "task": "Gene regulatory network inference",
+   "study": "Alwani (2026)",
+   "title": "PerturbCausal: Virtual Cell Model Predictions Do Not Substitute for Real Perturb-seq in Causal Network Recovery",
+   "venue": "ICML 2026. The PDF shows only the ICML proceedings template footer, PMLR 306, 2026",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://openreview.net/forum?id=Nfc6WxZG2x",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer V2",
+    "STATE"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "sparse linear ElasticNet fit on held-out controls",
+    "GEARS (graph neural network)",
+    "CPA (conditional VAE)",
+    "GRNBoost2 (observational)",
+    "overlay-resampled real data (upper bound)",
+    "permutation-null chance band",
+    "ElasticNet trained on control cells",
+    "GEARS"
+   ],
+   "split": "K562 in-distribution. RPE1 new cell context, Norman CRISPRa. Calibration tested on 40 held-out perturbations.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "edge-set F1 against per-backend real-data ground truth",
+    "precision and recall",
+    "permutation-null chance band",
+    "TOST equivalence, margin 0.045 F1",
+    "fraction of effects with |log2 FC| above 0.5",
+    "per-perturbation delta-variance ratio",
+    "Network edge F1",
+    "Precision"
+   ],
+   "conclusion": "On K562, no deep model, including Geneformer-V2 and State, significantly beat ElasticNet at recovering the network inferred from measured Perturb-seq data. State's single-seed advantage did not hold across seeds.",
+   "setting_note": "Zero-shot (State), fine-tuned (Geneformer-V2), from scratch (GEARS, CPA). K562 main test. Other tests lacked scFMs.",
+   "si_ref": null
+  },
+  {
+   "key": "bendidi_2024_one_pca",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Bendidi et al. (2024)",
+   "title": "Benchmarking Transcriptomics Foundation Models for Perturbation Analysis: one PCA still rules them all",
+   "venue": "NeurIPS 2024 AIDrugX Workshop",
+   "year": 2024,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2410.13956",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "UCE",
+    "CellPLM",
+    "scGPT"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "PCA on raw gene counts",
+    "scVI trained on the evaluation dataset",
+    "Transfer scVI (pretrained on the Joung 2023 overexpression data, applied zero-shot)",
+    "random labels",
+    "PCA on raw counts",
+    "scVI trained from scratch",
+    "scVI transferred from Joung et al."
+   ],
+   "split": "Unseen batches, same perturbations (probe, kNN). New perturbations for reconstruction. All data for recall.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "iLISI (batch mixing)",
+    "linear probe top-1 and top-5 accuracy",
+    "perturbation consistency",
+    "kNN top-1 and top-5 accuracy",
+    "recall of known gene relationships (CORUM, HuMAP, Reactome, SIGNOR, StringDB)",
+    "Spearman correlation and Structural Integrity (expression reconstruction)",
+    "Batch mixing (iLISI)",
+    "Linear probe and kNN accuracy"
+   ],
+   "conclusion": "PCA on raw counts and scVI trained on the evaluation data outperformed the four scFMs on most perturbation analysis tasks, except batch effect reduction.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned (scGPT), from scratch (scVI). Unseen batches (probes) or perturbations (reconstruction).",
+   "si_ref": "S160"
+  },
+  {
+   "key": "wu_2024_perturbench",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "PerturBench (2025)",
+   "title": "PerturBench: Benchmarking Machine Learning Models for Cellular Perturbation Analysis",
+   "venue": "arXiv preprint. NeurIPS 2025 is given by the reading list and SI entry. It is not confirmed on the arXiv page or in the paper text, which is marked Preprint.",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2408.10609",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT"
+   ],
+   "n_scfms": 1,
+   "baselines": [
+    "Linear (one-hot perturbation and covariates, matched control cell)",
+    "Latent Additive (MLP encoders and decoder)",
+    "Decoder-Only (covariates, perturbation, or both, no expression input)",
+    "CPA* and CPA* (noAdv)",
+    "SAMS-VAE* and SAMS-VAE* (S)",
+    "Biolord*",
+    "GEARS (Norman19 only)",
+    "CPA∗"
+   ],
+   "split": "Perturbation-covariate pairs unseen in training (other covariates seen), plus 70% of dual perturbations held out.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "RMSE",
+    "Cosine similarity of log fold changes",
+    "Rank metrics (RMSE rank, cosine LogFC rank)",
+    "MMD (energy distance, in PCA space)",
+    "DEG recall",
+    "Transposed-rank and matrix distance (mode collapse)",
+    "Cosine similarity rank",
+    "RMSE of mean expression"
+   ],
+   "conclusion": "No architecture was clearly best. Simple baselines improved with more training data, unlike CPA and SAMS-VAE. Frozen scGPT embeddings gave marginal gains for CPA and Latent Additive on Srivatsan20.",
+   "setting_note": "Frozen probe, from scratch. Unseen perturbation-covariate pairs, 70% of dual perturbations held out.",
+   "si_ref": "S163"
+  },
+  {
+   "key": "ahlmann_eltze_2025",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Ahlmann-Eltze et al. (2025)",
+   "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+   "venue": "Nature Methods 22, 1657-1661",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41592-025-02772-6",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "scBERT",
+    "Geneformer",
+    "UCE"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "no change (control expression)",
+    "additive (sum of single LFCs)",
+    "training-set mean",
+    "linear model with PCA embeddings",
+    "GEARS (non-foundation deep learning)",
+    "CPA (non-foundation deep learning)",
+    "no change from control",
+    "sum of single-perturbation log fold changes"
+   ],
+   "split": "Held-out double perturbations (all singles in training), five random splits. Unseen single perturbations, two splits.",
+   "regime": [
+    "Fine-tuned",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "L2 distance on 1,000 most highly expressed genes",
+    "Pearson delta",
+    "L2 distance on top-n expressed or DE genes",
+    "TPR vs false discovery proportion (genetic interactions)",
+    "precision-recall and ROC AUC (interactions)",
+    "fine-tuning time and peak memory",
+    "L2 distance for the 1,000 genes most highly expressed in controls",
+    "Pearson delta correlation"
+   ],
+   "conclusion": "On held-out doubles, all five scFMs, GEARS and CPA erred more than the additive baseline. On unseen singles, no deep model consistently beat the training mean or a linear model.",
+   "setting_note": "Fine-tuned, frozen probe (ridge) for UCE. Held-out doubles with all singles seen, unseen single perturbations.",
+   "si_ref": "S166"
+  },
+  {
+   "key": "liu_2025_insilico_perturbation",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "scISP (2025)",
+   "title": "Evaluating Foundation Models for In-Silico Perturbation",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2025.05.11.653338",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer (30M 6L)",
+    "scGPT (whole-human)",
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "GEARS (non-foundation deep learning model, trained on K562 data for one epoch)",
+    "random cosine shifts from other genes' perturbations (statistical null, floored at zero)",
+    "GEARS (trained on K562 Perturb-seq data)",
+    "random shifts adjusted against zero shifts"
+   ],
+   "split": "Zero-shot Geneformer and scGPT were evaluated on 224 ground-truth K562 CRISPRi gene perturbations. GEARS was trained on K562 data for one epoch, with no train-test split stated.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Separation accuracy",
+    "ISP accuracy (cosine shift test)",
+    "Mean reciprocal rank (MRR)",
+    "Median cosine shift",
+    "Precision and recall by gene functional category",
+    "cell state separation accuracy",
+    "in silico perturbation (ISP) accuracy",
+    "mean reciprocal rank of the perturbed gene"
+   ],
+   "conclusion": "Supervised GEARS outperformed zero-shot Geneformer and scGPT on in silico perturbation accuracy (36.61% versus 14.73% and 14.28%) and mean reciprocal rank.",
+   "setting_note": "Zero-shot scFMs, GEARS trained on K562. 224 K562 CRISPRi perturbations, no split stated.",
+   "si_ref": "S168"
+  },
+  {
+   "key": "boylan_2025_scfme",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Boylan et al. (2025)",
+   "title": "Single Cell Foundation Models Evaluation (scFME) for In-Silico Perturbation",
+   "venue": "bioRxiv",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2025.09.22.677811",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer (30M, 95M, 95M-Cancer)",
+    "scGPT (human, random-sample and HVG input)",
+    "GenePT",
+    "Geneformer-30M",
+    "Geneformer-95M",
+    "Geneformer-95M-Cancer",
+    "scGPT-RS",
+    "scGPT-HVG"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "zero cosine shift",
+    "in-silico perturbation of 100 random genes",
+    "GEARS (value from an earlier study)",
+    "zero-shot Geneformer-30M and scGPT (values from an earlier study)",
+    "perturbations of 100 random genes",
+    "GEARS (from Liu et al. 2025)"
+   ],
+   "split": "Per-gene 80/20 stratified random split of control and perturbed cells within one K562 Perturb-seq dataset (224 ground-truth genes).",
+   "regime": [
+    "Fine-tuned",
+    "Zero-shot"
+   ],
+   "metrics": [
+    "silhouette score of control vs perturbed cells (threshold 0.3)",
+    "GPSS 0.3 (genes passing the silhouette threshold)",
+    "cosine shift vs zero and random baselines (GPSI zero, GPSI random)",
+    "Rank/K value (specificity)",
+    "precision, recall and F1 of the fine-tuned classifier",
+    "sensitivity by gene set",
+    "silhouette score",
+    "cosine shift toward the perturbed state"
+   ],
+   "conclusion": "In fine-tuned K562 in silico perturbation, the cancer-pretrained Geneformer-V2 beat the other Geneformer, scGPT and GenePT models. Its shifts exceeded the random-gene baseline for 148 of 224 genes.",
+   "setting_note": "Fine-tuned. Per-gene 80/20 split of cells within one K562 Perturb-seq dataset.",
+   "si_ref": "S215"
+  },
+  {
+   "key": "csendes_2025_post_perturbation",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Csendes et al. (2025)",
+   "title": "Benchmarking foundation cell models for post-perturbation RNA-seq prediction",
+   "venue": "BMC Genomics 26, 393",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1186/s12864-025-11600-2",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "scELMo"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "Train Mean (mean of training pseudo-bulk profiles)",
+    "Random Forest regressor on GO, scELMO, scGPT or scFoundation gene features",
+    "Elastic Net regression",
+    "k-nearest-neighbors regression",
+    "training-set mean of pseudobulk profiles",
+    "random forest with Gene Ontology features or gene embeddings",
+    "k-nearest neighbors regression"
+   ],
+   "split": "Perturbation-exclusive: unseen perturbations (or unseen combinations in Norman) held out in test set.",
+   "regime": [
+    "Fine-tuned",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Pearson (raw expression)",
+    "Pearson Delta (perturbed minus control)",
+    "Pearson Delta DE (top 20 DE genes)",
+    "Pearson Delta without CRISPR target genes",
+    "median pairwise correlation of perturbation profiles (dataset heterogeneity)",
+    "Pearson correlation of raw expression",
+    "Pearson Delta",
+    "Pearson Delta for the top 20 differentially expressed genes"
+   ],
+   "conclusion": "On four Perturb-seq datasets, the training mean and a random forest with Gene Ontology features beat scGPT and scFoundation (Pearson delta). The mean's lead over scGPT was tiny on Norman.",
+   "setting_note": "Fine-tuned, frozen probe (random forest on gene embeddings). Unseen perturbations or combinations held out.",
+   "si_ref": null
+  },
+  {
+   "key": "vinas_torne_2025_systema",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Systema (2025)",
+   "title": "Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation",
+   "venue": "Nature Biotechnology 44, 1050-1059",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41587-025-02777-8",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT"
+   ],
+   "n_scfms": 1,
+   "baselines": [
+    "perturbed mean (average of all perturbed training cells)",
+    "matching mean (average of the two single-gene centroids, for combinatorial perturbations)",
+    "GEARS (non-foundation deep learning)",
+    "CPA (non-foundation deep learning)",
+    "CPA",
+    "GEARS",
+    "perturbed mean",
+    "matching mean"
+   ],
+   "split": "Data are split by perturbation across ten datasets, holding out 25% of perturbations unseen during training across three random seeds. Only Norman includes two-gene combinatorial perturbations (0/2, 1/2, and 2/2 unseen genes).",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "PearsonΔ on all genes",
+    "PearsonΔ20 on top 20 DE genes",
+    "RMSE and RMSE20",
+    "cosine similarity to average perturbation effect (systematic variation)",
+    "centroid accuracy",
+    "ROC AUC for low vs high CIN classification",
+    "PearsonΔ",
+    "PearsonΔ20"
+   ],
+   "conclusion": "Mean baselines matched scGPT, GEARS and CPA on standard metrics. Against the perturbed-cell mean instead of controls, all methods scored much lower on unseen single-gene perturbations, with scGPT slightly ahead.",
+   "setting_note": "Fine-tuned. 25% of perturbations held out across ten datasets, three seeds.",
+   "si_ref": "S162"
+  },
+  {
+   "key": "wei_2025_generalizable_perturbation",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Wei et al. (2025)",
+   "title": "Benchmarking algorithms for generalizable single-cell perturbation response prediction",
+   "venue": "Nature Methods 23, 451-464",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41592-025-02980-0",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "GeneCompass",
+    "scELMo (LLM-derived gene embeddings, labeled 'Foundation model' in Fig. 1a and 4a)",
+    "scELMo",
+    "Geneformer",
+    "scBERT"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "trainMean",
+    "baseControl",
+    "baseReg",
+    "baseMLP",
+    "linearModel (additive-based)",
+    "linearModel",
+    "GenePert"
+   ],
+   "split": "Held-out perturbations within one cellular context. Combos split as seen0, seen1, seen2.",
+   "regime": [
+    "Fine-tuned",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "MSE",
+    "PCC-delta",
+    "E-distance",
+    "Wasserstein distance",
+    "KL-divergence",
+    "Common-DEGs"
+   ],
+   "conclusion": "No method performed well on all datasets. For unseen single-gene perturbations, the authors recommended GenePert with little training data and CPA or scGPT with ample fine-tuning data.",
+   "setting_note": "Fine-tuned, frozen probe (gene embeddings). Unseen single genes or gene pairs in one cellular context.",
+   "si_ref": "S164"
+  },
+  {
+   "key": "wenteler_2025",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "PertEval-scFM (2025)",
+   "title": "PertEval-scFM: Benchmarking Single-Cell Foundation Models for Perturbation Effect Prediction",
+   "venue": "ICML 2025, PMLR 267",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://proceedings.mlr.press/v267/wenteler25a.html (ICML page, as given in the study list, not opened). Version read: https://doi.org/10.1101/2024.10.02.616248",
+   "type": "Benchmark",
+   "scfms": [
+    "scBERT",
+    "Geneformer",
+    "scGPT",
+    "scFoundation",
+    "UCE"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "MLP on log-normalized raw expression plus co-expression features",
+    "mean baseline (predicts mean expression, assumes little perturbation effect)",
+    "GEARS (task-specific perturbation model)",
+    "mean gene expression",
+    "MLP using basal expression and gene coexpression",
+    "GEARS trained from scratch"
+   ],
+   "split": "Unseen perturbations. SPECTRA splits, train-test similarity falls as sparsification probability rises (0.1-0.7).",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "MSE",
+    "AUSPC (area under SPECTRA performance curve)",
+    "delta AUSPC versus mean baseline",
+    "E-distance (perturbation strength)",
+    "contextual alignment (pretrain vs fine-tune cosine overlap)",
+    "mean squared error (MSE)",
+    "area under the SPECTRA performance curve (AUSPC)",
+    "ΔAUSPC relative to the mean baseline"
+   ],
+   "conclusion": "MLP probes on frozen scFM embeddings did not consistently beat simple baselines, especially for less similar test perturbations. Overall, task-specific GEARS outperformed all scFMs and baselines.",
+   "setting_note": "Frozen probe (MLP). Unseen perturbations, SPECTRA splits making test perturbations progressively less similar to training.",
+   "si_ref": "S161"
+  },
+  {
+   "key": "li_2024_perturbation_comparison",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Li et al. (2026a)",
+   "title": "A systematic comparison of single-cell perturbation response prediction models",
+   "venue": "Science Advances 12, eaed3414 (2026)",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1126/sciadv.aed3414",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "scELMo"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "context-mean predictor",
+    "perturbation-mean and additive-mean predictors",
+    "linear regression on one-hot perturbations",
+    "MLP on one-hot perturbations",
+    "context mean",
+    "additive mean",
+    "perturbation mean",
+    "linear regression"
+   ],
+   "split": "Held-out genes (75/25 split), held-out gene pairs (seen0/1/2), and held-out cell types.",
+   "regime": [
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "MSE, RMSE, MAE, L2, R2",
+    "Pearson correlation and cosine similarity",
+    "delta Pearson and delta direction accuracy",
+    "top-N DE overlap accuracy",
+    "Spearman correlation of DEG-count effect size",
+    "MMD and Wasserstein distance",
+    "Pearson correlation of expression levels",
+    "Pearson correlation of expression changes"
+   ],
+   "conclusion": "Fine-tuned scGPT and scFoundation compressed response variance and underestimated gene-pair synergy. PerturbNet best recovered differential expression for held-out genes and pairs. No non-scFM method generalized consistently to held-out cell types.",
+   "setting_note": "Fine-tuned (scGPT, scFoundation), from scratch. Held-out genes and gene pairs. Cell-type holdout tested non-scFMs only.",
+   "si_ref": "S159"
+  },
+  {
+   "key": "miller_2025_calibrated_metrics",
+   "group": "Downstream tasks",
+   "task": "Metric calibration for perturbation response prediction",
+   "study": "Miller et al. (2026)",
+   "title": "Deep learning perturbation models can outperform baselines on calibrated metrics",
+   "venue": "Nature Biotechnology (2026)",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41587-026-03307-w",
+   "type": "Method paper with comparisons",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "GenePT"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "mean baseline (average of training perturbations)",
+    "control baseline (average of control cells)",
+    "linear baseline (PCA plus ridge, from Ahlmann-Eltze et al.)",
+    "additive baseline (combinations only)",
+    "technical duplicate (positive control)",
+    "interpolated duplicate (positive control)",
+    "training-set mean",
+    "control-cell mean"
+   ],
+   "split": "Held-out single-gene perturbations (5-fold CV, 70:10:20 split in Replogle22 K562 and Nadig25 HepG2) and held-out gene pairs with all singles plus 25% of pairs in training (2-fold CV in Norman19 and Wessels23), same cell line only.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "dynamic range fraction (DRF) across 18 metrics",
+    "MSE and weighted MSE (WMSE)",
+    "Pearson Δ and weighted R²Δ",
+    "normalized inverse rank (NIR) and PDS",
+    "top-100-DEG versions of MSE and Pearson Δ",
+    "pathway and neighborhood recovery",
+    "MSE",
+    "weighted MSE"
+   ],
+   "conclusion": "For unseen single-gene perturbations in K562, scGPT and GEARS did not beat baselines on mean squared error or Pearson delta. Both mostly beat uninformative baselines on well-calibrated metrics.",
+   "setting_note": "Frozen probe, fine-tuned (scGPT, defaults). Held-out single genes or gene pairs within one cell line.",
+   "si_ref": "S165"
+  },
+  {
+   "key": "vollenweider_2026_signal_bounds",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Vollenweider and Buehlmann (2026)",
+   "title": "Signal, Bounds, and Baselines: Principles for Rigorous Evaluation of High-Dimensional Biological Perturbation Prediction",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.04.20.719650",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT"
+   ],
+   "n_scfms": 1,
+   "baselines": [
+    "control mean",
+    "dataset mean (training cells)",
+    "additive predictor (double perturbations)",
+    "linear regression on perturbation indicators",
+    "global epistasis model",
+    "target scaling model (single perturbations)",
+    "oracles (specific epistasis, target scaling)",
+    "training-set mean"
+   ],
+   "split": "Held-out perturbations within each dataset: 5-fold CV (60/20/20 train/val/test) for single perturbations, and 2-fold CV (25/25/50 double perturbations with all single perturbations in training) for double perturbations.",
+   "regime": [],
+   "metrics": [
+    "MSE and DEG-weighted MSE",
+    "Pearson delta and weighted version",
+    "PDS and weighted PDS",
+    "Calibrated score between technical duplicate and control",
+    "Median model rank",
+    "BDS (data check)",
+    "MSE",
+    "Pearson∆Pert"
+   ],
+   "conclusion": "Across seven datasets, deep learning models including scGPT often failed to beat simple linear baselines. For double perturbations, none beat linear regression on any metric weighted toward differentially expressed genes.",
+   "setting_note": "scGPT adaptation not stated. Held-out perturbations per dataset, five-fold cross-validation for singles, two-fold for doubles.",
+   "si_ref": "S167"
+  },
+  {
+   "key": "sharma_2026_averaging_strength",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Sharma et al. (2026)",
+   "title": "Averaging in gene perturbation benchmarks hides perturbation-strength variation: Consequences for model evaluation",
+   "venue": "bioRxiv preprint",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.10.20.760537",
+   "type": "Comparative study",
+   "scfms": [
+    "STATE (ST-SE-Replogle RPE1 checkpoint)",
+    "Cell2Sentence (C2S-Scale-Pythia-1b)",
+    "STATE",
+    "C2S-Scale"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "PCA reference (strength-blind, perturbation-specific shift in PC space)",
+    "independent observed response from a held-out cell half (positive control)",
+    "identity-label permutation null (chance)",
+    "Independent observed responses",
+    "Permuted perturbation labels",
+    "Perturbation-specific PCA templates averaged across strengths",
+    "C2S-Scale with a null perturbation token"
+   ],
+   "split": "Zero-shot checkpoints (STATE ST-SE-Replogle RPE1 and C2S-Scale-Pythia-1b) were evaluated on held-out HCT116 evaluation-half responses (62 candidates for STATE, 731 for Cell2Sentence). Observed controls used independent evaluation halves. The PCA baseline fit perturbation shifts on selection-half cells.",
+   "regime": [
+    "zero-shot prediction"
+   ],
+   "metrics": [
+    "mean reciprocal rank (MRR) of perturbation-identity retrieval",
+    "top-1, top-10 and median rank",
+    "permutation p-value (2,000 identity permutations)",
+    "split-half response reproducibility (correlation)",
+    "high-minus-low reproducibility gap with bootstrap CI",
+    "Spearman correlation of strength proxy with target expression",
+    "Mean reciprocal rank",
+    "Top-1 retrieval"
+   ],
+   "conclusion": "In HCT116, observed responses identified the perturbation, but State and C2S-Scale predictions did not reliably beat chance. So the test of response-strength variation within each perturbation could not be run.",
+   "setting_note": "Zero-shot, no HCT116 training. Identity retrieval among 62 (State) or 731 (C2S-Scale) HCT116 perturbations.",
+   "si_ref": null
+  },
+  {
+   "key": "tiwari_2026_el_perturb",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Tiwari et al. (2026)",
+   "title": "Genetic Perturbation Prediction Models Fail Out-of-Distribution: A Rigorous Benchmark and Systematic Evaluation",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.10.16.759604",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "Cell-Mean (mean training-perturbation response)",
+    "ridge, kernel ridge, latent ridge and KNN regression",
+    "MLP (DNN)",
+    "curated 40-source knowledge embeddings (PRESAGE)",
+    "PRESAGE, GEARS, scLAMBDA, LangPert",
+    "mean response to training perturbations",
+    "ridge regression with PRESAGE embeddings",
+    "multilayer perceptron with PRESAGE embeddings"
+   ],
+   "split": "Random vs K-means response-cluster split of perturbations. 10/30/50% training. Unseen genes removed from all contexts.",
+   "regime": [
+    "Trained from scratch",
+    "Frozen embeddings + trained head",
+    "In-context or prompting"
+   ],
+   "metrics": [
+    "Global Score (mean of 8 metrics scaled to Cell-Mean baseline)",
+    "Specificity Score (mean of 5 discriminability metrics)",
+    "MSE",
+    "Pearson (all genes and top-50 DEGs)",
+    "WMSE, Pearson-Pert, Rank-L1, Rank-Cosine",
+    "Matrix Distance",
+    "Global Score",
+    "Specificity Score"
+   ],
+   "conclusion": "Holding out whole clusters of similar-response perturbations cut accuracy substantially. Complex models gave no reliable edge over tuned simple baselines. In K562, scGPT and Geneformer embeddings trailed curated knowledge embeddings.",
+   "setting_note": "Frozen probe, from scratch, prompted. Random versus response-cluster perturbation splits.",
+   "si_ref": null
+  },
+  {
+   "key": "wang_2026_subcellpert",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Wang et al. (2026b)",
+   "title": "SubcellPert: Benchmarking Subcellular Perturbation Prediction",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.10.11.758305",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "STATE-SE (SE-600M)",
+    "scGPT-spatial",
+    "SpatialFormer",
+    "STATE-SE"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "source resampling (parameter-free)",
+    "Gaussian affine transport",
+    "radial quantile transport",
+    "source resampling"
+   ],
+   "split": "Held-out perturbations (3 datasets) or held-out cellular contexts with known responses (11 datasets).",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Oracle spatial sliced W1",
+    "Joint conditional spatial W1",
+    "abundance MSE (mean log1p)",
+    "PCC-delta",
+    "target-gene coverage",
+    "mean rank across datasets",
+    "Oracle spatial sliced 1-Wasserstein distance (W1)",
+    "Abundance mean squared error"
+   ],
+   "conclusion": "Classical references stayed competitive with frozen scFM adapters. Given exact target RNA counts, Gaussian transport had the lowest RNA localization error on 8 of 11 held-out-context datasets.",
+   "setting_note": "Frozen probe (one shared adapter). Held-out perturbations (3 datasets) or cellular contexts (11 datasets).",
+   "si_ref": "S216"
+  },
+  {
+   "key": "yanovsky_2026_perturbation_queries",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Yanovsky and Chernomoretz (2026)",
+   "title": "When perturbation queries fail: static gene and protein embeddings outperform simulated scFM perturbation responses",
+   "venue": "NeurIPS 2026 Workshop: I Can't Believe It's Not Better: Failure Modes of AI in Biology",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://openreview.net/forum?id=FqezsO78Un",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scPRINT",
+    "TranscriptFormer-sapiens"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "static gene embedding table of each scFM",
+    "ESM2 protein embeddings (650M and 3B)",
+    "control-cell co-expression",
+    "gene-level expression properties",
+    "dimension-matched random embeddings",
+    "shuffled-label null",
+    "static scFM gene embeddings",
+    "ESM2-650M and ESM2-3B protein embeddings"
+   ],
+   "split": "Whole response groups of similar-response knockdowns held out, five folds, within one cell line",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "median reliability-weighted Pearson r across read-out genes",
+    "score divided by square root of replicate-split ceiling",
+    "95% CI from 2,000 response-group bootstraps",
+    "shuffled-label null band",
+    "hidden-state perturbation retrieval rank",
+    "Median reliability-weighted Pearson correlation of residual responses, adjusted for measurement reliability",
+    "Normalized rank of the knocked-down gene"
+   ],
+   "conclusion": "For large-effect knockdowns in HepG2 and Jurkat CRISPRi screens, fixed scFM gene embeddings and ESM-2 protein embeddings predicted responses substantially better than simulated-perturbation features. Fine-tuning scGPT did not change this.",
+   "setting_note": "Frozen probe, fine-tuned scGPT. Similar-response knockdown groups held out, five folds, within HepG2 or Jurkat.",
+   "si_ref": "S217"
+  },
+  {
+   "key": "li_2026_scdrugperturb_bench",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Li et al. (2026b)",
+   "title": "A mechanism-annotated benchmark reveals limited fidelity to drug-response signatures in single-cell perturbation models",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.08.19.745729",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "Geneformer",
+    "Transcriptformer",
+    "Nicheformer",
+    "SCimilarity",
+    "Stack",
+    "STATE-SE"
+   ],
+   "n_scfms": 8,
+   "baselines": [
+    "raw expression input",
+    "PCA (50 components)",
+    "linear regression",
+    "MLP",
+    "mean-response predictor",
+    "raw expression",
+    "PCA",
+    "mean response"
+   ],
+   "split": "Within-dataset cell split, or held-out drugs, cell types, tissues, drug-cell pairs, or source types.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Mechanism Fidelity Score (6 components: PCS, ESR, GCS, MSS, Pathway Spearman, Pathway Sign Accuracy)",
+    "Expression similarity score (7 metrics, such as MSE, PCC-delta, DE F1)",
+    "Hit@K, NDCG@K and MRR for drug retrieval",
+    "Hard-negative failure burden (7 tests)",
+    "Spearman rank correlation between metrics and rankings",
+    "Mechanism Fidelity Score (MFS)",
+    "Pattern Consistency Score (PCS)",
+    "Gene-set Coherence Score"
+   ],
+   "conclusion": "Models often failed to reproduce drug-response signatures. Frozen scFM embeddings helped only for some metrics and predictors, with no broad gain over raw expression.",
+   "setting_note": "Frozen probe, from scratch. Held-out cells, drugs, cell types, tissues, drug-cell pairs or data sources.",
+   "si_ref": "S218"
+  },
+  {
+   "key": "shoeibi_2026_preregistered",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Shoeibi and Yousefi (2026)",
+   "title": "Pre-Registered External Evaluation Yields a Consistent Partial-Replication Category across Three Transcriptomic Foundation Models",
+   "venue": "arXiv 2608.26170 [q-bio.OT]. Accepted at the 42nd ACM/SIGAPP Symposium on Applied Computing, Gwangju, Republic of Korea, April 5-9, 2027",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2608.26170 (ACM DOI printed in the v2 PDF: 10.1145/3863959.3873264)",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer (V2-104M)",
+    "scGPT (whole_human)",
+    "UCE (33-layer)",
+    "Geneformer",
+    "scGPT",
+    "UCE"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "strong expression baseline (unit-normalized expression delta vs non-targeting cells)",
+    "dimension-matched Gaussian random features",
+    "within-split row-shuffled embeddings",
+    "4-D magnitude-only anchor (MAG-only)",
+    "Normalized expression differences",
+    "Ridge regression on four response magnitude features",
+    "Dimension-matched Gaussian features",
+    "Embeddings shuffled within each split"
+   ],
+   "split": "Held-out target genes within each Replogle Perturb-seq dataset (RPE1 and K562), using a 70/15/15 train/validation/test split grouped by target gene.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "test R2 (primary)",
+    "Spearman rho",
+    "MAE",
+    "paired R2 deltas vs baseline, Gaussian and shuffle",
+    "seed-consistency gate (at least 4 of 5 seeds)",
+    "bootstrap 95% CI on deltas (Geneformer only)",
+    "Test R²",
+    "Paired differences in test R²"
+   ],
+   "conclusion": "On two Replogle datasets, Geneformer, scGPT and UCE embeddings beat random-feature and shuffled-row controls at predicting a response-magnitude label. None reliably beat the expression baseline, the pre-registered 'partial replication' outcome.",
+   "setting_note": "Frozen probe. Held-out target genes, 70/15/15 split in Replogle RPE1 and K562.",
+   "si_ref": null
+  },
+  {
+   "key": "palla_2026_tabular_fms",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Palla et al. (2026)",
+   "title": "Tabular Foundation Models Are Competitive Cellular Perturbation Predictors Across Biological Scales",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.28.735106",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT",
+    "STACK"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "training-set mean",
+    "bootstrap oracle (noise floor)",
+    "CatBoost",
+    "PRESAGE",
+    "scLAMBDA",
+    "Prophet",
+    "nearest-neighbor cell matching (ablation)",
+    "TabICL"
+   ],
+   "split": "Unseen target cell types (T to NK, B, myeloid), unseen genetic perturbations (5-fold CV in cell lines and within-donor CD4+ T cells), and strict developmental timepoint holdout (5-fold in zebrafish).",
+   "regime": [
+    "In-context or prompting",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Pearson delta, DE Spearman (cell-level)",
+    "DE direction match, DE recall (cell-level)",
+    "discrimination score, Pearson E-distance (cell-level)",
+    "relative MSE and cosine, top-20 DE genes (pseudobulk)",
+    "phenocopy AUROC and Recall@10 (pseudobulk)",
+    "Spearman and R2 (zebrafish composition)",
+    "Pearson correlation of expression changes",
+    "DE direction match"
+   ],
+   "conclusion": "Without biology-specific pretraining, tabular foundation models TabICL and TabPFN matched or beat scGPT, Stack and other specialized models overall across cell-level, pseudobulk and zebrafish benchmarks.",
+   "setting_note": "In-context (TabICL, TabPFN, Stack), fine-tuned (scGPT), from scratch (others). Unseen cell types, perturbations or timepoints.",
+   "si_ref": null
+  },
+  {
+   "key": "lin_2026_chem2gen_bench",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Lin and Chen (2026)",
+   "title": "Chem2Gen-Bench: Benchmarking Chemical-to-Genetic Translation in Perturbation Response Space",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2606.21109",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scGPT",
+    "scBERT",
+    "UCE",
+    "scFoundation",
+    "STATE",
+    "Tahoe-x1 (3b)"
+   ],
+   "n_scfms": 7,
+   "baselines": [
+    "Gene-delta representation (perturbation effect relative to matched controls)",
+    "Pathway summaries",
+    "Principal-component baselines",
+    "Label-permutation null",
+    "gene expression changes from matched controls",
+    "Hallmark pathway scores",
+    "PCA (50, 100 or 200 components)"
+   ],
+   "split": "Cross-modality retrieval of same-target profiles in K562, both directions. No train-test split is described.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Retrieval success (rank-normalized, raw)",
+    "MRR",
+    "Pairwise cosine of context centroids",
+    "Energy distance",
+    "Baseline-relative difference versus gene delta",
+    "Spearman correlation (dose, time)",
+    "normalized retrieval success",
+    "mean reciprocal rank"
+   ],
+   "conclusion": "Across 2,372 CRISPR-to-drug queries in K562, all seven scFM embeddings had lower mean normalized retrieval success than raw expression changes from matched controls.",
+   "setting_note": "Zero-shot. Retrieval of same-target CRISPR and drug profiles in K562, both directions. No split described.",
+   "si_ref": "S219"
+  },
+  {
+   "key": "song_2026_pertdiffbench",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Song et al. (2026)",
+   "title": "PertDiffBench: Benchmarking Diffusion Models for Single-Cell Perturbation Response Prediction",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.13.732013",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "Geneformer",
+    "State",
+    "Tahoe-x1",
+    "SCimilarity"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "scGen (VAE)",
+    "direct-expression DDPM",
+    "DDPM+MLP (256-d latent)",
+    "ChemCPA (cross-MOA drug task only)",
+    "scVI as encoder (classical, not an scFM)",
+    "scVI",
+    "scGen",
+    "DDPM"
+   ],
+   "split": "Held-out cell type, species, drug mechanism of action, or intermediate time points",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "PCC-Delta (primary)",
+    "PCC-Delta on top-k DE genes",
+    "PCC",
+    "MAE",
+    "MMD",
+    "E-distance",
+    "PCC-Delta (all genes)",
+    "PCC-Delta (top 50 differentially expressed genes)"
+   ],
+   "conclusion": "Diffusion models showed no consistent advantage. With one latent diffusion predictor on Kang18 interferon responses, scVI encodings did best, slightly ahead of State, in seen conditions and held-out cell types.",
+   "setting_note": "Frozen probe, from scratch. Encoders compared only on Kang18 seen and held-out cell types.",
+   "si_ref": "S220"
+  },
+  {
+   "key": "li_2026_mvcbench",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Li et al. (2026c)",
+   "title": "MVCBench: A Multimodal Benchmark for Drug-induced Virtual Cell Phenotypes",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.04.22.720110",
+   "type": "Benchmark",
+   "scfms": [
+    "tGPT",
+    "scFoundation",
+    "scGPT",
+    "Geneformer",
+    "CellPLM",
+    "scBERT",
+    "OpenBioMed",
+    "UCE",
+    "STATE",
+    "Cell2Sentence",
+    "SCimilarity"
+   ],
+   "n_scfms": 11,
+   "baselines": [
+    "Raw_Gene (raw expression fed to the same MLP)",
+    "ECFP4 fingerprint (drug-encoder baseline)",
+    "Raw_Gene (raw pretreatment gene expression)",
+    "ECFP4 (drug fingerprints)"
+   ],
+   "split": "Unseen compounds (primary), plus held-out cell lines, plates, and whole datasets (LINCS2020, Tahoe_mini)",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "DEG_PCC",
+    "DEG_RMSE",
+    "Systema_PCC",
+    "Systema_RMSE",
+    "Direction_ACC"
+   ],
+   "conclusion": "For unseen drugs, State embeddings scored best, with 22.7% higher DEG correlation than raw expression on Tahoe_mini but barely higher on LINCS2020. Accuracy fell sharply on held-out plates and datasets.",
+   "setting_note": "Frozen probe (MLP). Unseen compounds, plus held-out cell lines, plates and datasets.",
+   "si_ref": "S221"
+  },
+  {
+   "key": "lee_2026_immune_virtual_cells",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Lee and Ryu (2026)",
+   "title": "Toward immune virtual cells: an immune-aware benchmark of perturbation-prediction generalization",
+   "venue": "Briefings in Bioinformatics 27, bbag664",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1093/bib/bbag664",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "scFoundation"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "cell-mean shift",
+    "linear-PCA shift",
+    "control-as-prediction",
+    "donor shift",
+    "FP-ridge",
+    "linear-shift-KOemb"
+   ],
+   "split": "Leave-out by task: lineage, donor, unseen gene, or unseen compound or cell context.",
+   "regime": [
+    "Fine-tuned",
+    "Frozen embeddings + trained head",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Pearson-Δ (effect-vector correlation)",
+    "energy distance",
+    "immune-program shift correlation",
+    "surface-marker shift sign agreement",
+    "predicted-to-observed response norm ratio",
+    "margin over floor baselines with bootstrap CI",
+    "Pearson-Δ",
+    "immune program shift correlation"
+   ],
+   "conclusion": "Generalization depended on what was held out. Only CellOT, for new donors, kept a gain over both simple baselines after multiple-testing correction, and scGPT and scFoundation had no supported gain.",
+   "setting_note": "Fine-tuned, frozen probe, from scratch. Held-out lineage, donor, gene, compound or cell context.",
+   "si_ref": null
+  },
+  {
+   "key": "zhang_2026_low_rank_decoder",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Zhang et al. (2026)",
+   "title": "A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction",
+   "venue": "arXiv 2611.05849 [cs.LG], formatted for NeurIPS 2026",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2611.05849",
+   "type": "Comparative study",
+   "scfms": [
+    "SE-600M",
+    "scGPT",
+    "Tahoe-x1 (tx-70m)",
+    "STATE (SE-600M)"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "train-mean response",
+    "ridge regression on decoder inputs",
+    "CPA",
+    "scVI",
+    "GEARS (K562 only)",
+    "five-neighbor retrieval oracle",
+    "training-set mean response",
+    "two-layer MLP"
+   ],
+   "split": "Held-out perturbations in each target cell line under the STATE few-shot split, strict held-out gene families, and held-out drug-dose conditions in Tahoe-100M.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Pearson delta correlation (PDC)",
+    "Spearman |rho| of distance score vs PDC",
+    "mean PDC of accepted predictions",
+    "share of predictions accepted",
+    "probe recovery ratio",
+    "participation ratio of L0 output",
+    "Per-perturbation Pearson delta correlation (PDC)",
+    "Spearman correlation between predicted-NN-distance and PDC (mean |ρ| = 0.81)"
+   ],
+   "conclusion": "With all three encoders, the State decoder's first attention layer had low-rank output, and 4 to 32 fixed directions preserved accuracy. Accuracy fell with distance from the nearest training response.",
+   "setting_note": "Frozen probe (State decoder). Held-out perturbations, gene families and drug-dose conditions.",
+   "si_ref": null
+  },
+  {
+   "key": "fan_2026_cross_cell_line_controls",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Fan et al. (2026)",
+   "title": "Zero-Shot Cross-Cell-Line Perturbation Prediction Needs Controls",
+   "venue": "NeurIPS 2026, Evaluations and Datasets track",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://neurips.cc/virtual/2026/poster/139089",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer V2-104M",
+    "scGPT whole-human",
+    "UCE-100M",
+    "scFoundation",
+    "STATE-SE",
+    "Geneformer",
+    "scGPT",
+    "UCE",
+    "STATE",
+    "STACK"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "target-control-copy (predicts no perturbation effect)",
+    "shifted-control (Linear, Ridge, Exact-gene)",
+    "PCA/null context (D=128)",
+    "CellFlow",
+    "GEARS",
+    "CPA",
+    "STATE and STACK zero-shot predictors",
+    "PCA"
+   ],
+   "split": "Train on K562 and RPE1 (or +HepG2). Test on held-out Jurkat. Only Jurkat controls seen.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Perturbation-specific Pearson (Pf^pert)",
+    "Energy distance",
+    "Sinkhorn W2",
+    "Per-gene Moment error",
+    "MMD",
+    "MSE",
+    "Perturbation-specific Pearson correlation",
+    "Normalized Sinkhorn transport cost (W2)"
+   ],
+   "conclusion": "As per-cell context for one flow head, a 128-dimensional PCA beat all five scFM encoders on held-out Jurkat cells. It led on perturbation-specific Pearson correlation, energy distance and Sinkhorn cost.",
+   "setting_note": "Frozen probe (flow head), zero-shot. K562 and RPE1 to Jurkat. Jurkat controls seen in training.",
+   "si_ref": "S222"
+  },
+  {
+   "key": "boyer_2026",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Boyer et al. (2026)",
+   "title": "Knowledge graphs beat foundation models for gene perturbation prediction, but only the non-causal ones.",
+   "venue": "OpenReview",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://openreview.net/forum?id=FhxmJNrFEz",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer (two models)",
+    "AIDO cell-based models (all sizes)",
+    "Geneformer V1 10M",
+    "Geneformer V2 104M",
+    "AIDO.Cell 10M",
+    "AIDO.Cell 100M"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "train mean",
+    "no change",
+    "most frequent class",
+    "random embeddings",
+    "PCA of training log-fold-change matrix",
+    "WaveGC and CompGCN knowledge graph embeddings",
+    "AIDO.Protein 16B",
+    "training-set mean"
+   ],
+   "split": "5-fold CV over perturbed genes, so test genes are unseen. One CD4+ T-cell screen.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "PearsonDE",
+    "SpearmanDE",
+    "L2",
+    "MSE",
+    "WMSE",
+    "3-class macro-F1",
+    "Pearson correlation on differentially expressed genes",
+    "Spearman correlation on differentially expressed genes"
+   ],
+   "conclusion": "In one CD4+ T-cell screen, similarity-based (non-causal) knowledge-graph embeddings ranked best on correlation over differentially expressed genes. They beat causal graph embeddings and foundation models, which sat near baselines.",
+   "setting_note": "Frozen probe (kNN, ridge or MLP). Five-fold CV over perturbed genes, one CD4+ T-cell screen.",
+   "si_ref": null
+  },
+  {
+   "key": "ni_2026_kg_priors",
+   "group": "Downstream tasks",
+   "task": "Perturbation response",
+   "study": "Ni et al. (2027)",
+   "title": "Benchmarking biological knowledge-graph priors against single-cell foundation models for Perturb-seq prediction",
+   "venue": "Computational Biology and Chemistry 126, Article 109480",
+   "year": 2027,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1016/j.compbiolchem.2026.109480",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT",
+    "Geneformer"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "dense-support GAT (all-ones attention mask)",
+    "self-edge-only GAT",
+    "ten exact-degree rewired GATs",
+    "fixed-alpha ridge",
+    "training-condition mean",
+    "GEARS (graph-based perturbation model)",
+    "STRING–GO graph attention network",
+    "dense graph attention network"
+   ],
+   "split": "Held-out guide-condition cross-validation. 50 fixed conditions per dataset, four Perturb-seq datasets.",
+   "regime": [
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Pearson r on log fold-change (primary)",
+    "Spearman correlation",
+    "Top-20 DE gene Jaccard",
+    "MSE",
+    "Fraction of guide conditions improved",
+    "Condition rank correlation and top-decile overlap",
+    "Pearson correlation of log fold changes"
+   ],
+   "conclusion": "Across four datasets, scGPT, Geneformer and GEARS scored within 0.030 Pearson r of a STRING–GO graph network in 32 of 36 contrasts. All four exceptions favored the external model.",
+   "setting_note": "Fine-tuned (scGPT, Geneformer, GEARS), from scratch (graph networks). Held-out guide conditions, four Perturb-seq datasets.",
+   "si_ref": null
+  },
+  {
+   "key": "wang_2025_scdrugmap",
+   "group": "Downstream tasks",
+   "task": "Drug response",
+   "study": "scDrugMap (2025)",
+   "title": "scDrugMap: benchmarking large foundation models for drug response prediction",
+   "venue": "Nature Communications 17, 730",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41467-025-67481-2",
+   "type": "Benchmark",
+   "scfms": [
+    "tGPT",
+    "scBERT",
+    "Geneformer",
+    "CellLM",
+    "scFoundation",
+    "scGPT",
+    "CellPLM",
+    "UCE"
+   ],
+   "n_scfms": 8,
+   "baselines": [
+    "MLP",
+    "scDEAL",
+    "DREEP",
+    "LLaMa3-8B (general language model, frozen embeddings)",
+    "GPT4o-mini (general language model, prompted)",
+    "multilayer perceptron (MLP)",
+    "Llama-3-8B",
+    "GPT4o-mini"
+   ],
+   "split": "Pooled data: random 10-fold split. Cross-data: test on a separate study. Validation: 10-fold per dataset.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "In-context or prompting"
+   ],
+   "metrics": [
+    "F1 (main metric)",
+    "AUROC",
+    "precision",
+    "recall",
+    "accuracy",
+    "AUPRC",
+    "F1 score"
+   ],
+   "conclusion": "scFoundation led on pooled data, and fine-tuned UCE led on held-out studies. scGPT had the highest zero-shot accuracy, and scores were generally lower across studies than on pooled data.",
+   "setting_note": "Zero-shot, frozen probe, LoRA fine-tuned, prompted (GPT4o-mini). Pooled 10-fold split and held-out studies.",
+   "si_ref": "S184"
+  },
+  {
+   "key": "davey_2026_drug_response_embeddings",
+   "group": "Downstream tasks",
+   "task": "Drug response",
+   "study": "Davey et al. (2026)",
+   "title": "Assessing the use of foundation model embeddings to improve drug response predictions using scRNA-Seq expression data",
+   "venue": "Bioorganic & Medicinal Chemistry",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1016/j.bmc.2026.118732",
+   "type": "Comparative study",
+   "scfms": [
+    "scFoundation",
+    "scGPT (normal human)",
+    "scGPT (cancer)",
+    "Geneformer V2 316M",
+    "Geneformer V2 104M (cancer)",
+    "scGPT",
+    "Geneformer-V2"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "original DeepCDR expression subnetwork (trained from scratch)",
+    "DeepCDR with its own gene expression encoder and drug graph network"
+   ],
+   "split": "Random 90/5/5 cell line-drug pairs. Leave-one-cell-line-out and leave-one-drug-out on 15 each.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Pearson correlation (PCC) of ln(IC50)",
+    "Spearman correlation (SCC)",
+    "RMSE of ln(IC50)",
+    "median over 15 held-out cell lines or drugs",
+    "directional agreement with CTD2 AUC (17 of 19 cell lines)",
+    "Pearson correlation",
+    "Spearman rank correlation"
+   ],
+   "conclusion": "scFM embeddings improved DeepCDR for new pairs of known drugs and cell lines. With scGPT-cancer, gains on unseen cell lines were small and not significant. Unseen drugs stayed poorly predicted.",
+   "setting_note": "Frozen probe (DeepCDR), bulk CCLE expression. Random pairs, 15 held-out cell lines and 15 drugs.",
+   "si_ref": null
+  },
+  {
+   "key": "gindra_2025_hescape",
+   "group": "Downstream tasks",
+   "task": "Spatial",
+   "study": "Gindra et al. (2025)",
+   "title": "A Large-Scale Benchmark of Cross-Modal Learning for Histology and Gene Expression in Spatial Transcriptomics",
+   "venue": "arXiv preprint 2508.01490 [q-bio.GN]",
+   "year": 2025,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2508.01490",
+   "type": "Benchmark",
+   "scfms": [
+    "scFoundation",
+    "Nicheformer"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "MLP gene encoder trained from scratch",
+    "DRVI (VAE pretrained on the target dataset)",
+    "pathology image encoders without gene alignment",
+    "DRVI pretrained separately on each training dataset",
+    "two-layer MLP trained from scratch",
+    "image encoders without cross-modal pretraining"
+   ],
+   "split": "Patient-level train/validation/test splits per Xenium panel. TCGA site-preserving five-fold cross-validation for mutation tasks.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Recall@1, 5, 10 (image-to-gene and gene-to-image)",
+    "F1 for biomarker status",
+    "Pearson correlation",
+    "MSE",
+    "Silhouette batch score",
+    "Recall@1, 5 and 10 in both directions",
+    "F1 score",
+    "mean squared error"
+   ],
+   "conclusion": "Across six Xenium panels, DRVI pretrained on each panel's training data beat frozen scFoundation and Nicheformer on image-gene retrieval (best top-5 recall in both directions).",
+   "setting_note": "Frozen probe (contrastive alignment to image encoders), from scratch (MLP). Patient-level splits per Xenium panel.",
+   "si_ref": null
+  },
+  {
+   "key": "handa_2026_saffron_spatial",
+   "group": "Downstream tasks",
+   "task": "Spatial",
+   "study": "Handa et al. (2026)",
+   "title": "Evaluating the ability of spatial transcriptomics foundation models to learn multi-scale spatial variation",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.08.01.742217",
+   "type": "Benchmark",
+   "scfms": [
+    "Novae",
+    "Nicheformer",
+    "scGPT-Spatial",
+    "SpatialFusion",
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "PCA on gene expression",
+    "SAE on raw gene expression (Gene SAE)",
+    "Novae trained from scratch on the target dataset",
+    "non-spatial FMs (Geneformer, scGPT)",
+    "SAFFRON sparse autoencoder (SAE) on gene expression"
+   ],
+   "split": "Within-dataset evaluation across nine spatial datasets, with embeddings and SAEs fit per dataset. Sparse OMP reconstruction of the colorectal tumor axis reports cross-validated R².",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "max absolute Spearman |rho| of best single SAE feature vs reference measure",
+    "median |rho| across datasets",
+    "cross-validated R2 of sparse OMP reconstruction of the 1-D axis",
+    "targets: 1-D spatial axes, DAM score, microglial density, distance to plaque",
+    "Maximum absolute Spearman correlation with spatial axis",
+    "Maximum absolute Spearman correlation with disease-associated microglia score",
+    "Maximum absolute Spearman correlation with local microglial density",
+    "Maximum absolute Spearman correlation with distance to nearest plaque"
+   ],
+   "conclusion": "Only Novae had single sparse-autoencoder features that tracked continuous spatial gradients well. No foundation model substantially beat simple baselines on local variation around amyloid plaques.",
+   "setting_note": "Frozen model, sparse autoencoder. Embeddings zero-shot, fine-tuned or from scratch. Within-dataset evaluation, nine spatial datasets.",
+   "si_ref": "S237"
+  },
+  {
+   "key": "chung_2026",
+   "group": "Downstream tasks",
+   "task": "Spatial",
+   "study": "Chung et al. (2026)",
+   "title": "STP-BENCH: A Unified Systematic Benchmark for Virtual Spatial Transcriptomics from Histopathology Images",
+   "venue": "arXiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2609.05956",
+   "type": "Benchmark",
+   "scfms": [
+    "OmiCLIP",
+    "STPath"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "linear probing on frozen UNIv2 features",
+    "19 task-trained virtual-ST models (ST-Net, HisToGene, TRIPLEX, DeepSpot, BLEEP, STFlow and 13 more)",
+    "linear probe on frozen UNIv2 image features",
+    "TRIPLEX",
+    "DeepSpot",
+    "BLEEP",
+    "STFlow"
+   ],
+   "split": "Patient-level 5-fold CV inside each dataset. External cohorts differ in institution, tissue or platform.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Pearson correlation (PCC)",
+    "SSIM",
+    "MAE",
+    "gene-set score PCC (singscore)",
+    "Cell2location abundance PCC",
+    "spatial-domain ARI (SpaGCN)",
+    "Pearson correlation",
+    "mean absolute error"
+   ],
+   "conclusion": "Most models predicting spatial expression from histology, including zero-shot OmiCLIP and STPath, did not beat a linear probe on frozen features from a strong pathology foundation model (UNIv2).",
+   "setting_note": "Zero-shot, frozen probe, from scratch. Patient-level five-fold CV, external cohorts.",
+   "si_ref": null
+  },
+  {
+   "key": "roman_2026",
+   "group": "Downstream tasks",
+   "task": "Donor and clinical prediction",
+   "study": "Roman et al. (2026)",
+   "title": "Empirical Evaluation of Single-Cell Foundation Models for Predicting Cancer Outcomes",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://www.biorxiv.org/content/10.1101/2025.10.31.685892v2.full",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer V1 (10M)",
+    "Geneformer V2-104M",
+    "Geneformer V2-316M (Deep)",
+    "Geneformer V2-104M cancer",
+    "scGPT whole-human",
+    "scGPT pan-cancer",
+    "scFoundation",
+    "CellPLM",
+    "Nicheformer",
+    "SCimilarity",
+    "scConcept",
+    "STATE (SE-600M)",
+    "Geneformer V1",
+    "Geneformer V2"
+   ],
+   "n_scfms": 12,
+   "baselines": [
+    "HVG (top 4,096 genes)",
+    "PCA (20, 50 or 100 components)",
+    "scVI (100-dimensional latent)",
+    "highly variable genes (HVGs)",
+    "PCA",
+    "scVI"
+   ],
+   "split": "Held-out patients, samples or donor-timepoints in 4- or 5-fold CV. Cell-level 80/20 split for annotation.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "AUPRC",
+    "AUC",
+    "macro F1",
+    "kNN label F1",
+    "NMI and ARI",
+    "batch mixing scores",
+    "AUROC",
+    "accuracy"
+   ],
+   "conclusion": "Several scFMs annotated tumor microenvironment cells well, but scVI and PCA did about as well. For patient outcomes, SCimilarity ranked highest, with scVI, PCA and HVG also among the top.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned (Geneformer). Outcomes: grouped CV (patient, sample, donor-timepoint). Annotation: 80/20 cell split.",
+   "si_ref": "S189"
+  },
+  {
+   "key": "shen_2026_car_t",
+   "group": "Downstream tasks",
+   "task": "Donor and clinical prediction",
+   "study": "Shen et al. (2026)",
+   "title": "Single-cell foundation models predict durable CAR T response despite imperfect cell annotation",
+   "venue": "NeurIPS 2026 workshop paper",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT",
+    "scFoundation",
+    "CellPLM",
+    "UCE (4-layer checkpoint)",
+    "UCE"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "No classical method run (no PCA, scVI or similar)",
+    "Expert manual cell labels (same data) as comparator for patient-level prediction",
+    "Permutation null (1,000 label shuffles)",
+    "BCA1 versus BCA2 negative control",
+    "Logistic regression on cell type proportions from expert annotations"
+   ],
+   "split": "PBMC: different donors. CAR T: healthy-donor reference, patient query. Post-infusion: same patient, peak-phase reference.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "Weighted F1 and per-cell-type F1",
+    "Univariate AUC with permutation P",
+    "Leave-one-out cross-validated AUC with bootstrap 95% CI",
+    "Spearman correlation with ordinal BCA rank",
+    "Benjamini-Hochberg q-values",
+    "Weighted F1",
+    "Per-cell-type F1",
+    "Patient-level AUROC"
+   ],
+   "conclusion": "Zero-shot annotation weighted F1 fell 0.21 to 0.25 from healthy blood to CAR T products. Fine-tuned scGPT proportions predicted long-duration B-cell aplasia with AUROC 0.879, versus 0.814 for expert labels.",
+   "setting_note": "Zero-shot or fine-tuned (scGPT, scFoundation), k-NN mapping to a healthy-donor reference. Outcome: leave-one-patient-out.",
+   "si_ref": null
+  },
+  {
+   "key": "kendiukhov_2026_aging_signals",
+   "group": "Downstream tasks",
+   "task": "Donor and clinical prediction",
+   "study": "Kendiukhov (2026)",
+   "title": "Inflammation-linked aging signals in frozen single-cell foundation models: donor-aware detection and robustness testing",
+   "venue": "Biogerontology 27, 132",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1007/s10522-026-10471-8",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT (layer 9)",
+    "Geneformer (V2-316M main, plus V1-10M and V2-104M in the size test)",
+    "scGPT",
+    "Geneformer"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "PCA-50 on gene expression",
+    "HVG-2000 + log1p + logistic regression",
+    "SenMayo gene-set scores",
+    "GenAge gene-set scores",
+    "Horvath clock-gene proxy",
+    "permutation null and 1/K chance",
+    "Logistic regression on 50 gene expression principal components",
+    "Logistic regression on 2,000 highly variable genes"
+   ],
+   "split": "Within-cohort donor-aware splits where all cells from each donor stay in either training or testing. External cohorts are evaluated separately rather than pooled.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "donor-aware balanced accuracy (4 age classes)",
+    "permutation-null 95th percentile",
+    "SAE feature age versus donor eta-squared",
+    "cross-model pathway-matched feature pairs",
+    "change in predicted age under feature push (donor-bootstrap CI)",
+    "strict-gate pass rate",
+    "Balanced accuracy for four age groups",
+    "Age silhouette score"
+   ],
+   "conclusion": "Frozen scGPT and Geneformer embeddings carried age-group information. In all five blood (PBMC) cohorts, a 50-component expression PCA matched or beat the best model probe at classifying four age groups.",
+   "setting_note": "Zero-shot, frozen probe. Donor-aware splits within cohort, external cohorts kept separate.",
+   "si_ref": null
+  },
+  {
+   "key": "wu_2025_biology_driven",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Wu et al. (2025)",
+   "title": "Biology-driven insights into the power of single-cell foundation models",
+   "venue": "Genome Biology 26, 334",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1186/s13059-025-03781-6",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scGPT",
+    "UCE",
+    "scFoundation",
+    "LangCell",
+    "scCello"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "HVG (2,000 genes)",
+    "Seurat v5",
+    "Harmony",
+    "scVI",
+    "one-vs-rest logistic regression on HVGs",
+    "raw expression input to Cancer-Finder and SCAD",
+    "FRoGS gene embeddings",
+    "FRoGS"
+   ],
+   "split": "Random 20% train, cross-dataset transfer, unseen cell types, leave-one-tissue-out, bulk-to-single-cell, AIDA v2 absent from pretraining",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "scIB AvgBio and AvgBatch",
+    "scGraph-PCA and scGraph-OntoRWR",
+    "Accuracy@1 and macro-F1",
+    "Accuracy (non-leaf) and LCAD",
+    "Accuracy@FPR, AUROC, AUPRC",
+    "ROGI (roughness index)",
+    "scIB scores",
+    "scGraph-OntoRWR"
+   ],
+   "conclusion": "No scFM led every task. scCello led cross-dataset annotation and UCE unseen cell types. scFMs did not beat HVG or scVI on scIB but beat scVI and Harmony on scGraph-PCA.",
+   "setting_note": "Zero-shot, frozen probe. Cross-dataset, unseen cell types, leave-one-tissue-out, bulk to single cell.",
+   "si_ref": "S191"
+  },
+  {
+   "key": "qiu_2025_biollm",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "BioLLM (2025)",
+   "title": "BioLLM: A standardized framework for integrating and benchmarking single-cell foundation models",
+   "venue": "Patterns 6, 101326",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1016/j.patter.2025.101326",
+   "type": "Comparative study",
+   "scfms": [
+    "scBERT",
+    "Geneformer",
+    "scGPT",
+    "scFoundation"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "PCA (batch integration ASW)",
+    "singleR (annotation)",
+    "celltypist (annotation)",
+    "scANVI (annotation)",
+    "DeepCDR with its original expression encoder (drug response)",
+    "PCA",
+    "SingleR",
+    "CellTypist"
+   ],
+   "split": "Cell-type annotation used 8:2 train-test splits (with 8:2 train-validation splits) within 13 datasets, plus cross-dataset tests on two datasets. Splits for fine-tuned embeddings and drug response were not stated.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "ASW for cell type and batch",
+    "accuracy, precision, recall, macro F1",
+    "enriched GO terms in gene-embedding clusters, HLA-DRA network",
+    "PCC and SRCC of predicted IC50",
+    "GPU memory and runtime",
+    "Average silhouette width for cell types and batches",
+    "Number of enriched Gene Ontology pathways",
+    "Annotation accuracy"
+   ],
+   "conclusion": "scGPT performed well zero-shot and fine-tuned across four tasks but was weaker at batch correction. Geneformer and scFoundation were strong on gene-level tasks, and scBERT trailed the other scFMs.",
+   "setting_note": "Zero-shot, fine-tuned. Annotation: 8:2 splits within 13 datasets, two cross-dataset tests. Drug-response split not stated.",
+   "si_ref": "S190"
+  },
+  {
+   "key": "liu_2024_sceval",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "scEval (2026)",
+   "title": "Evaluating the Utilities of Foundation Models in Single-Cell Data Analysis",
+   "venue": "Advanced Science 13, e14490 (2026)",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1002/advs.202514490",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "scBERT",
+    "CellLM",
+    "tGPT",
+    "SCimilarity",
+    "CellPLM",
+    "UCE",
+    "scFoundation",
+    "CellFM"
+   ],
+   "n_scfms": 10,
+   "baselines": [
+    "Harmony",
+    "ResPAN",
+    "scVI",
+    "scGLUE",
+    "SVMrej",
+    "vanilla NN (raw and Gene2vec inputs)",
+    "scANVI",
+    "GEARS"
+   ],
+   "split": "Annotation: about 70/30 within a dataset, or train on one source and test on another.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Accuracy",
+    "Weighted F1",
+    "Integration score (0.6 bio + 0.4 batch)",
+    "Mean Pearson correlation",
+    "MSE",
+    "Pathway overlap",
+    "Weighted integration score",
+    "Mean squared error"
+   ],
+   "conclusion": "scFMs did not beat specialized methods for batch correction or multi-omics integration, and their value varied by task. CellPLM, scGPT and Geneformer annotated cell types about equally well.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned, from scratch. Annotation: about 70/30 within-dataset splits, or cross-source tests.",
+   "si_ref": "S157"
+  },
+  {
+   "key": "hou_2026_unified_framework",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Hou et al. (2026)",
+   "title": "Accessible and reproducible deployment reveals the practical boundaries of single-cell foundation models",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.01.06.698060",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "scFoundation",
+    "scBERT",
+    "UCE",
+    "SCimilarity",
+    "scCello",
+    "CellPLM",
+    "CellFM",
+    "LangCell",
+    "scPRINT",
+    "GenePT-w",
+    "+1 more (CELLama)",
+    "+1 more"
+   ],
+   "n_scfms": 13,
+   "baselines": [
+    "HVGs+PCA (2,000 HVGs, 50 PCs in the transfer analysis)",
+    "pretrained scVI (CELLxGENE census)",
+    "scVI trained de novo on target data",
+    "scGPT (integrated) workflow",
+    "Harmony",
+    "Seurat CCA and RPCA",
+    "CellTypist, SingleR, scANVI",
+    "NOVAE (spatial-native model)"
+   ],
+   "split": "Zero-shot: no label fitting. Transfer: train on source dataset, test on held-out target domain.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "9 biological-conservation metrics (ARI, NMI, ASW, cLISI, Acc@kNN)",
+    "batch mixing (kBET, BRAS, CiLISI)",
+    "macro-F1 and rare-type recall",
+    "open-set AUROC",
+    "Dynverse trajectory ranks (12 measures)",
+    "spatial and GRN scores (Moran's I, AUPRC ratio)",
+    "macro-F1",
+    "rare-cell recall"
+   ],
+   "conclusion": "Established and task-specific methods generally matched or beat scFMs. Selected scFMs did best at rare-cell annotation with very few labels and at detecting cell types absent from the reference.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned. Transfer from a source dataset to a held-out target domain.",
+   "si_ref": "S194"
+  },
+  {
+   "key": "souza_2026",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Souza and Mehta (2026)",
+   "title": "Simple models outperform single-cell foundation models on downstream benchmarks",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.02.11.705358",
+   "type": "Comparative study",
+   "scfms": [
+    "TranscriptFormer (TF-Sapiens)",
+    "ESM2-CE",
+    "UCE",
+    "Geneformer (cross-species task only)",
+    "scVI (pretrained reference)",
+    "TranscriptFormer",
+    "scGPT",
+    "Geneformer",
+    "AIDO.Cell"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "scTOP (rank z-score preprocessing, projection onto cell-type mean profiles)",
+    "scTOP + ANOVA gene selection + PCA + logistic regression",
+    "same pipeline + Leiden clusters with one logistic regression per cluster (COVID-19)",
+    "scTOP-processed co-expression PMI scores (TF-gene analysis)",
+    "scTOP with ortholog mapping",
+    "scTOP with ANOVA, PCA and logistic regression",
+    "Logistic regression within Leiden clusters",
+    "scVI"
+   ],
+   "split": "Train on one species, test on others. Within-tissue 80-20 splits. Within-donor 10-fold CV.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "macro F1-score",
+    "percent of TF-gene associations supported by STRING",
+    "cosine similarity of cell types and species",
+    "Spearman correlation with evolutionary distance",
+    "Pearson correlation of Euclidean and Isomap geodesic distance",
+    "inference FLOPs, throughput, energy and cost",
+    "Macro F1",
+    "AUROC"
+   ],
+   "conclusion": "For testis transfer across eight mammals, scTOP averaged macro F1 0.679 versus 0.639 for Geneformer, the best scFM. On Tabula Sapiens 2.0, the linear pipeline averaged 0.887 versus TranscriptFormer's 0.911.",
+   "setting_note": "Zero-shot, frozen probe (logistic regression). Cross-species transfer, 80/20 Tabula Sapiens splits, within-donor cross-validation.",
+   "si_ref": "S196"
+  },
+  {
+   "key": "liu_2026_context_dependent_utility",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Liu et al. (2026)",
+   "title": "Context-dependent utility and robustness of pretrained single-cell foundation model representations across analytical tasks",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.18.733285",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer (6L, 12L)",
+    "scFoundation",
+    "GeneCompass",
+    "CellFM (min, Base)",
+    "UCE (4L, 33L)",
+    "SCimilarity",
+    "CellPLM",
+    "GenePT (min, large)",
+    "tGPT",
+    "scBERT (first token, mean pooling)",
+    "UCE4L",
+    "UCE33L",
+    "GenePTlarge"
+   ],
+   "n_scfms": 11,
+   "baselines": [
+    "PCA (top 50 PCs from 2,000 HVGs)",
+    "highVariable (top 2,000 HVGs)",
+    "Harmony",
+    "scGNN",
+    "Cosine similarity of expression vectors (GRN)",
+    "One-hot gene vectors (gene function)",
+    "PCA",
+    "highly variable genes (highVariable)"
+   ],
+   "split": "Within-dataset 5-fold CV, plus perturbed copies, unseen cell lines, unseen drugs, held-out classes.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "ARI, NMI, ASW (clustering, batch integration)",
+    "F1-score, AUROC, AUPRC (annotation, drug, gene function)",
+    "iLISI, kBET, batch ASW (batch mixing)",
+    "Jaccard, F1-score, AUPRC (GRN)",
+    "Rank-aggregated utility",
+    "Robustness: absolute deviation from matched original dataset",
+    "ARI",
+    "F1 score"
+   ],
+   "conclusion": "No method led on all six tasks. High scores on the original datasets did not guarantee stable performance when cell number, gene number, class composition or batch structure changed.",
+   "setting_note": "Zero-shot, frozen probe. Five-fold cross-validation within datasets, structurally perturbed copies, unseen cell lines and drugs.",
+   "si_ref": "S229"
+  },
+  {
+   "key": "weidener_2026_vcbench",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Weidener et al. (2026)",
+   "title": "VCBench: A Multi-Dimensional Benchmark for Single-Cell Foundation Models",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.18.733146",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer V2-316M",
+    "scGPT",
+    "UCE (33-layer)",
+    "TranscriptFormer",
+    "Arc State",
+    "UCE"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "additive (Ahlmann-Eltze), training-set mean and no-change (perturbation)",
+    "PCA+kNN (cross-species)",
+    "co-expression, degree-null, pySCENIC (GRN)",
+    "mean cell type, PCA+ridge, scLinear (RNA to protein)",
+    "PCA+DPT (temporal ordering)",
+    "additive effects of single perturbations",
+    "training-set mean",
+    "PCA with kNN"
+   ],
+   "split": "Held-out perturbations, held-out CITE-seq site, human-to-mouse transfer, no split for GRN or time ordering.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "PRR (Pearson on log-fold change)",
+    "macro F1",
+    "AUPRC and early precision ratio",
+    "per-protein Pearson",
+    "Kendall tau-b",
+    "Virtual Cell Level (0 to 3)",
+    "perturbation response recovery (PRR)",
+    "AUPRC"
+   ],
+   "conclusion": "Under pre-registered rules, baselines matched or beat every reported scFM on four of five tasks. Only TranscriptFormer beat the strongest baseline, on RNA-to-protein prediction (mean Pearson 0.232 versus 0.152).",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned, from scratch. Held-out perturbations or CITE-seq site, human-to-mouse transfer.",
+   "si_ref": "S230"
+  },
+  {
+   "key": "xu_2026_cellbench_ls",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Xu et al. (2026)",
+   "title": "CellBench-LS: Benchmark Evaluation of Single-cell Foundation Models for Low-supervision Scenarios",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.04.01.714123",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "LangCell",
+    "CellPLM",
+    "scMulan",
+    "scFoundation",
+    "Nicheformer"
+   ],
+   "n_scfms": 7,
+   "baselines": [
+    "PCA",
+    "UMAP",
+    "scVI"
+   ],
+   "split": "Few labeled cells per class train heads. Test split is not described for most datasets.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "ARI, NMI, ASW (clustering)",
+    "iLISI, 1-cLISI, cASW, 1-bASW (batch correction)",
+    "accuracy, macro-F1, precision, recall (annotation)",
+    "MSE, Pearson (reconstruction)",
+    "DES, MAE (perturbation)",
+    "per-task summary scores (AvgCC, AvgBC, AvgCA, AvgGR, AvgPP)",
+    "Adjusted Rand index",
+    "iLISI"
+   ],
+   "conclusion": "CellPLM led clustering and annotation, Nicheformer batch correction and scGPT perturbation prediction, so no scFM led every task. PCA led reconstruction, and only CellPLM beat PCA and scVI on clustering.",
+   "setting_note": "Zero-shot (clustering, batch correction), few-label frozen probe (MLP) otherwise. Test split mostly not described.",
+   "si_ref": "S231"
+  },
+  {
+   "key": "cupaioli_2026_where_scfms_help",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Cupaioli and Merelli (2026)",
+   "title": "Where single-cell foundation models help: a benchmark of annotation, perturbation and regulatory inference against simple baselines",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.11.03.763968",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer V1-10M",
+    "Geneformer V2-316M",
+    "Nicheformer",
+    "scFoundation"
+   ],
+   "n_scfms": 5,
+   "baselines": [
+    "PCA-kNN on 2,000 HVGs",
+    "z-scored HVG kNN",
+    "CellTypist",
+    "Pearson co-expression",
+    "expression prior",
+    "training-mean and additive baselines",
+    "target expression and cells per cell type",
+    "CellOracle, GEARS, CPA, STATE"
+   ],
+   "split": "Label transfer within and across datasets and species. Knockouts versus real perturbation or treatment contrasts.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "accuracy and macro-F1",
+    "Spearman rho with real effect size or DEG count",
+    "fraction of perturbations shifted in expected direction",
+    "Pearson delta (supervised models)",
+    "fold enrichment at top 50 (FE@50)",
+    "expression-matched specific shift (z > 2)",
+    "accuracy",
+    "macro-F1"
+   ],
+   "conclusion": "Simple baselines matched scFMs in most comparisons. Several scFMs beat them on human-to-mouse lung label transfer (accuracy up to 0.98 versus 0.68). Simulated knockouts did not match measured organoid effects.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned. Label transfer within and across datasets and species.",
+   "si_ref": "S232"
+  },
+  {
+   "key": "chen_2026_harmonised_spatial",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Chen et al. (2026)",
+   "title": "Harmonised benchmarking of foundation models for single-cell and spatial transcriptomics reveals context-dependent generalisation",
+   "venue": "arXiv 2607.17227",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2607.17227",
+   "type": "Benchmark",
+   "scfms": [
+    "Nicheformer",
+    "CellPLM",
+    "scGPT-spatial",
+    "GenePT-w",
+    "scELMo",
+    "Novae"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "none"
+   ],
+   "split": "Annotation: random held-out cells (SEAAD: sections). Perturbation: unseen conditions. Continual pretraining: on the evaluated dataset.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "ARI, NMI and silhouette (clustering)",
+    "accuracy, precision, recall and macro-F1 (annotation)",
+    "macro PR-AUC and ROC-AUC",
+    "top-20 DEG overlap and Jaccard index",
+    "MSE and Pearson, all genes and top DE genes",
+    "Pearson delta and Pearson delta DE",
+    "ARI",
+    "NMI"
+   ],
+   "conclusion": "No model led every task, and rankings shifted with modality and metric. Expression-trained transformers often resolved cell identity best, while spatial and graph-aware models better preserved tissue structure.",
+   "setting_note": "Zero-shot, frozen probe, fine-tuned, continued pretraining on evaluation data. Held-out cells, sections or perturbation conditions.",
+   "si_ref": "S233"
+  },
+  {
+   "key": "ni_2026_aging_benchmark",
+   "group": "Downstream tasks",
+   "task": "Multiple tasks",
+   "study": "Ni et al. (2026)",
+   "title": "Benchmarking single-cell foundation models for aging biology",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.09.21.753191",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "Geneformer",
+    "scFoundation",
+    "UCE",
+    "scPRINT",
+    "scLong",
+    "TranscriptFormer",
+    "CellFM",
+    "scCello",
+    "SCimilarity"
+   ],
+   "n_scfms": 10,
+   "baselines": [
+    "2,000 highly variable genes",
+    "50 principal components",
+    "scVI (30 latent dimensions, fitted per cohort)",
+    "SCENIC with GRNBoost2 (regulatory edges)",
+    "scAgeClock (aging-specific model)",
+    "DeepScence and SenCID (senescence-specific models)",
+    "PCA (50 components)",
+    "scVI"
+   ],
+   "split": "Held-out donors, independent brain cohort, disease cohorts, unseen senescence datasets, bulk RNA-seq, mouse microglia.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Pearson r and MAE (age)",
+    "age-pseudotime Pearson r",
+    "ΔAgeGap and ΔMAE (disease)",
+    "F1, PPV, sensitivity (senescence)",
+    "AUPRC (TF-target edges)",
+    "normalized cross-task rank",
+    "Mean donor-level Pearson r for age",
+    "Mean age–pseudotime Pearson r"
+   ],
+   "conclusion": "No scFM led all five aging tasks. In brain cohorts, 2,000 highly variable genes led donor age prediction and age-pseudotime correlation, and SCimilarity best identified senescent cells (mean F1).",
+   "setting_note": "Zero-shot, frozen probe (MLP). Held-out donors, independent and disease cohorts, unseen datasets.",
+   "si_ref": "S234"
+  },
+  {
+   "key": "kedzierska_2025_zero_shot",
+   "group": "How models are used",
+   "task": "Frozen embeddings",
+   "study": "Kedzierska et al. (2025)",
+   "title": "Zero-shot evaluation reveals limitations of single-cell foundation models",
+   "venue": "Genome Biology 26, 101",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1186/s13059-025-03574-x",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scGPT (kidney, blood and human variants)",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "2,000 highly variable genes (HVG)",
+    "scVI (trained on each dataset)",
+    "Harmony (trained on each dataset)",
+    "randomly initialized scGPT",
+    "mean bin prediction and average gene ranking (reconstruction task)",
+    "scVI",
+    "Harmony",
+    "mean expression bin"
+   ],
+   "split": "Zero-shot on five datasets, some seen in pretraining. scVI and Harmony trained on each dataset.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "AvgBIO (mean of ASW, NMI, ARI)",
+    "ASW (cell type separation)",
+    "batch integration score (ASW by batch)",
+    "PCR score",
+    "Average Batch Score",
+    "reconstruction: MSE (scGPT), Pearson correlation of ranks (Geneformer)",
+    "AvgBIO (ASW, NMI, ARI)",
+    "batch integration score"
+   ],
+   "conclusion": "Zero-shot Geneformer and scGPT embeddings did not consistently beat HVG selection, scVI or Harmony at separating cell types, and they struggled with batch effects.",
+   "setting_note": "Zero-shot scFMs, baselines fit on each dataset. Five datasets, some seen in pretraining.",
+   "si_ref": "S204"
+  },
+  {
+   "key": "fu_2026_reconeval",
+   "group": "How models are used",
+   "task": "Frozen embeddings",
+   "study": "Fu et al. (2026)",
+   "title": "Benchmarking gene expression reconstruction from single-cell latent representations",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.15.731445",
+   "type": "Benchmark",
+   "scfms": [
+    "SE (STATE embedding model)",
+    "scConcept",
+    "scGPT",
+    "SCimilarity",
+    "STATE (SE)"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "PCA at matched dimensionality",
+    "autoencoder (AE) trained end to end",
+    "VAE (scVI) trained end to end",
+    "PCA",
+    "autoencoder",
+    "variational autoencoder (scVI)"
+   ],
+   "split": "Held-out cell lines, types, drugs, cytokines, donors, datasets or conditions at three OOD levels",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "MSE",
+    "R2 and energy distance",
+    "DEG dice@100 and LogFC Spearman",
+    "pathway, cytokine, coexpression and cell-cycle scores",
+    "KNN purity (latent shift only)",
+    "overall rank-percentile score",
+    "mean squared error",
+    "energy distance"
+   ],
+   "conclusion": "Trained decoders recovered gene expression from frozen scFM embeddings. For latent perturbation prediction, 2,048-dimensional PCA ranked second only to State SE under State and beat all four scFMs under CellFlow.",
+   "setting_note": "Frozen probe, baselines from scratch. scFMs tested only on PBMC-10M. Held-out cytokines, donors or combinations.",
+   "si_ref": "S170"
+  },
+  {
+   "key": "gaballa_2026_zero_shot",
+   "group": "How models are used",
+   "task": "Frozen embeddings",
+   "study": "Gaballa et al. (2026)",
+   "title": "Benchmarking single-cell foundation models in a zero-shot setting",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.08.03.739553",
+   "type": "Benchmark",
+   "scfms": [
+    "scGPT",
+    "UCE",
+    "SCimilarity",
+    "TranscriptFormer"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "HVG expression features (annotation, protein prediction)",
+    "scVI (integration, label transfer)",
+    "unintegrated data (integration)",
+    "raw data (label transfer)",
+    "Logistic regression on highly variable genes (HVGs)",
+    "15-nearest neighbors on HVGs",
+    "Linear regression on HVGs",
+    "Unintegrated expression data"
+   ],
+   "split": "5-fold CV within dataset (annotation, protein). Label transfer across batches and species.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Accuracy",
+    "Precision",
+    "Macro F1",
+    "Silhouette score",
+    "LISI",
+    "Pearson correlation and RMSE",
+    "Cell type and dataset silhouette scores",
+    "Cell type and dataset LISI"
+   ],
+   "conclusion": "All four scFM embeddings beat HVG features for protein prediction on both CITE-seq datasets. None consistently beat HVG-based methods for cell type annotation or scVI for integration.",
+   "setting_note": "Zero-shot, frozen probe. Five-fold CV within datasets, label transfer across batches and species.",
+   "si_ref": "S238"
+  },
+  {
+   "key": "wen_2026_beyond_final_layer",
+   "group": "How models are used",
+   "task": "Frozen embeddings",
+   "study": "Wen et al. (2026)",
+   "title": "Beyond the Final Layer: Evaluating Single-Cell Foundation Model Representations for Molecular Prediction",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.10.05.756880",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer",
+    "scBERT",
+    "scGPT",
+    "scFoundation"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "final-layer embedding of the same model (within-model reference, no non-scFM baseline)",
+    "Each model’s final-layer embeddings with the same probe type"
+   ],
+   "split": "Within-dataset 5-fold CV. Layers chosen on other datasets (LODO). PBMC3K–Zheng68k cross-dataset transfer.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "accuracy",
+    "macro F1",
+    "PCC-delta",
+    "MSE-delta",
+    "top-1 retrieval and mean reciprocal rank",
+    "CKA",
+    "Top-1 retrieval",
+    "Mean reciprocal rank"
+   ],
+   "conclusion": "Intermediate layers chosen on other datasets significantly beat final layers in cell type accuracy for scGPT and scBERT on three of four datasets. Geneformer and scFoundation showed no significant gain.",
+   "setting_note": "Frozen probe on each layer. Five-fold CV within datasets, layer chosen on other datasets.",
+   "si_ref": null
+  },
+  {
+   "key": "civale_2026_intermediate_layers",
+   "group": "How models are used",
+   "task": "Frozen embeddings",
+   "study": "Civale et al. (2026)",
+   "title": "Intermediate Layers Encode Optimal Biological Representations in Single-Cell Foundation Models",
+   "venue": "arXiv. Accepted at the LMRL Workshop at ICLR 2026",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2604.14838",
+   "type": "Comparative study",
+   "scfms": [
+    "scFoundation",
+    "Tahoe-X1"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "none reported",
+    "final-layer embedding of each model as the default reference",
+    "Final-layer embeddings from each model"
+   ],
+   "split": "No training split. Frozen models. Authors state datasets were released after 2024, so no pretraining overlap.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Spearman rho of layer-derived diffusion pseudotime vs reference pseudotime",
+    "Spearman rho of embedding-centroid similarity vs DE-profile similarity",
+    "optimal layer depth (% of total depth)",
+    "% gain over final layer",
+    "Spearman correlation between layer-derived and reference diffusion pseudotime",
+    "Spearman correlation between perturbation similarities from embedding centroids and differential expression profiles"
+   ],
+   "conclusion": "Tahoe-x1's best pseudotime-correlation layer sat at about 60% depth, scoring 31% above its final layer. In one donor, the best perturbation-similarity layer shifted with T cell activation state.",
+   "setting_note": "Zero-shot, embeddings from every layer. Datasets released after 2024. Perturbation test in one donor.",
+   "si_ref": null
+  },
+  {
+   "key": "han_2025_reusability_spatial",
+   "group": "How models are used",
+   "task": "Fine-tuning and transfer",
+   "study": "Han et al. (2025)",
+   "title": "Reusability report: Exploring the transferability of self-supervised learning models from single-cell to spatial transcriptomics",
+   "venue": "Nature Machine Intelligence 7, 1414-1428",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s42256-025-01097-5",
+   "type": "Comparative study",
+   "scfms": [
+    "Random mask SSL (Richter et al.)",
+    "GP mask SSL (Richter et al.)",
+    "Barlow Twins SSL (Richter et al.)",
+    "Random mask",
+    "Gene program mask (GP mask)",
+    "Barlow Twins"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "supervised model trained from scratch (same architecture)",
+    "PCA",
+    "STAGATE and GraphST on raw gene expression",
+    "Supervised model trained from scratch with the same architecture",
+    "STAGATE",
+    "GraphST"
+   ],
+   "split": "Human scRNA-seq pretraining, then 70/15/15 split within each spatial dataset, plus mouse data",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned",
+    "Trained from scratch"
+   ],
+   "metrics": [
+    "Macro F1",
+    "Micro F1 (accuracy)",
+    "ARI",
+    "NMI",
+    "percentage change vs supervised model",
+    "F1 percentage change from supervised baseline",
+    "Adjusted Rand index",
+    "Normalized mutual information"
+   ],
+   "conclusion": "Random masking was best of the three self-supervised models. Supervised models trained from scratch beat all fine-tuned models at cell type prediction, more so on mouse than human kidney.",
+   "setting_note": "Zero-shot, fine-tuned (kNN readout), supervised from scratch. Human scRNA-seq pretraining. 70/15/15 split per spatial dataset.",
+   "si_ref": "S153"
+  },
+  {
+   "key": "cheng_2026",
+   "group": "How models are used",
+   "task": "Generalization",
+   "study": "Cheng (2026)",
+   "title": "Cross-Tissue Generalization of Rare Cell-Type Representations in Single-Cell Foundation Models: A Benchmark Using Public Reference Atlases",
+   "venue": "ScienceOpen Preprints",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.14293/PR2199.003456.v1",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scGPT",
+    "UCE"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "PCA on 2,000 highly variable genes with k-nearest neighbors"
+   ],
+   "split": "Cross-tissue transfer across 31 source-to-target tissue pairs covering 17 rare cell types. Source tissues used 70/15/15 splits (donor-stratified when available) with target tissues held out for testing. CORAL used unlabeled target embeddings, and a small fine-tuning experiment trained on 10% of target cells and tested on 90%.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "cross-tissue F1",
+    "share of lost performance recovered by embedding alignment",
+    "Accuracy",
+    "Macro F1",
+    "Lowest common ancestor distance",
+    "Non-leaf accuracy"
+   ],
+   "conclusion": "Frozen UCE embeddings reached 0.71 mean accuracy on held-out tissues across 31 tasks covering 17 rare cell types. Geneformer reached 0.58, scGPT 0.54 and PCA 0.44.",
+   "setting_note": "Frozen probe (kNN) on source-tissue labels. 31 source-to-target tissue pairs, target tissues held out.",
+   "si_ref": "S239"
+  },
+  {
+   "key": "wallace_2026",
+   "group": "How models are used",
+   "task": "Generalization",
+   "study": "Wallace et al. (2026)",
+   "title": "Single-cell foundation models reveal context-sensitive cancer programmes under subtype shift",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.04.28.721114",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer",
+    "scGPT"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "LightGBM"
+   ],
+   "split": "Trained or fine-tuned on one common subtype per organ (ccRCC, LUAD, or ER+ breast cancer) with balanced malignant and normal classes. Tested without retraining on external cohorts of the same subtype and on unseen out-of-domain subtypes (including rarer subtypes and metastases).",
+   "regime": [
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "AUROC",
+    "gene-importance ranking stability across datasets",
+    "Integrated Gradients (scFMs) and SHAP (LightGBM) attributions",
+    "pathway enrichment",
+    "Mean pairwise Spearman correlation of gene ranks",
+    "Overlap of top 250 genes",
+    "New genes among the top 100",
+    "Hallmark pathway enrichment P value"
+   ],
+   "conclusion": "Fine-tuned Geneformer and scGPT generally beat LightGBM at detecting malignant cells in unseen subtypes. Gains were largest in chromophobe renal cell carcinoma, small cell lung cancer and triple-negative breast cancer.",
+   "setting_note": "Fine-tuned on one common cancer subtype per organ. Tested on external cohorts and unseen subtypes.",
+   "si_ref": null
+  },
+  {
+   "key": "trnovec_2026_evolutionary_transfer",
+   "group": "How models are used",
+   "task": "Generalization",
+   "study": "Trnovec et al. (2026)",
+   "title": "Single-cell foundation models transfer across deep evolutionary distances",
+   "venue": "bioRxiv, posted 2026-10-31",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.10.28.762457",
+   "type": "Benchmark",
+   "scfms": [
+    "Geneformer",
+    "scGPT",
+    "UCE (4-layer and 33-layer checkpoints)",
+    "UCE"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "PCA on raw counts, all genes (100 components)",
+    "scVI trained on each atlas (100 dimensions)",
+    "PCA with conventional preprocessing (2,000 HVGs, log1p, scaling)",
+    "Raw-count PCA",
+    "PCA after standard preprocessing",
+    "scVI"
+   ],
+   "split": "Zero-shot on D. discoideum and C. elegans, 1.2 billion and 600 million years from humans.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "Rescaled Spearman rank agreement of diffusion pseudotime with developmental time",
+    "Consensus Lin's CCC for pseudotime",
+    "avgBIO (mean of NMI, ARI and label ASW) on marker-derived labels",
+    "Share of measured genes usable by each method",
+    "Retention of curated marker genes",
+    "Gene coverage",
+    "Marker retention",
+    "avgBIO (mean of NMI, ARI and label ASW)"
+   ],
+   "conclusion": "Without retraining, all three models recovered developmental order and cell identities in both organisms. Protein-sequence-based UCE used 97% of genes, versus under one-fifth for the others, and was most consistent.",
+   "setting_note": "Zero-shot. D. discoideum and C. elegans, 1.2 billion and 600 million years from humans.",
+   "si_ref": "S240"
+  },
+  {
+   "key": "whalley_2026_glitch_genes",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Whalley (2026)",
+   "title": "Glitch genes: embedding geometry predicts functional fragility in single-cell foundation models",
+   "venue": "bioRxiv preprint",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.64898/2026.06.22.733850",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer V2-104M",
+    "scGPT (whole-human)",
+    "scFoundation (xTrimoGene, 100M)",
+    "scGPT whole-human",
+    "scFoundation"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "expression-matched control genes (n=45)",
+    "background genes (all other genes)",
+    "expression-only OLS model (log median expression, breadth, gene length)",
+    "Expression-matched control genes",
+    "Embedding norm alone",
+    "Expression-only linear regression"
+   ],
+   "split": "No train/test split. Pretrained weights were audited directly, probed on synthetic cells and PBMC3k cells, and validated against five external gene datasets.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "z-scored embedding norm, centroid distance, cosine to centroid, isolation",
+    "composite anomaly score (max |z|, outlier if above 3)",
+    "Fisher odds ratio for pLI, ClinVar, DepMap, IMPC enrichment",
+    "Spearman rho of anomaly score vs CLS embedding shift on deletion",
+    "partial Spearman rho and OLS change in R2 with expression covariates",
+    "Spearman rho vs Replogle K562 perturb-seq effect size",
+    "Composite anomaly score",
+    "CLS embedding cosine distance"
+   ],
+   "conclusion": "In v1, genes with outlying embeddings in both Geneformer and scGPT were enriched for loss-of-function intolerance and disease association. scFoundation's nearly uniform embeddings showed no such enrichment in tested panels.",
+   "setting_note": "Zero-shot. Pretrained weights audited, probed on synthetic and PBMC3k cells.",
+   "si_ref": "S199"
+  },
+  {
+   "key": "kendiukhov_2026_sae_atlas",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Kendiukhov (2026b)",
+   "title": "Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models",
+   "venue": "Scientific Reports 16, 42114 (2026)",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41598-026-82660-x",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer V2-316M",
+    "scGPT whole-human"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "truncated SVD and principal axes",
+    "differential expression of the knockdown",
+    "GENIE3",
+    "GRNBoost2",
+    "Pearson and Spearman co-expression",
+    "raw Geneformer gene embeddings (no SAE)",
+    "size-matched random gene sets",
+    "truncated SVD"
+   ],
+   "split": "Atlas SAEs trained on control cells. Tested on perturbed cells and external perturbation datasets.",
+   "regime": [
+    "Zero-shot"
+   ],
+   "metrics": [
+    "SAE variance explained",
+    "ontology enrichment rate (Fisher test, BH FDR)",
+    "ablation specificity ratio",
+    "TF-target enrichment rate (hypergeometric, BH FDR)",
+    "perturbed-gene recovery rate",
+    "responding features per factor",
+    "variance explained",
+    "fraction of features with ontology annotations"
+   ],
+   "conclusion": "Features in both models were biologically organized. Geneformer features recovered targets for only 1 of 66 transcription factors. The author attributes this to the assay measuring too few known targets.",
+   "setting_note": "Frozen model, sparse autoencoder. Trained on control cells, tested on CRISPRi and external perturbation data.",
+   "si_ref": "S206"
+  },
+  {
+   "key": "kendiukhov_2026_attention_edges",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Kendiukhov (2026)",
+   "title": "Systematic evaluation of single-cell foundation model interpretability: attention-derived edge scores add no incremental value over gene-level features for perturbation-target prediction",
+   "venue": "BMC Genomics 27, 634",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1186/s12864-026-12965-8",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT (whole-human checkpoint)",
+    "Geneformer (V2-316M primary, V1-10M for multi-model comparison)",
+    "scGPT",
+    "Geneformer V1-10M",
+    "Geneformer V2-316M"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "gene-level features (variance, mean expression, dropout rate)",
+    "Spearman correlation edge scores",
+    "random head ablation",
+    "degree-preserving null",
+    "synthetic positive control",
+    "mean expression",
+    "expression variance",
+    "dropout rate"
+   ],
+   "split": "Five-fold GroupKFold cross-validation holding out perturbations, target genes, or both. Cross-context replication spanned four cell types (K562, RPE1, primary T cells, iPSC neurons) and two perturbation modalities (CRISPRi, CRISPRa).",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "AUROC",
+    "AUPRC",
+    "top-K F1",
+    "top-k recall",
+    "Cohen’s d",
+    "bootstrap 95% CI",
+    "change in AUROC"
+   ],
+   "conclusion": "Grouping cells by state helped attention patterns recover curated regulatory links. For predicting which genes respond to a CRISPR perturbation, attention edge scores added no value beyond simple gene-level statistics.",
+   "setting_note": "Zero-shot, frozen probe. Fivefold cross-validation holding out perturbations, target genes or both.",
+   "si_ref": null
+  },
+  {
+   "key": "kendiukhov_2026_141_hypotheses",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Kendiukhov (2026)",
+   "title": "What topological and geometric structure do biological foundation models learn? Evidence from 141 hypotheses",
+   "venue": "PLoS ONE 21: e0344826",
+   "year": 2026,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1371/journal.pone.0344826",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT",
+    "Geneformer V2-316M"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "Euclidean distance in the same embeddings",
+    "triangle-defect feature baseline (H70)",
+    "feature-shuffle, label-permutation, degree-preserving rewiring, coexpression-matched and strict max-null controls",
+    "Euclidean distance",
+    "triangle-defect features",
+    "shuffled embedding features",
+    "permuted regulatory labels",
+    "degree-preserving graph rewiring"
+   ],
+   "split": "Source-disjoint and target-disjoint gene splits, plus held-out external lung and kidney tissue.",
+   "regime": [
+    "Zero-shot",
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "∆AUROC for regulatory vs non-regulatory gene pairs",
+    "null-gap",
+    "domain-split pass rate",
+    "H1 persistence vs shuffle null",
+    "CCA correlation and top-1 gene retrieval",
+    "strict max-null margin",
+    "ΔAUROC",
+    "H1 persistence"
+   ],
+   "conclusion": "Gene embeddings held real geometric structure, coarsely shared by scGPT and Geneformer. Against the strictest controls, scGPT's signal for known regulatory pairs held in immune tissue but not in lung.",
+   "setting_note": "Zero-shot, frozen probe. Held-out regulators or target genes. External lung and kidney datasets.",
+   "si_ref": null
+  },
+  {
+   "key": "kendiukhov_2026_causal_circuits",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Kendiukhov (2026)",
+   "title": "Causal Circuit Tracing Reveals Distinct Computational Architectures in Single-Cell Foundation Models: Inhibitory Dominance, Biological Coherence, and Cross-Model Convergence",
+   "venue": "Bioinformatics, preprint arXiv:2603.01752",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1093/bioinformatics/btag379",
+   "type": "Comparative study",
+   "scfms": [
+    "Geneformer V2-316M",
+    "scGPT whole-human"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "PMI-based statistical co-activation graph",
+    "permutation null (1,000 label permutations)",
+    "50% chance level for CRISPRi direction",
+    "randomly sampled source features",
+    "within-layer annotation permutations",
+    "pairwise gene coexpression",
+    "expected sign agreement from observed and predicted sign frequencies"
+   ],
+   "split": "SAEs trained on K562 or Tabula Sapiens residual streams, with circuit tracing on 200 K562 or 200 Tabula Sapiens cells. Validation used ENCODE ChIP-seq plus K562, RPE1 and primary T-cell CRISPR screens.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "Cohen's d of SAE feature ablation effects",
+    "inhibitory edge fraction",
+    "shared-ontology fraction of edges",
+    "PMI target overlap",
+    "cross-model consensus enrichment",
+    "CRISPRi directional accuracy",
+    "Cohen’s d for feature ablation",
+    "fraction of inhibitory edges"
+   ],
+   "conclusion": "Circuits tracked biological structure and were highly reproducible. Corrected for shared negative skew, they predicted CRISPRi response direction only 0.03 and 0.35 percentage points above baseline in K562 and RPE1.",
+   "setting_note": "Frozen model, sparse autoencoder. Circuits traced in 200 cells, checked against ChIP-seq and CRISPR screens.",
+   "si_ref": null
+  },
+  {
+   "key": "james_2026",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "James (2026)",
+   "title": "Regulatory Logic in Larger Single-Cell Foundation Models: A Sparse Autoencoder Comparison of scFoundation and Geneformer",
+   "venue": "ScienceOpen Preprints",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.14293/PR2199.003544.v2",
+   "type": "Comparative study",
+   "scfms": [
+    "scFoundation",
+    "Geneformer"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "random feature-to-TF pairing (negative control)",
+    "input perturbation signal without SAE (positive control)",
+    "50% chance level",
+    "Randomly paired transcription factors and features",
+    "Input perturbation magnitude alone"
+   ],
+   "split": "Random 70/15/15 split of 500,000 cells from resources used for model training, stratified by cell type.",
+   "regime": [
+    "Frozen embeddings + trained head"
+   ],
+   "metrics": [
+    "monosemanticity (share of top 250 SAE features mapped to pathways, entropy score)",
+    "sparsity (inactive fraction, Gini index, lifetime sparsity)",
+    "cell-type specificity (entropy)",
+    "TF binding AUROC and AUPRC (124 K562 TFs)",
+    "directional accuracy of simulated TF perturbation (50 TFs)",
+    "feature stability across seeds and sparsity penalties",
+    "Fraction of top 250 features matching a single pathway or regulatory module",
+    "Mean inactive fraction per cell"
+   ],
+   "conclusion": "Of each model's 250 most variable sparse autoencoder features, 72% for scFoundation and 41% for Geneformer mapped to known pathways or regulatory modules.",
+   "setting_note": "Frozen model, sparse autoencoder. Random 70/15/15 split of 500,000 cells from pretraining resources.",
+   "si_ref": null
+  },
+  {
+   "key": "pedrocchi_2025_sae_features",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Pedrocchi et al. (2026)",
+   "title": "Sparse Autoencoders Reveal Interpretable Features in Single-Cell Foundation Models",
+   "venue": "bioRxiv",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://doi.org/10.1101/2025.10.22.681631",
+   "type": "Comparative study",
+   "scfms": [
+    "scGPT (pre-trained and fine-tuned)",
+    "scFoundation (pre-trained only)",
+    "Geneformer V2 (fine-tuned)",
+    "scGPT",
+    "scFoundation",
+    "Geneformer V2"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "unintegrated PCA on raw gene counts",
+    "scVI",
+    "scGPT native DAR fine-tuning",
+    "unsteered scFM embeddings",
+    "randomly selected features for steering",
+    "unmodified scFM embeddings",
+    "PCA on raw counts",
+    "scVI (reference)"
+   ],
+   "split": "Drug steering held out six cell lines from SAE training. A Census-trained SAE was also evaluated on COVID-19 cells. No held-out split was reported for batch integration.",
+   "regime": [
+    "Zero-shot",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "AMI and F1 of feature activation vs label",
+    "over-representation analysis (GO, PanglaoDB)",
+    "scIB bio conservation, batch correction and total scores",
+    "Cluster Merging Score",
+    "Directional Alignment Score",
+    "Embedding Recovery Score",
+    "adjusted mutual information",
+    "F1 score"
+   ],
+   "conclusion": "Sparse autoencoder features captured biological and technical signals that differed across models. Suppressing batch features improved integration in fine-tuned models. Activating drug features moved scGPT control-cell embeddings toward drug-treated states.",
+   "setting_note": "Zero-shot or fine-tuned, sparse autoencoder. Six cell lines held out for drug steering only.",
+   "si_ref": null
+  },
+  {
+   "key": "rezaei_jafari_2026_attribution",
+   "group": "How models are used",
+   "task": "Interpretability",
+   "study": "Rezaei Jafari et al. (2026)",
+   "title": "Attribution-based diagnostics for single-cell foundation models",
+   "venue": "arXiv preprint 2611.02335. No journal reference listed.",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2611.02335",
+   "type": "Comparative study",
+   "scfms": [
+    "Cell2Sentence (Pythia-410M)",
+    "C2S-Scale (Pythia-1B)",
+    "C2S-Scale (Gemma2-2B)",
+    "scGPT (blood)",
+    "scGPT (brain)",
+    "scGPT (whole-human)",
+    "Cell2Sentence",
+    "C2S-Scale",
+    "scGPT"
+   ],
+   "n_scfms": 6,
+   "baselines": [
+    "expression-value ranking (model-free, marker recovery)",
+    "random ranking (expected average precision)",
+    "empirical DE (oracle upper bound)",
+    "predicted DE (black-box)",
+    "perturbation ablation and gene masking",
+    "random-weight scGPT+STATE models",
+    "degree-preserving randomized GRNs",
+    "expression ranking"
+   ],
+   "split": "Cells split 70/15/15 (cell typing). Synthetic perturbation data split 80/10/10, both contexts in-distribution.",
+   "regime": [
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "Average precision of marker recovery",
+    "Relevance by expression-rank bin",
+    "Symbolic-query relevance (q_full vs q_minimal)",
+    "Direct-edge AP, sign agreement, Spearman with total effect",
+    "Recall@20 under sparse prior knowledge",
+    "Probe balanced accuracy, Pearson delta, centroid accuracy",
+    "balanced accuracy",
+    "average precision for markers and direct edges"
+   ],
+   "conclusion": "Attributions from Cell2Sentence and scGPT probes recovered known markers better than expression ranking, less so for wrong blood subtype calls. Synthetic perturbation conclusions depended on reference, baseline and null model.",
+   "setting_note": "Frozen probe (linear), 70/15/15 cell split. scGPT+State from scratch and fine-tuned, both contexts seen.",
+   "si_ref": null
+  },
+  {
+   "key": "fang_2026_reasoning_inputs",
+   "group": "LLM benchmarks",
+   "task": "Interpretability",
+   "study": "Fang et al. (2026)",
+   "title": "When Do Biological Reasoning Models Use Their Biological Inputs?",
+   "venue": "arXiv preprint",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2610.00898",
+   "type": "LLM benchmark",
+   "scfms": [
+    "Cell2Sentence-Scale (2B, 27B)",
+    "CellWhisperer (Geneformer encoder)",
+    "C2S-Scale",
+    "CellWhisperer"
+   ],
+   "n_scfms": 2,
+   "baselines": [
+    "text-only majority-vote predictor",
+    "linear probes on foundation model representations",
+    "removal of random genes or expression-matched non-DEGs",
+    "most frequent training base pair",
+    "intact inputs",
+    "random gene removal",
+    "removal of expression-matched non-DEGs",
+    "random gene draws for rationale analysis"
+   ],
+   "split": "Same test queries with inputs shuffled, removed or swapped between entities. Pathway-network split, temporal holdout.",
+   "regime": [
+    "In-context or prompting",
+    "Frozen embeddings + trained head",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "accuracy",
+    "Fmax (IA-weighted)",
+    "BioBERT BERTScore F1",
+    "1 − perplexity quantile",
+    "evidence-conflict preference share",
+    "linear-probe accuracy or AUROC",
+    "cell type accuracy",
+    "source preference in conflicts"
+   ],
+   "conclusion": "Post-training did not ensure biological inputs were used. Evo2 and ESM3 added little to BioReason and BioReason-Pro. CellWhisperer used its transcriptome embeddings, and C2S-Scale relied on differentially expressed input genes.",
+   "setting_note": "Prompted, frozen probe, fine-tuned. Same queries rerun with one input shuffled, removed or swapped.",
+   "si_ref": null
+  },
+  {
+   "key": "hou_2024_gpt4_annotation",
+   "group": "LLM benchmarks",
+   "task": "Cell type annotation",
+   "study": "GPTCelltype (2024)",
+   "title": "Assessing GPT-4 for cell type annotation in single-cell RNA-seq analysis",
+   "venue": "Nature Methods 21, 1462-1465",
+   "year": 2024,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41592-024-02235-4",
+   "type": "LLM benchmark",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [
+    "GPT-3.5 (earlier general LLM)",
+    "SingleR (reference-based)",
+    "ScType (marker-database)",
+    "CellMarker2.0 (marker-database)",
+    "GPT-3.5",
+    "CellMarker2.0",
+    "SingleR",
+    "ScType"
+   ],
+   "split": "No model training or fine-tuning. Evaluated on ten public datasets across five species and on simulated marker lists. GPT-4's training corpus is undisclosed, and datasets published before September 2021 predate its training cutoff.",
+   "regime": [
+    "In-context or prompting"
+   ],
+   "metrics": [
+    "Agreement score vs manual annotation (full match 1, partial 0.5, mismatch 0)",
+    "Share of fully, partially and mismatched cell types",
+    "Accuracy on mixed vs pure and known vs unknown cell types (simulated)",
+    "Reproducibility of repeated annotations",
+    "Cohen's kappa between two GPT-4 versions",
+    "Running time and API cost",
+    "Full, partial and mismatch rates",
+    "Mean agreement score (1, 0.5 or 0)"
+   ],
+   "conclusion": "Prompted with marker genes, GPT-4 fully or partially matched manual annotations for over 75% of cell types in most studies and tissues, ahead of GPT-3.5, SingleR, ScType and CellMarker2.0.",
+   "setting_note": "Prompted with marker genes. No task-specific training. Ten public datasets across five species.",
+   "si_ref": "S177"
+  },
+  {
+   "key": "crowley_2025_anndictionary",
+   "group": "LLM benchmarks",
+   "task": "Cell type and gene set annotation",
+   "study": "AnnDictionary (2025)",
+   "title": "Benchmarking cell type and gene set annotation by large language models with AnnDictionary",
+   "venue": "Nature Communications 16, 9511",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41467-025-64511-x",
+   "type": "LLM benchmark",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [
+    "plurality vote of all LLMs (ensemble)",
+    "annotation from expected cell types (alternative prompt strategy)",
+    "GPT-4o",
+    "Claude 3 Opus",
+    "Llama 3.1 405B Instruct",
+    "Plurality vote across LLMs"
+   ],
+   "split": "No training. Test: Tabula Sapiens v2 clusters, each tissue separately. Control: donors absent from v1.",
+   "regime": [
+    "In-context or prompting"
+   ],
+   "metrics": [
+    "binary agreement with manual annotation (cells, cell types)",
+    "perfect-match rate rated by an LLM",
+    "exact string match",
+    "Cohen's kappa with manual annotation",
+    "mean kappa with other LLMs",
+    "close semantic match to GO term (biological process)",
+    "LLM-rated binary agreement",
+    "LLM-rated perfect match rate"
+   ],
+   "conclusion": "Claude 3.5 Sonnet agreed most with manual Tabula Sapiens v2 labels (84.0% of cells). The authors judged large LLMs reliable for broad cell types and labeling curated gene sets.",
+   "setting_note": "Prompted, no training. Tabula Sapiens v2 clusters per tissue.",
+   "si_ref": "S178"
+  },
+  {
+   "key": "hu_2024_gene_set_llm",
+   "group": "LLM benchmarks",
+   "task": "Gene set function prediction",
+   "study": "Hu et al. (2025)",
+   "title": "Evaluation of large language models for discovery of gene set function",
+   "venue": "Nature Methods",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41592-024-02525-x",
+   "type": "LLM benchmark",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [
+    "g:Profiler GO-BP enrichment (BH-adjusted P <= 0.05)",
+    "random GO term names (similarity background)",
+    "random and 50/50 contaminated gene sets (negative controls)",
+    "GPT-4",
+    "GPT-3.5",
+    "Gemini Pro",
+    "Mixtral Instruct",
+    "Llama2 70B"
+   ],
+   "split": "No train/test split. LLMs prompted one-shot on GO gene sets and omics gene clusters.",
+   "regime": [
+    "In-context or prompting"
+   ],
+   "metrics": [
+    "SapBERT semantic similarity to GO term name",
+    "Similarity percentile against GO-BP name background",
+    "LLM self-confidence score (0 to 1)",
+    "Jaccard-index specificity of proposed name",
+    "Share of analysis sentences verified by reviewers",
+    "Share of citations supported by title or abstract",
+    "SapBERT cosine similarity",
+    "Similarity percentile"
+   ],
+   "conclusion": "GPT-4's names resembled curated Gene Ontology terms for 73% of gene sets. It named functions for 45% of omics clusters, fewer than enrichment, with more specific names covering more genes.",
+   "setting_note": "Prompted, no training. Gene Ontology gene sets and omics gene clusters.",
+   "si_ref": "S174"
+  },
+  {
+   "key": "zhang_2025_cellverse",
+   "group": "LLM benchmarks",
+   "task": "Multiple tasks",
+   "study": "CellVerse (2026)",
+   "title": "CellVerse: Do Large Language Models Really Understand Cell Biology?",
+   "venue": "arXiv 2505.07865 [q-bio.QM]. The reading list and the SI entry say NeurIPS 2025. The paper text says 'Preprint. Under review.' and the arXiv page has no comments or journal reference, so NeurIPS is not confirmed.",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2505.07865",
+   "type": "LLM benchmark",
+   "scfms": [
+    "C2S-Pythia-160M",
+    "C2S-Pythia-410M",
+    "C2S-Pythia-1B"
+   ],
+   "n_scfms": 3,
+   "baselines": [
+    "random guessing (mentioned in the text, not run or scored)",
+    "Qwen-2.5 (7B, 32B, 72B)",
+    "Llama-3.3-70B",
+    "DeepSeek-V3 and DeepSeek-R1",
+    "GPT-4, GPT-4o, GPT-4o-mini, GPT-4.1 and GPT-4.1-mini",
+    "random guessing"
+   ],
+   "split": "No training by authors. Published datasets as multiple-choice QA. C2S-Pythia training overlap not discussed.",
+   "regime": [
+    "In-context or prompting"
+   ],
+   "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "F1",
+    "error-type distribution",
+    "F1 score"
+   ],
+   "conclusion": "C2S-Pythia scored 0 on all six CellVerse evaluations, while most general LLMs scored higher. On binary erlotinib response, the best LLM reached 55% accuracy, which the authors judged near random.",
+   "setting_note": "Prompted, no training. Published datasets recast as multiple-choice questions.",
+   "si_ref": "S193"
+  },
+  {
+   "key": "zhao_2026_sc_arena",
+   "group": "LLM benchmarks",
+   "task": "Multiple tasks",
+   "study": "Zhao et al. (2026)",
+   "title": "SC-Arena: A Natural Language Benchmark for Single-Cell Reasoning with Knowledge-Augmented Evaluation",
+   "venue": "ICLR 2026, arXiv 2602.23199",
+   "year": 2026,
+   "peer_reviewed": false,
+   "url": "https://arxiv.org/abs/2602.23199",
+   "type": "LLM benchmark",
+   "scfms": [
+    "C2S-Scale (Pythia-410m and Pythia-1b checkpoints)",
+    "scGenePT (NCBI+UniProt and GO-all variants)",
+    "scGPT (version fine-tuned by the scGenePT team)",
+    "Cell-o1",
+    "Cell2Sentence",
+    "C2S-Scale",
+    "scGPT"
+   ],
+   "n_scfms": 4,
+   "baselines": [
+    "general-purpose LLMs (Qwen2.5 7B/14B/32B, Qwen3 8B/14B/32B/235B, GPT-4o, DeepSeek-R1, Kimi-K2)",
+    "no simple non-LLM baseline",
+    "Qwen2.5",
+    "Qwen3",
+    "GPT-4o",
+    "DeepSeek-R1",
+    "Kimi-K2",
+    "Cell-o1"
+   ],
+   "split": "Random CELLxGENE cells, Norman and Adamson perturbations. C2S data theoretically overlap, leakage argued minimal.",
+   "regime": [
+    "In-context or prompting",
+    "Fine-tuned"
+   ],
+   "metrics": [
+    "knowledge-augmented LLM-judge score, 0-100 per task (GPT-4o-mini judge)",
+    "total score (unweighted sum of five task scores)",
+    "Spearman rho of judge score vs Cell Ontology distance",
+    "BLEU, ROUGE, BERTScore, METEOR (shown as weak alternatives)",
+    "Mean knowledge-augmented judge score per task (0–100)",
+    "Sum of five task scores (0–500)",
+    "BERTScore",
+    "BLEU"
+   ],
+   "conclusion": "C2S-Pythia (410M) led cell type annotation (judge score 47.3 of 100), above GPT-4o (36.3). On perturbation prediction, scGPT and scGenePT scored 21.6 to 26.0, below the best general LLM (37.5).",
+   "setting_note": "Prompted, released fine-tuned checkpoints. Answers scored by GPT-4o-mini. Random CELLxGENE cells, Norman and Adamson perturbations.",
+   "si_ref": "S235"
+  },
+  {
+   "key": "luecken_2025_open_problems",
+   "group": "Perspectives",
+   "task": "Benchmark design across single-cell tasks",
+   "study": "Luecken et al. (2025)",
+   "title": "Defining and benchmarking open problems in single-cell analysis",
+   "venue": "Nature Biotechnology 43, 1035-1040",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1038/s41587-025-02694-w",
+   "type": "Perspective",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [
+    "random baseline method (lower bound)",
+    "perfect baseline method (upper bound)",
+    "logistic regression (label projection)",
+    "majority vote",
+    "logistic regression",
+    "Seurat reference mapping",
+    "scANVI",
+    "scArches with scANVI"
+   ],
+   "split": "Not described in the main text. Each of the 12 tasks defines its own datasets and ground truth, with task-specific details in Supplementary Note 1.",
+   "regime": [],
+   "metrics": [
+    "mean normalized metric score per dataset",
+    "AUPRC (cell-cell communication)",
+    "odds ratio in top 5% of predicted pairs (cell-cell communication)",
+    "published batch-integration metrics such as ARI, NMI, kBET, LISI (Fig. 1a)",
+    "accuracy",
+    "weighted F1",
+    "macro F1"
+   ],
+   "conclusion": "Open Problems runs living benchmarks for 12 single-cell tasks. Logistic regression beat complex batch-aware methods at label transfer on all four datasets. Simple models tended to win at perturbation prediction.",
+   "setting_note": "Varies by task. Train-test splits not stated in the main article.",
+   "si_ref": ""
+  },
+  {
+   "key": "theodoris_2024_benchmarking_perspective",
+   "group": "Perspectives",
+   "task": "Perspective",
+   "study": "Theodoris (2024)",
+   "title": "Perspectives on benchmarking foundation models for network biology",
+   "venue": "Quantitative Biology 12, 335-338",
+   "year": 2024,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1002/qub2.68",
+   "type": "Perspective",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [],
+   "split": "No experiments. Advises splitting by study, or at least by patient or cell line.",
+   "regime": [],
+   "metrics": [],
+   "conclusion": "Recommends diverse, biologically meaningful tasks with well-founded ground truth, and tests of generalization and novel discovery. Hyperparameters need equal tuning budgets per model, on separate training, validation and test data.",
+   "setting_note": "No experiments. Advises splitting by study, or at least by patient or cell line.",
+   "si_ref": "S203"
+  },
+  {
+   "key": "roohani_2025_vcc",
+   "group": "Perspectives",
+   "task": "Perspective",
+   "study": "Roohani et al. (2025)",
+   "title": "Virtual Cell Challenge: Toward a Turing test for the virtual cell",
+   "venue": "Cell 188, 3370-3374, Leading Edge Commentary",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1016/j.cell.2025.06.008",
+   "type": "Perspective",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [],
+   "split": "Held-out cell type (H1 hESC), few-shot: some H1 perturbations given, test on unseen perturbations.",
+   "regime": [],
+   "metrics": [
+    "differential expression score",
+    "perturbation discrimination score",
+    "mean absolute error (MAE)",
+    "combined score with minimum thresholds",
+    "mean absolute error across all genes"
+   ],
+   "conclusion": "Launches an annual open challenge on generalizing to a new cell context. The first round asks for predicted expression responses to unseen single-gene perturbations in H1 human embryonic stem cells.",
+   "setting_note": "Challenge design, few-shot. Unperturbed H1 cells and 150 H1 perturbations are given, 100 held out.",
+   "si_ref": "S171"
+  },
+  {
+   "key": "cao_2025_benchmark_landscape",
+   "group": "Perspectives",
+   "task": "Perspective",
+   "study": "Cao et al. (2025)",
+   "title": "The current landscape and emerging challenges of benchmarking single-cell methods",
+   "venue": "Briefings in Bioinformatics 26, bbaf380",
+   "year": 2025,
+   "peer_reviewed": true,
+   "url": "https://doi.org/10.1093/bib/bbaf380",
+   "type": "Perspective",
+   "scfms": [],
+   "n_scfms": 0,
+   "baselines": [],
+   "split": "Not applicable. No models were run. The study surveyed 282 published single-cell benchmarking and method papers.",
+   "regime": [],
+   "metrics": [
+    "percent of papers meeting each of nine benchmarking criteria",
+    "median number of methods benchmarked per paper",
+    "median number of datasets per paper",
+    "overlap of methods, metrics and datasets across papers on one topic"
+   ],
+   "conclusion": "Benchmarks on the same single-cell topic often use different datasets and metrics, which yields conflicting recommendations and makes findings hard to consolidate.",
+   "setting_note": "Not applicable. No models run.",
+   "si_ref": ""
+  }
+ ]
+}

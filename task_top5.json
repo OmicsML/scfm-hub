@@ -1,0 +1,1651 @@
+{
+ "method": "The ranking draws on the 27 peer-reviewed benchmark papers in the hub, with each of their comparisons (one task, setting and metric) assigned to one task. In each comparison, each method's place among all methods compared, foundation models and baselines alike, was turned into a score from 1 for first to 0 for last; tied methods share the average of the places they span, and a model tested in several versions is credited with its best-placed version. Comparisons with fewer than three methods, or in which every method tied, were left out. Scores were averaged first within each benchmark, so that a paper reporting many settings counts once, and then across benchmarks to give each model's task score. Foundation models compared in two or more benchmarks are listed ahead of those compared in only one, equal scores are listed alphabetically, and the rank shown as evidence is the model's place in that comparison, with tied models sharing the best place.",
+ "tasks": {
+  "cell_type_annotation": {
+   "n_benchmarks": 6,
+   "top5": [
+    {
+     "model_id": "P045",
+     "name": "scFoundation",
+     "score": 0.881,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Accuracy@1 and macro-F1 with 20% training data (order stated in text)",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 1,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over 3 datasets, standard fine-tuning",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 2,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over 3 datasets, 5- and 50-shot",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 2,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over two in-distribution splits, MS dataset",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.658,
+     "n_benchmarks": 4,
+     "evidence": [
+      {
+       "benchmark_id": "V097",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "Mean classification accuracy over 11 datasets",
+       "n_datasets": 11
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 1,
+       "n_compared": 4,
+       "setting": "not stated",
+       "metric": "Accuracy, cross-dataset annotation on pancreas data",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V107",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Accuracy@1 and macro-F1 with 20% training data (order stated in text)",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 3,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over 3 datasets, standard fine-tuning",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 4,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over 3 datasets, 5- and 50-shot",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 1,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over two in-distribution splits, MS dataset",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.228,
+     "n_benchmarks": 5,
+     "evidence": [
+      {
+       "benchmark_id": "V093",
+       "rank": 6,
+       "n_compared": 7,
+       "setting": "zero-shot",
+       "metric": "Micro F1, zero-shot nearest-neighbor cell typing (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V093",
+       "rank": 5,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "Micro F1, cell typing with a trained classifier or fine-tuning (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V097",
+       "rank": 3,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "Mean classification accuracy over 11 datasets",
+       "n_datasets": 11
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 1,
+       "n_compared": 4,
+       "setting": "not stated",
+       "metric": "Accuracy, cross-dataset annotation on pancreas data",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V107",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Accuracy@1 and macro-F1 with 20% training data (order stated in text)",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 5,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over 3 datasets, standard fine-tuning",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 5,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over 3 datasets, 5- and 50-shot",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V110",
+       "rank": 5,
+       "n_compared": 5,
+       "setting": "fine-tuned",
+       "metric": "Mean macro F1 over two in-distribution splits, MS dataset",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P263",
+     "name": "C2S-Scale",
+     "score": 1,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V087",
+       "rank": 1,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "LLM-judge score for open-ended cell type annotation",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P040",
+     "name": "Scimilarity",
+     "score": 1,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V093",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "zero-shot",
+       "metric": "Micro F1, zero-shot nearest-neighbor cell typing (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V093",
+       "rank": 1,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "Micro F1, cell typing with a trained classifier or fine-tuning (order stated in text)",
+       "n_datasets": 4
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Foundation models placed first in 8 of 9 comparisons, but logistic regression came first in few-shot classification, and simple baselines (PCA, scVI, logistic regression, XGBoost) placed above Geneformer in three of the four benchmarks that compared them.",
+   "caveat": "C2S-Scale and Scimilarity (both 1.0) and UCE (0.93) were each compared in only one benchmark, and C2S-Scale's comparison was against general-purpose language models scored by a language-model judge."
+  },
+  "cell_clustering": {
+   "n_benchmarks": 2,
+   "top5": [
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.156,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V097",
+       "rank": 14,
+       "n_compared": 17,
+       "setting": "not stated",
+       "metric": "Mean clustering accuracy over 11 datasets",
+       "n_datasets": 11
+      },
+      {
+       "benchmark_id": "V108",
+       "rank": 4,
+       "n_compared": 5,
+       "setting": "zero-shot",
+       "metric": "AvgBIO and ASW for cell type separation (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.062,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V097",
+       "rank": 17,
+       "n_compared": 17,
+       "setting": "not stated",
+       "metric": "Mean clustering accuracy over 11 datasets",
+       "n_datasets": 11
+      },
+      {
+       "benchmark_id": "V108",
+       "rank": 4,
+       "n_compared": 5,
+       "setting": "zero-shot",
+       "metric": "AvgBIO and ASW for cell type separation (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P048",
+     "name": "GeneCompass",
+     "score": 0.062,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V097",
+       "rank": 16,
+       "n_compared": 17,
+       "setting": "not stated",
+       "metric": "Mean clustering accuracy over 11 datasets",
+       "n_datasets": 11
+      }
+     ]
+    }
+   ],
+   "baselines_note": "In both benchmarks a non-foundation method placed above every foundation model: 13 dedicated clustering methods outranked scGPT in scCluBench, and plain highly variable genes, scVI and Harmony outranked scGPT and Geneformer in the other.",
+   "caveat": "Only two benchmarks contribute, every foundation model scores low, and GeneCompass rests on one comparison; the same models did well in scCluBench when fine-tuned to classify cells."
+  },
+  "batch_integration": {
+   "n_benchmarks": 5,
+   "top5": [
+    {
+     "model_id": "P045",
+     "name": "scFoundation",
+     "score": 0.556,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "Batch-correction score S_final (0.6 biology + 0.4 batch), zero-shot (order stated in text)",
+       "n_datasets": 0
+      },
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "scGraph-OntoRWR and scIB scores (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P023",
+     "name": "UCE",
+     "score": 0.556,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "Batch-correction score S_final (0.6 biology + 0.4 batch), zero-shot (order stated in text)",
+       "n_datasets": 0
+      },
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "scGraph-OntoRWR and scIB scores (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P040",
+     "name": "Scimilarity",
+     "score": 0.528,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V093",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "zero-shot",
+       "metric": "AvgBIO (ARI, NMI, cell-type ASW) (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "Batch-correction score S_final (0.6 biology + 0.4 batch), zero-shot (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.508,
+     "n_benchmarks": 4,
+     "evidence": [
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "Batch-correction score S_final (0.6 biology + 0.4 batch), zero-shot (order stated in text)",
+       "n_datasets": 0
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 4,
+       "setting": "mixed",
+       "metric": "Batch-correction score S_final, default settings (order stated in text)",
+       "n_datasets": 11
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 8,
+       "n_compared": 16,
+       "setting": "mixed",
+       "metric": "scIB total score, Human Fetal Lung Cell Atlas, fine annotation",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 6,
+       "n_compared": 11,
+       "setting": "mixed",
+       "metric": "scGraph score, Human Fetal Lung Cell Atlas",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 10,
+       "n_compared": 14,
+       "setting": "mixed",
+       "metric": "scGraph score, fetal lung fibroblast subtypes",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "scGraph-OntoRWR and scIB scores (order stated in text)",
+       "n_datasets": 5
+      },
+      {
+       "benchmark_id": "V108",
+       "rank": 2,
+       "n_compared": 5,
+       "setting": "zero-shot",
+       "metric": "Batch integration and PCR scores (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.357,
+     "n_benchmarks": 5,
+     "evidence": [
+      {
+       "benchmark_id": "V093",
+       "rank": 6,
+       "n_compared": 7,
+       "setting": "zero-shot",
+       "metric": "AvgBIO (ARI, NMI, cell-type ASW) (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "Batch-correction score S_final (0.6 biology + 0.4 batch), zero-shot (order stated in text)",
+       "n_datasets": 0
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 11,
+       "n_compared": 16,
+       "setting": "mixed",
+       "metric": "scIB total score, Human Fetal Lung Cell Atlas, fine annotation",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 6,
+       "n_compared": 12,
+       "setting": "mixed",
+       "metric": "scIB total score, Human Fetal Lung Cell Atlas, broad annotation",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 3,
+       "n_compared": 11,
+       "setting": "mixed",
+       "metric": "scGraph score, Human Fetal Lung Cell Atlas",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V101",
+       "rank": 5,
+       "n_compared": 14,
+       "setting": "mixed",
+       "metric": "scGraph score, fetal lung fibroblast subtypes",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 10,
+       "setting": "zero-shot",
+       "metric": "scGraph-OntoRWR and scIB scores (order stated in text)",
+       "n_datasets": 5
+      },
+      {
+       "benchmark_id": "V108",
+       "rank": 5,
+       "n_compared": 5,
+       "setting": "zero-shot",
+       "metric": "Batch integration and PCR scores (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    }
+   ],
+   "baselines_note": "A non-foundation method placed above every foundation model in 7 of 9 comparisons, usually Harmony, scVI, BBKNN, PCA or plain highly variable genes (or the supervised Islander), tied with the best one in another, and placed below them in only one.",
+   "caveat": "Most orderings are stated in words with foundation models in shared tiers, scFoundation and UCE have identical scores from the same two benchmarks, and LangCell and scCello scored higher (0.72) but were compared in only one benchmark."
+  },
+  "multiomic_integration": {
+   "n_benchmarks": 2,
+   "top5": [
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.107,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "zero-shot",
+       "metric": "Integration accuracy (mean of MAP, NMI, ASW, ARI), scRNA-seq with scATAC-seq (order stated in text)",
+       "n_datasets": 5
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "S_final for unpaired scRNA-seq and scATAC-seq integration (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.214,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "zero-shot",
+       "metric": "Integration accuracy (mean of MAP, NMI, ASW, ARI), scRNA-seq with scATAC-seq (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P045",
+     "name": "scFoundation",
+     "score": 0.214,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "zero-shot",
+       "metric": "Integration accuracy (mean of MAP, NMI, ASW, ARI), scRNA-seq with scATAC-seq (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    },
+    {
+     "model_id": "P023",
+     "name": "UCE",
+     "score": 0.214,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "zero-shot",
+       "metric": "Integration accuracy (mean of MAP, NMI, ASW, ARI), scRNA-seq with scATAC-seq (order stated in text)",
+       "n_datasets": 5
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Dedicated multi-omic methods (GLUE or scGLUE and scJoint, then scMDC and Seurat) placed above every foundation model in both comparisons.",
+   "caveat": "Both orderings are stated in words, and in SCMBench the four foundation models share one tier and were run zero-shot, so Geneformer, scFoundation and UCE (one benchmark each) are listed alphabetically."
+  },
+  "trajectory_or_dynamics": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.167,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 3,
+       "n_compared": 4,
+       "setting": "zero-shot",
+       "metric": "Trajectory conservation score (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "P023",
+     "name": "UCE",
+     "score": 0.167,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 3,
+       "n_compared": 4,
+       "setting": "zero-shot",
+       "metric": "Trajectory conservation score (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    }
+   ],
+   "baselines_note": "The multi-omic methods MOFA and Cobolt placed above both foundation models on trajectory conservation.",
+   "caveat": "One comparison in one benchmark, ordered in words, in which scGPT and UCE tie."
+  },
+  "cell_captioning": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "",
+     "name": "Cell-o1",
+     "score": 0.95,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V087",
+       "rank": 1,
+       "n_compared": 11,
+       "setting": "mixed",
+       "metric": "LLM-judge score for describing a cell in natural language",
+       "n_datasets": 1
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Cell-o1 tied for first with the general-purpose language model Kimi-K2, ahead of nine other general-purpose language models.",
+   "caveat": "One comparison in one benchmark scored by a language-model judge, and Cell-o1, which is not on the hub, is the only single-cell model tested."
+  },
+  "gene_function_or_embedding": {
+   "n_benchmarks": 2,
+   "top5": [
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.65,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V011",
+       "rank": 3,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "MSE and Pearson delta when the model gene embeddings are used inside GenePert and scouter (order stated in text)",
+       "n_datasets": 9
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "Accuracy, precision, recall and F1 for gene function prediction (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.275,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V011",
+       "rank": 3,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "MSE and Pearson delta when the model gene embeddings are used inside GenePert and scouter (order stated in text)",
+       "n_datasets": 9
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 2,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "Accuracy, precision, recall and F1 for gene function prediction (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "",
+     "name": "scELMo",
+     "score": 0.9,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V011",
+       "rank": 1,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "MSE and Pearson delta when the model gene embeddings are used inside GenePert and scouter (order stated in text)",
+       "n_datasets": 9
+      }
+     ]
+    },
+    {
+     "model_id": "P048",
+     "name": "GeneCompass",
+     "score": 0.3,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V011",
+       "rank": 3,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "MSE and Pearson delta when the model gene embeddings are used inside GenePert and scouter (order stated in text)",
+       "n_datasets": 9
+      }
+     ]
+    },
+    {
+     "model_id": "",
+     "name": "scBERT",
+     "score": 0.3,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V011",
+       "rank": 3,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "MSE and Pearson delta when the model gene embeddings are used inside GenePert and scouter (order stated in text)",
+       "n_datasets": 9
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Gene embeddings built from ChatGPT text descriptions tied with the best foundation model (scELMo) in one benchmark, and a plain neural network tied with scGPT, below Geneformer, in the other.",
+   "caveat": "Only two benchmarks contribute, both with orderings stated in words, and scELMo, GeneCompass and scBERT each rest on one comparison."
+  },
+  "gene_regulatory_network": {
+   "n_benchmarks": 4,
+   "top5": [
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.708,
+     "n_benchmarks": 4,
+     "evidence": [
+      {
+       "benchmark_id": "V075",
+       "rank": 2,
+       "n_compared": 3,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean AUROC gain over a confound-only model for TRRUST TF-target edges, 4 tissues",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V075",
+       "rank": 2,
+       "n_compared": 4,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean AUROC for TF-target edge classification, 3 domains",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V077",
+       "rank": 1,
+       "n_compared": 13,
+       "setting": "zero-shot",
+       "metric": "Mean TRRUST AUPR across kidney, lung and immune cells",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V078",
+       "rank": 1,
+       "n_compared": 15,
+       "setting": "not stated",
+       "metric": "Median ceiling-normalized AUPR rank across 5 reference networks",
+       "n_datasets": 5
+      },
+      {
+       "benchmark_id": "V089",
+       "rank": 2,
+       "n_compared": 3,
+       "setting": "zero-shot",
+       "metric": "TRRUST top-K F1 and AUROC for TF-target pairs (order stated in text)",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.667,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V075",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean AUROC gain over a confound-only model for TRRUST TF-target edges, 4 tissues",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V075",
+       "rank": 3,
+       "n_compared": 4,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean AUROC for TF-target edge classification, 3 domains",
+       "n_datasets": 3
+      }
+     ]
+    },
+    {
+     "model_id": "P028",
+     "name": "Geneformer-V2",
+     "score": 0.25,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V089",
+       "rank": 2,
+       "n_compared": 3,
+       "setting": "zero-shot",
+       "metric": "TRRUST top-K F1 and AUROC for TF-target pairs (order stated in text)",
+       "n_datasets": 1
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Foundation-model scores ranked above classical inference methods such as GENIE3, GRNBoost2 and partial correlation in three of five comparisons, and the other two were won by methods built on foundation-model signals, but the source papers describe the margins as small and every method as recovering known regulatory links poorly.",
+   "caveat": "Only scGPT was compared in more than one benchmark, Geneformer and Geneformer-V2 rest on single benchmarks, and most comparisons test one model against classical methods rather than against other foundation models."
+  },
+  "gene_programs_interpretability": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "P040",
+     "name": "Scimilarity",
+     "score": 0.938,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V094",
+       "rank": 1,
+       "n_compared": 6,
+       "setting": "mixed",
+       "metric": "F1 for cell type prediction from marker-gene-set scores (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V094",
+       "rank": 1,
+       "n_compared": 9,
+       "setting": "mixed",
+       "metric": "Five attribution criteria: speed, UMI robustness, ribosomal and marker gene rank, G2M signal (order stated in text)",
+       "n_datasets": 2
+      },
+      {
+       "benchmark_id": "V094",
+       "rank": 1,
+       "n_compared": 5,
+       "setting": "zero-shot",
+       "metric": "Fraction of gene programs associated with cell type rather than study (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "",
+     "name": "scTab-SSL",
+     "score": 0.938,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V094",
+       "rank": 1,
+       "n_compared": 9,
+       "setting": "mixed",
+       "metric": "Five attribution criteria: speed, UMI robustness, ribosomal and marker gene rank, G2M signal (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "P045",
+     "name": "scFoundation",
+     "score": 0.5,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V094",
+       "rank": 3,
+       "n_compared": 9,
+       "setting": "mixed",
+       "metric": "Five attribution criteria: speed, UMI robustness, ribosomal and marker gene rank, G2M signal (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.5,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V094",
+       "rank": 3,
+       "n_compared": 9,
+       "setting": "mixed",
+       "metric": "Five attribution criteria: speed, UMI robustness, ribosomal and marker gene rank, G2M signal (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "",
+     "name": "scVI-CZI",
+     "score": 0.5,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V094",
+       "rank": 3,
+       "n_compared": 9,
+       "setting": "mixed",
+       "metric": "Five attribution criteria: speed, UMI robustness, ribosomal and marker gene rank, G2M signal (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Attribution scores from foundation models placed above standard signature-scoring tools (ANS, JASMINE, UCell, Scanpy) and plain expression in all three comparisons, tying only with a supervised scETM model for cross-study gene programs.",
+   "caveat": "All three comparisons come from one method paper (SIGnature) and are ordered in words; only Scimilarity was used for signature scoring and gene programs, and scTab-SSL and scVI-CZI are not on the hub."
+  },
+  "biomarker_detection": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "P023",
+     "name": "UCE",
+     "score": 0,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V095",
+       "rank": 5,
+       "n_compared": 5,
+       "setting": "zero-shot",
+       "metric": "Consistency of detected marker genes, accessible regions and motifs (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Four multi-omic methods (bindSC, Seurat, PCA and scJoint) tied for first, above UCE, the only foundation model placed.",
+   "caveat": "One comparison in one benchmark, ordered in words; the same paper reports foundation-model strengths in biomarker detection in some settings that this ordering does not capture."
+  },
+  "spatial_analysis": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 1,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V099",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "mixed",
+       "metric": "Biology conservation, correlation and share of significant genes for spatial imputation (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "P050",
+     "name": "CellPLM",
+     "score": 0,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 3,
+       "setting": "mixed",
+       "metric": "Biology conservation, correlation and share of significant genes for spatial imputation (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Tangram placed between scGPT (first) and CellPLM (last) for spatial gene imputation.",
+   "caveat": "One comparison in one benchmark, ordered in words, covers only two foundation models."
+  },
+  "age_prediction": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.833,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V074",
+       "rank": 3,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Donor-aware balanced accuracy for age class, AIDA v2",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V074",
+       "rank": 1,
+       "n_compared": 4,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Donor-aware balanced accuracy for age class, pretrained versus randomized weights, AIDA v2",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.5,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V074",
+       "rank": 4,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Donor-aware balanced accuracy for age class, AIDA v2",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V074",
+       "rank": 2,
+       "n_compared": 4,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Donor-aware balanced accuracy for age class, pretrained versus randomized weights, AIDA v2",
+       "n_datasets": 1
+      }
+     ]
+    }
+   ],
+   "baselines_note": "A 50-component expression PCA and logistic regression on highly variable genes predicted donor age class better than both foundation models, which in turn beat gene-set ageing scores (SenMayo, GenAge) and a blood-clock proxy.",
+   "caveat": "One benchmark with two foundation models; in its 700-cell test, pretrained Geneformer beat a randomly initialised copy but pretrained scGPT did not."
+  },
+  "perturbation_prediction": {
+   "n_benchmarks": 10,
+   "top5": [
+    {
+     "model_id": "P114",
+     "name": "STATE",
+     "score": 0.633,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V001",
+       "rank": 5,
+       "n_compared": 11,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean Pearson delta correlation (PDC) over held-out CRISPRi perturbations, averaged over four cell lines",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V004",
+       "rank": 4,
+       "n_compared": 10,
+       "setting": "mixed",
+       "metric": "Average balanced accuracy for up, down or unchanged gene calls (STATE and scGPT scored on 4 of the 10 folds)",
+       "n_datasets": 10
+      }
+     ]
+    },
+    {
+     "model_id": "P023",
+     "name": "UCE",
+     "score": 0.556,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 9,
+       "setting": "fine-tuned",
+       "metric": "L2 distance to observed expression of the 1,000 most expressed genes; double perturbations, Norman (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 8,
+       "setting": "fine-tuned",
+       "metric": "True-positive versus false-discovery rate for calling genetic interactions (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 4,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, 2,000 variable genes",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 2,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, top 20 DE genes",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.436,
+     "n_benchmarks": 5,
+     "evidence": [
+      {
+       "benchmark_id": "V009",
+       "rank": 8,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "Mean rank over WMSE, weighted R2 and Pearson delta; unseen single-gene perturbations, Replogle K562",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V009",
+       "rank": 8,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "Mean rank over WMSE, weighted R2 and Pearson delta; unseen combinatorial perturbations, Wessels",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 9,
+       "setting": "fine-tuned",
+       "metric": "L2 distance to observed expression of the 1,000 most expressed genes; double perturbations, Norman (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 8,
+       "setting": "fine-tuned",
+       "metric": "True-positive versus false-discovery rate for calling genetic interactions (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 6,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, 2,000 variable genes",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 5,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, top 20 DE genes",
+       "n_datasets": 2
+      },
+      {
+       "benchmark_id": "V093",
+       "rank": 2,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "R2 between predicted and observed mean expression, held-out cell line (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 1,
+       "n_compared": 4,
+       "setting": "zero-shot",
+       "metric": "Mean Pearson correlation and MSE from linear regression on cell embeddings (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    },
+    {
+     "model_id": "",
+     "name": "scBERT",
+     "score": 0.395,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 9,
+       "setting": "fine-tuned",
+       "metric": "L2 distance to observed expression of the 1,000 most expressed genes; double perturbations, Norman (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 8,
+       "setting": "fine-tuned",
+       "metric": "True-positive versus false-discovery rate for calling genetic interactions (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 6,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, 2,000 variable genes",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 4,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, top 20 DE genes",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.347,
+     "n_benchmarks": 8,
+     "evidence": [
+      {
+       "benchmark_id": "V001",
+       "rank": 7,
+       "n_compared": 11,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean Pearson delta correlation (PDC) over held-out CRISPRi perturbations, averaged over four cell lines",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V004",
+       "rank": 7,
+       "n_compared": 10,
+       "setting": "mixed",
+       "metric": "Average balanced accuracy for up, down or unchanged gene calls (STATE and scGPT scored on 4 of the 10 folds)",
+       "n_datasets": 10
+      },
+      {
+       "benchmark_id": "V009",
+       "rank": 6,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "Mean rank over WMSE, weighted R2 and Pearson delta; unseen single-gene perturbations, Replogle K562",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V009",
+       "rank": 9,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "Mean rank over WMSE, weighted R2 and Pearson delta; unseen combinatorial perturbations, Wessels",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 9,
+       "setting": "fine-tuned",
+       "metric": "L2 distance to observed expression of the 1,000 most expressed genes; double perturbations, Norman (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 2,
+       "n_compared": 8,
+       "setting": "fine-tuned",
+       "metric": "True-positive versus false-discovery rate for calling genetic interactions (order stated in text)",
+       "n_datasets": 1
+      },
+      {
+       "benchmark_id": "V012",
+       "rank": 5,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "L2 distance to observed expression of the 1,000 most expressed genes; unseen single perturbations (order stated in text)",
+       "n_datasets": 3
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 3,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, 2,000 variable genes",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V015",
+       "rank": 7,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "Mean per-dataset rank by AUSPC gain over the mean baseline, top 20 DE genes",
+       "n_datasets": 2
+      },
+      {
+       "benchmark_id": "V016",
+       "rank": 5,
+       "n_compared": 6,
+       "setting": "fine-tuned",
+       "metric": "Mean Pearson delta over four Perturb-seq datasets",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V087",
+       "rank": 14,
+       "n_compared": 14,
+       "setting": "mixed",
+       "metric": "LLM-judge score for perturbation prediction, Norman and Adamson",
+       "n_datasets": 2
+      },
+      {
+       "benchmark_id": "V099",
+       "rank": 1,
+       "n_compared": 4,
+       "setting": "zero-shot",
+       "metric": "Mean Pearson correlation and MSE from linear regression on cell embeddings (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    }
+   ],
+   "baselines_note": "In 12 of the 13 comparisons that included both kinds of method, a non-foundation method placed above every foundation model, often a simple one such as an additive or no-change predictor, a linear or random-forest model, a training-set mean or GEARS.",
+   "caveat": "STATE and UCE lead on only two benchmarks each, and Tahoe-x1, first in the one benchmark that tested it, is not listed because models compared in two or more benchmarks come first."
+  },
+  "drug_response": {
+   "n_benchmarks": 3,
+   "top5": [
+    {
+     "model_id": "P045",
+     "name": "scFoundation",
+     "score": 0.792,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for drug sensitivity (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V109",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "Mean F1 across tissue, drug, cancer type and regimen groups (order stated in text)",
+       "n_datasets": 36
+      }
+     ]
+    },
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.667,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for drug sensitivity (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V114",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "not stated",
+       "metric": "PCC and SRCC between predicted and observed IC50 (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.667,
+     "n_benchmarks": 2,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for drug sensitivity (order stated in text)",
+       "n_datasets": 4
+      },
+      {
+       "benchmark_id": "V114",
+       "rank": 1,
+       "n_compared": 3,
+       "setting": "not stated",
+       "metric": "PCC and SRCC between predicted and observed IC50 (order stated in text)",
+       "n_datasets": 2
+      }
+     ]
+    },
+    {
+     "model_id": "P234",
+     "name": "LangCell",
+     "score": 0.583,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for drug sensitivity (order stated in text)",
+       "n_datasets": 4
+      }
+     ]
+    },
+    {
+     "model_id": "P042",
+     "name": "scCello",
+     "score": 0.583,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 7,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for drug sensitivity (order stated in text)",
+       "n_datasets": 4
+      }
+     ]
+    }
+   ],
+   "baselines_note": "In all three benchmarks the foundation models placed above the non-foundation baselines (a raw-expression transfer model, the original DeepCDR and unnamed baseline models).",
+   "caveat": "All three orderings are stated in words, and the last two places come from one benchmark in which LangCell, scCello and UCE tie, so UCE is left out only by alphabetical order."
+  },
+  "cell_generation": {
+   "n_benchmarks": 2,
+   "top5": [
+    {
+     "model_id": "",
+     "name": "Cell-o1",
+     "score": 0.25,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V087",
+       "rank": 10,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "LLM-judge score for cell generation",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P263",
+     "name": "C2S-Scale",
+     "score": 0.167,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V087",
+       "rank": 11,
+       "n_compared": 13,
+       "setting": "mixed",
+       "metric": "LLM-judge score for cell generation",
+       "n_datasets": 1
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V099",
+       "rank": 3,
+       "n_compared": 3,
+       "setting": "fine-tuned",
+       "metric": "Quality of simulated scRNA-seq data (S_final components and other metrics) (order stated in text)",
+       "n_datasets": 0
+      }
+     ]
+    }
+   ],
+   "baselines_note": "Every foundation model placed below the best non-foundation methods: general-purpose language models such as Kimi-K2 and DeepSeek-R1 in one benchmark, and the simulators scDesign3 and Splatter in the other.",
+   "caveat": "No model was compared in more than one benchmark, so each score rests on a single comparison."
+  },
+  "question_answering_and_reasoning": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "",
+     "name": "Cell-o1",
+     "score": 0.05,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V087",
+       "rank": 10,
+       "n_compared": 11,
+       "setting": "mixed",
+       "metric": "LLM-judge score for scientific questions drawn from PubMed articles",
+       "n_datasets": 1
+      }
+     ]
+    }
+   ],
+   "baselines_note": "General-purpose language models such as Qwen3-235B and DeepSeek-R1 led scientific question answering, with Cell-o1 tied for last; the second benchmark scored only reasoning-tuned language models, none of them single-cell foundation models.",
+   "caveat": "Only one single-cell model has been scored, in one benchmark with a language-model judge, so the ranking says little about foundation models in general."
+  },
+  "other": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "",
+     "name": "Cell-o1",
+     "score": 0.2,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V087",
+       "rank": 9,
+       "n_compared": 11,
+       "setting": "mixed",
+       "metric": "Total LLM-judge score over five tasks",
+       "n_datasets": 5
+      }
+     ]
+    }
+   ],
+   "baselines_note": "General-purpose language models (Kimi-K2, DeepSeek-R1, GPT-4o and others) placed above Cell-o1 on a combined five-task score.",
+   "caveat": "'Other' now holds only overall scores that combine several tasks; one benchmark contributes, and Cell-o1 was the only single-cell model scored on all five tasks."
+  },
+  "malignant_or_disease_cell_identification": {
+   "n_benchmarks": 1,
+   "top5": [
+    {
+     "model_id": "P052",
+     "name": "Geneformer",
+     "score": 0.571,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for malignant versus normal cells (order stated in text)",
+       "n_datasets": 10
+      }
+     ]
+    },
+    {
+     "model_id": "P234",
+     "name": "LangCell",
+     "score": 0.571,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for malignant versus normal cells (order stated in text)",
+       "n_datasets": 10
+      }
+     ]
+    },
+    {
+     "model_id": "P042",
+     "name": "scCello",
+     "score": 0.571,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for malignant versus normal cells (order stated in text)",
+       "n_datasets": 10
+      }
+     ]
+    },
+    {
+     "model_id": "P045",
+     "name": "scFoundation",
+     "score": 0.571,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for malignant versus normal cells (order stated in text)",
+       "n_datasets": 10
+      }
+     ]
+    },
+    {
+     "model_id": "P044",
+     "name": "scGPT",
+     "score": 0.571,
+     "n_benchmarks": 1,
+     "evidence": [
+      {
+       "benchmark_id": "V107",
+       "rank": 1,
+       "n_compared": 8,
+       "setting": "frozen embeddings with a trained head",
+       "metric": "AUROC and AUPRC for malignant versus normal cells (order stated in text)",
+       "n_datasets": 10
+      }
+     ]
+    }
+   ],
+   "baselines_note": "scVI embeddings tied with all six foundation models, and all of them placed above the raw-expression Cancer-Finder baseline, which did well only on Brain and Eye.",
+   "caveat": "A single benchmark of malignant versus normal cells puts all six foundation models in one tier in words, so the five listed are in alphabetical order and UCE, placed equally, is left out."
+  }
+ }
+}

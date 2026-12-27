@@ -1,0 +1,164 @@
+[
+ {
+  "key": "cell_type_annotation",
+  "label": "Cell type annotation",
+  "description": "Assigning cell types or states zero-shot (for example, using nearest neighbors in a labeled reference) or after fine-tuning. This includes transferring labels to new datasets and flagging cell types unseen during training.",
+  "group": "cell_level"
+ },
+ {
+  "key": "malignant_or_disease_cell_identification",
+  "label": "Malignant and disease-state cell identification",
+  "description": "Labeling single cells, or small spots and image patches, as malignant or normal, diseased or healthy, or by the disease of the donor they came from.",
+  "group": "cell_level"
+ },
+ {
+  "key": "cross_species_annotation_integration",
+  "label": "Cross-species annotation and integration",
+  "description": "Transferring cell labels from one species to another, or placing cells from several species in one shared space and aligning them.",
+  "group": "cell_level"
+ },
+ {
+  "key": "cell_clustering",
+  "label": "Cell clustering",
+  "description": "Grouping unlabeled cells using a model's embedding or a dedicated clustering method so that the groups match known cell types.",
+  "group": "cell_level"
+ },
+ {
+  "key": "batch_integration",
+  "label": "Batch integration",
+  "description": "Embedding cells from different donors, studies or sequencing technologies so that the structure reflects biology across batches.",
+  "group": "cell_level"
+ },
+ {
+  "key": "multiomic_integration",
+  "label": "Multi-omic integration",
+  "description": "Placing cells in a shared space using measurements from different molecular layers, such as RNA and chromatin accessibility, with or without paired measurements.",
+  "group": "cell_level"
+ },
+ {
+  "key": "multiomic_translation_or_imputation",
+  "label": "Cross-modality translation",
+  "description": "Predicting one type of measurement from another. Examples include predicting protein levels or chromatin accessibility from RNA and predicting gene expression from histology images.",
+  "group": "cell_level"
+ },
+ {
+  "key": "expression_imputation",
+  "label": "Expression reconstruction and imputation",
+  "description": "Recovering masked, missing or noisy expression values within one modality, including values for dropouts or for genes hidden from the model. Filling in genes absent from a spatial panel counts as spatial analysis.",
+  "group": "cell_level"
+ },
+ {
+  "key": "trajectory_or_dynamics",
+  "label": "Trajectories and dynamics",
+  "description": "Developmental trajectories, pseudotime and cell-state transitions over time.",
+  "group": "cell_level"
+ },
+ {
+  "key": "cell_generation",
+  "label": "Cell generation",
+  "description": "Generating realistic cell profiles either unconditionally or for a given cell type, donor or condition.",
+  "group": "cell_level"
+ },
+ {
+  "key": "gene_function_or_embedding",
+  "label": "Gene function",
+  "description": "Using gene embeddings to predict gene properties, function or interactions, such as dosage sensitivity or pathway membership.",
+  "group": "gene_level"
+ },
+ {
+  "key": "gene_regulatory_network",
+  "label": "Gene regulatory networks",
+  "description": "Inferring regulator-target relationships or network structure, usually with a check against curated databases of transcription factors and their targets.",
+  "group": "gene_level"
+ },
+ {
+  "key": "gene_programs_interpretability",
+  "label": "Gene programs and interpretability",
+  "description": "Using attributions, attention or embedding geometry to identify which genes a model relies on, scoring gene signatures and finding gene programs shared across cells or studies.",
+  "group": "gene_level"
+ },
+ {
+  "key": "biomarker_detection",
+  "label": "Marker and biomarker detection",
+  "description": "Finding the genes, accessible regions or motifs that mark a cell population, disease state or treatment response.",
+  "group": "gene_level"
+ },
+ {
+  "key": "perturbation_prediction",
+  "label": "Perturbation prediction",
+  "description": "Predicting expression changes after genetic or chemical perturbation, including unseen perturbations, combinations and new cell contexts.",
+  "group": "gene_level"
+ },
+ {
+  "key": "drug_response",
+  "label": "Drug response",
+  "description": "Predicting whether cells or patients are sensitive or resistant to a drug, for example, using half-maximal inhibitory concentrations (IC50) or responder labels. Predicting expression changes after drug treatment counts as perturbation prediction.",
+  "group": "gene_level"
+ },
+ {
+  "key": "spatial_analysis",
+  "label": "Spatial analysis",
+  "description": "Identifying spatial domains, analyzing niches or neighborhoods, imputing genes missing from a spatial panel, or performing deconvolution.",
+  "group": "cross_scale"
+ },
+ {
+  "key": "clinical_or_disease_prediction",
+  "label": "Clinical and disease prediction",
+  "description": "Predicting a label or outcome for a whole sample, donor, patient or tissue section, such as diagnosis, subtype, stage, severity, survival or therapy response, usually by pooling many cells, spots or image patches.",
+  "group": "cross_scale"
+ },
+ {
+  "key": "age_prediction",
+  "label": "Age prediction",
+  "description": "Predicting donor age or age-related cell states from single-cell profiles.",
+  "group": "cross_scale"
+ },
+ {
+  "key": "target_and_regulator_nomination",
+  "label": "Target and regulator nomination",
+  "description": "Using a model to rank candidate genes, regulators, interactions or driver cell populations so the top candidates can be tested experimentally.",
+  "group": "guiding_experiments"
+ },
+ {
+  "key": "lab_tested_response_prediction",
+  "label": "Lab-tested response predictions",
+  "description": "Predicting cell states or perturbation responses that the authors then tested in new wet-lab experiments instead of checking them against existing data.",
+  "group": "guiding_experiments"
+ },
+ {
+  "key": "cell_captioning",
+  "label": "Cell captioning",
+  "description": "Describing a cell, cluster or sample from its profile in natural language, for example with a caption, summary or free-text label.",
+  "group": "language"
+ },
+ {
+  "key": "question_answering_and_reasoning",
+  "label": "Question answering, conversation and reasoning",
+  "description": "Answering natural-language questions about cells, genes or datasets, holding conversations or following instructions to analyze data, and explaining effects through a sequence of molecular mechanisms.",
+  "group": "language"
+ },
+ {
+  "key": "text_cell_retrieval",
+  "label": "Text-cell retrieval",
+  "description": "Finding cells, clusters, samples or datasets that match a text query, or the text that matches a cell.",
+  "group": "language"
+ },
+ {
+  "key": "zero_shot_text_annotation",
+  "label": "Zero-shot annotation from text labels",
+  "description": "Labeling cells or samples by comparing them with text descriptions of cell types, tissues or diseases, without training for the task.",
+  "group": "language"
+ },
+ {
+  "key": "text_conditioned_generation",
+  "label": "Text-conditioned cell generation",
+  "description": "Generating cell profiles from a natural-language description or instruction.",
+  "group": "language"
+ },
+ {
+  "key": "other",
+  "label": "Other",
+  "description": "Tasks outside the categories above, such as doublet detection, cell search, cell-cell communication, and overall scores that combine several tasks.",
+  "group": ""
+ }
+]

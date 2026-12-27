@@ -1,0 +1,644 @@
+{
+ "note": "Head-to-head comparisons of design choices for single-cell foundation models, taken from benchmarks and comparative studies. Rows marked \"In Table S9\" appear in Supplementary Table S9 of the review, which keeps published evidence only. The other rows rest on preprints or workshop papers. Results hold only for the tasks, data and models tested. \"scFMs tested\" lists the models used in each comparison, including models whose tokenizers were reimplemented.",
+ "groups": [
+  {
+   "label": "(a) Input representation",
+   "rows": [
+    {
+     "choice": "Discrete and continuous tokenization",
+     "found": "For cell type classification across gene panels, continuous embeddings and quantile binning outperformed other expression encodings. These gains were consistent but smaller than those from changing gene embeddings. For reverse perturbation prediction, continuous encoding, autobinning, integer binning and quantile binning each beat the UCE default (all P < 0.01 after Holm correction). Integer binning gave the highest Matthews correlation coefficient (0.35 versus 0.25) [Heimdall (2026)].",
+     "conditions": "The authors trained a small Transformer from scratch. They varied modules of the scBERT tokenizer on panels that shared 35 genes. For reverse perturbation prediction, they varied modules of the UCE tokenizer and used three random seeds.",
+     "evidence": [
+      {
+       "label": "Heimdall (2026)",
+       "status": "published",
+       "venue": "Cell Genomics, 101458 (2026)",
+       "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+       "si_ref": "S152"
+      }
+     ],
+     "scfms_tested": [
+      "scBERT",
+      "UCE"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Number of expression bins",
+     "found": "With more bins, scGPT generally achieved a higher final score for batch correction. Bin count showed little correlation with performance on cell type annotation. For integration of RNA and chromatin accessibility data, scores showed no monotonic trend as bin count increased [scEval (2026)].",
+     "conditions": "The final score weighted biological conservation at 0.6 and batch correction at 0.4. The authors used the same score for integration of unpaired datasets.",
+     "evidence": [
+      {
+       "label": "scEval (2026)",
+       "status": "published",
+       "venue": "Advanced Science 13, e14490 (2026)",
+       "url": "https://doi.org/10.1002/advs.202514490",
+       "si_ref": "S157"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Rank-based encoding and gene order",
+     "found": "For cell type classification across tissues, the Geneformer tokenizer performed best when it ordered genes by expression. It beat chromosome order (P < 0.05 after Holm correction) and random order (P < 0.01). Explicit expression encodings gave no consistent gain [Heimdall (2026)].",
+     "conditions": "The authors trained a Transformer from scratch on colon and small intestine cells. They tested it on brain cells across 15 shared cell types.",
+     "evidence": [
+      {
+       "label": "Heimdall (2026)",
+       "status": "published",
+       "venue": "Cell Genomics, 101458 (2026)",
+       "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+       "si_ref": "S152"
+      }
+     ],
+     "scfms_tested": [
+      "Geneformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Zero counts and unmeasured genes",
+     "found": "Omitting zero-count genes had little effect except for the Geneformer tokenizer (Matthews correlation coefficient 0.40 to 0.47) [Heimdall (2026)]. For the fine-tuned random mask model, macro F1 was 0.773 with zero padding for unmeasured genes and 0.579 with Tangram estimates. SpaGE and uniPort also lowered scores overall [Han et al. (2025)].",
+     "conditions": "Heimdall used small Transformers trained from scratch. Panels shared 35 genes. Han et al. fine-tuned a mainly fully connected encoder on 313-gene Xenium data.",
+     "evidence": [
+      {
+       "label": "Heimdall (2026)",
+       "status": "published",
+       "venue": "Cell Genomics, 101458 (2026)",
+       "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+       "si_ref": "S152"
+      },
+      {
+       "label": "Han et al. (2025)",
+       "status": "published",
+       "venue": "Nature Machine Intelligence 7, 1414–1428 (2025), Reusability Report",
+       "url": "https://doi.org/10.1038/s42256-025-01097-5",
+       "si_ref": "S153"
+      }
+     ],
+     "scfms_tested": [
+      "scBERT",
+      "scGPT",
+      "UCE",
+      "scFoundation",
+      "Geneformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Maximum number of tokens per cell",
+     "found": "Cell type classification across tissues improved up to 2,048 tokens per cell and then leveled off for the scGPT, scBERT and scFoundation tokenizers. Scores for the Geneformer tokenizer fell as the limit rose from 256 to 1,024 tokens before leveling off. The UCE tokenizer became unstable beyond 2,048 tokens [Heimdall (2026)].",
+     "conditions": "The authors trained a Transformer from scratch. They padded shorter sequences to the chosen context length. The sc-tab dataset, a subset of the scTab CELLxGENE census, had a median of 1,006 expressed genes per cell.",
+     "evidence": [
+      {
+       "label": "Heimdall (2026)",
+       "status": "published",
+       "venue": "Cell Genomics, 101458 (2026)",
+       "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+       "si_ref": "S152"
+      }
+     ],
+     "scfms_tested": [
+      "scBERT",
+      "scGPT",
+      "scFoundation",
+      "Geneformer",
+      "UCE"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Co-expression and text-derived gene embeddings",
+     "found": "With the scBERT tokenizer, Gene2vec outperformed GenePT, ESM2 and random embeddings across gene panels (P < 0.05 after Holm correction). With the Geneformer tokenizer, ESM2 and GenePT performed about as well as random embeddings across tissues [Heimdall (2026)]. Random forests using scELMO features performed similarly to those using Gene Ontology features across four datasets [Csendes et al. (2025)].",
+     "conditions": "The Heimdall study trained a Transformer from scratch. Csendes et al. tested predictions for unseen perturbations. Their random forests used embeddings of the perturbed gene to predict pseudobulk gene expression profiles.",
+     "evidence": [
+      {
+       "label": "Heimdall (2026)",
+       "status": "published",
+       "venue": "Cell Genomics, 101458 (2026)",
+       "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+       "si_ref": "S152"
+      },
+      {
+       "label": "Csendes et al. (2025)",
+       "status": "published",
+       "venue": "BMC Genomics 26:393 (2025)",
+       "url": "https://doi.org/10.1186/s12864-025-11600-2",
+       "si_ref": "S242"
+      }
+     ],
+     "scfms_tested": [
+      "scBERT",
+      "Geneformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Protein sequence embeddings and orthology mapping",
+     "found": "Across models, ESM2 protein embeddings with orthology mapping outperformed ESM2 embeddings alone [Heimdall (2026)].",
+     "conditions": "The authors trained models on human cells and tested them on mouse cells without fine-tuning. They mapped mouse genes to their human orthologs before tokenization. They kept expression encoding and aggregation fixed when they switched to ESM2. The UCE tokenizer already used ESM2.",
+     "evidence": [
+      {
+       "label": "Heimdall (2026)",
+       "status": "published",
+       "venue": "Cell Genomics, 101458 (2026)",
+       "url": "https://doi.org/10.1016/j.xgen.2026.101458",
+       "si_ref": "S152"
+      }
+     ],
+     "scfms_tested": [
+      "scBERT",
+      "scGPT",
+      "scFoundation",
+      "UCE",
+      "Geneformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Adding chromatin accessibility to RNA",
+     "found": "Adding chromatin accessibility data to RNA significantly reduced trajectory conservation for foundation models in zero-shot mode. The effects of MAESTRO and BABEL preprocessing depended on the dataset. Neither method consistently outperformed the other across all metrics [SCMBench (2026)].",
+     "conditions": "The authors evaluated scGPT, UCE, Geneformer and scFoundation. MAESTRO calculated gene activity scores from chromatin accessibility data. BABEL translated scATAC profiles into scRNA-like representations. The authors used RNA trajectories as the reference. They fine-tuned Geneformer to classify cell types before extracting its embeddings.",
+     "evidence": [
+      {
+       "label": "SCMBench (2026)",
+       "status": "published",
+       "venue": "Nature Communications",
+       "url": "https://doi.org/10.1038/s41467-026-72570-x",
+       "si_ref": "S180"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT",
+      "UCE",
+      "Geneformer",
+      "scFoundation"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Combining RNA and surface protein embeddings",
+     "found": "Concatenation performed best overall for combining RNA and protein embeddings. Addition and concatenation both scored high on biological conservation. The CLIP approach performed better at batch correction [Ovcharenko et al. (2025)].",
+     "conditions": "The authors compared addition, concatenation and CLIP. They measured integration on the BMMC bone marrow dataset. They trained each model with five random seeds.",
+     "evidence": [
+      {
+       "label": "Ovcharenko et al. (2025)",
+       "status": "published",
+       "venue": "ICML 2025, PMLR 267",
+       "url": "https://proceedings.mlr.press/v267/ovcharenko25a.html",
+       "si_ref": "S228"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    },
+    {
+     "choice": "Adding histology to spatial gene expression",
+     "found": "For breast niche classification, CCA and CoMM gave the largest gains, with Synergistic Information Scores of 0.058 and 0.045, respectively. Concatenation scored 0.011. The gains were small [Richter et al. (2026)].",
+     "conditions": "The score measures relative improvement over the best single modality. The authors used frozen embeddings from UNI-2 for histology and Nicheformer for gene expression. They validated a linear classifier across slides.",
+     "evidence": [
+      {
+       "label": "Richter et al. (2026)",
+       "status": "published",
+       "venue": "Nature Machine Intelligence",
+       "url": "https://doi.org/10.1038/s42256-026-01328-3",
+       "si_ref": "S243"
+      }
+     ],
+     "scfms_tested": [
+      "Nicheformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Chromatin accessibility counts and peak identity",
+     "found": "EpiAgent’s mean annotation macro F1 was 0.462 with the original peak counts, 0.455 after binarization and 0.466 after permuting nonzero values within each cell. Permuting peak coordinates lowered it to 0.109 [Zhang et al. (2026)].",
+     "conditions": "Classifiers using EpiAgent’s classification token were fitted on intact training folds within each of four cohorts. Only test inputs changed. Coordinates were permuted among peaks of similar detection frequency.",
+     "evidence": [
+      {
+       "label": "Zhang et al. (2026)",
+       "status": "preprint",
+       "venue": "arXiv preprint (marked 'PREPRINT | BIOINFORMATICS', cs.LG)",
+       "url": "https://arxiv.org/abs/2611.40040",
+       "si_ref": null
+      }
+     ],
+     "scfms_tested": [
+      "EpiAgent",
+      "ChromFound"
+     ],
+     "in_si": false
+    }
+   ]
+  },
+  {
+   "label": "(b) Architecture",
+   "rows": [
+    {
+     "choice": "Transformer, state-space model and multilayer perceptron",
+     "found": "For expression classification, the adapted multilayer perceptron (MLP) and convolutional neural network outperformed their original versions. The original MLP failed to capture interactions among genes. The alternative architectures, including Mamba, performed similarly to Transformers, with a maximum average difference of 1.3%. A gap remained with the best Transformer settings. Transformers performed best on perturbation classification and regression. The gap with Transformers widened for the MLP on the Norman classification task and for Mamba in regression [Qi et al. (2025)].",
+     "conditions": "The benchmark covered ten expression classification datasets and three perturbation datasets. The authors standardized training across architectures and froze the pretrained models for evaluation. They used a single linear layer for the classification comparisons. For regression, they trained an embedding for perturbed genes.",
+     "evidence": [
+      {
+       "label": "Qi et al. (2025)",
+       "status": "published",
+       "venue": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-25), vol. 39, issue 1, pp. 676–684",
+       "url": "https://doi.org/10.1609/aaai.v39i1.32049",
+       "si_ref": "S244"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Sigmoid and softmax self-attention",
+     "found": "Sigmoid attention gave lower validation loss than softmax attention on all six datasets at 4,096 tokens and on five of six at 2,048 tokens [Sadashivaiah et al. (2026)].",
+     "conditions": "Four Transformers with 160 million parameters each were trained with one seed. The attention functions used different software kernels. The metric was masked-gene loss.",
+     "evidence": [
+      {
+       "label": "Sadashivaiah et al. (2026)",
+       "status": "preprint",
+       "venue": "Transactions on Machine Learning Research (TMLR), 2026. The text read is the arXiv preprint.",
+       "url": "https://openreview.net/forum?id=GxmQsP5CcU",
+       "si_ref": null
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": false
+    }
+   ]
+  },
+  {
+   "label": "(c) Pretraining objective",
+   "rows": [
+    {
+     "choice": "Masked reconstruction and contrastive learning",
+     "found": "Masking outperformed contrastive learning on large single-cell genomics tasks. Random masking consistently ranked among the best methods. Without fine-tuning, self-supervised models reached a macro F1 score of up to 0.6725 on the scTab test set. With access to the same data, the fine-tuned self-supervised model and the supervised model performed similarly on the in-distribution test set [Richter et al. (2025)].",
+     "conditions": "The authors trained fully connected autoencoders on scTab. The scTab training, validation and test sets shared no donors. The authors classified each test cell using its five nearest neighbors in the validation set.",
+     "evidence": [
+      {
+       "label": "Richter et al. (2025)",
+       "status": "published",
+       "venue": "Nature Machine Intelligence 7, 68–78 (2025). Published online 27 Dec 2024",
+       "url": "https://doi.org/10.1038/s42256-024-00934-3",
+       "si_ref": "S154"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    },
+    {
+     "choice": "Masking rate",
+     "found": "All three masking rates gave similar validation results, with 50% performing best. The authors found almost no difference in validation loss for count reconstruction across masking rates [De Waele et al. (2026)].",
+     "conditions": "The authors tested the base rate and two higher rates of 25% and 50%. The Transformer predicted the original counts for masked genes. The authors scaled scores within each experiment before averaging them.",
+     "evidence": [
+      {
+       "label": "De Waele et al. (2026)",
+       "status": "published",
+       "venue": "NAR Genomics and Bioinformatics 8(3), lqag095 (2026)",
+       "url": "https://doi.org/10.1093/nargab/lqag095",
+       "si_ref": "S245"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    },
+    {
+     "choice": "Masking and corruption of expression profiles",
+     "found": "Gaussian noise on log1p-transformed counts, Poisson resampling and molecular cross-validation did not outperform masking overall. The authors tested the base masking rate and two higher rates of 25% and 50%. All three rates gave similar results, with 50% performing best [De Waele et al. (2026)].",
+     "conditions": "Each alternative to masking provided a pretraining signal for every gene. Masking provided a signal only for masked genes. For Poisson resampling, the authors drew each new count from a Poisson distribution with the original count as its mean. For molecular cross-validation, they split each count into input and output fractions. The authors reported validation results for six tasks. They scaled scores within each experiment before averaging them.",
+     "evidence": [
+      {
+       "label": "De Waele et al. (2026)",
+       "status": "published",
+       "venue": "NAR Genomics and Bioinformatics 8(3), lqag095 (2026)",
+       "url": "https://doi.org/10.1093/nargab/lqag095",
+       "si_ref": "S245"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    },
+    {
+     "choice": "Loss for reconstructing masked counts",
+     "found": "Poisson loss on raw counts performed best by a small margin. Mean squared error on counts after a log1p transformation gave similar results. Negative binomial loss performed worst [De Waele et al. (2026)].",
+     "conditions": "The authors used only nonzero counts and kept at most 1,024 gene tokens per cell. They used zero-truncated Poisson and negative binomial distributions because the input excluded zeros.",
+     "evidence": [
+      {
+       "label": "De Waele et al. (2026)",
+       "status": "published",
+       "venue": "NAR Genomics and Bioinformatics 8(3), lqag095 (2026)",
+       "url": "https://doi.org/10.1093/nargab/lqag095",
+       "si_ref": "S245"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    },
+    {
+     "choice": "Aligning two views of the same cell",
+     "found": "Masked expression prediction generally outperformed contrastive learning alone. The top three models all used masked prediction and had similar average scores. The best model combined masked prediction with contrastive learning and cell type classification [De Waele et al. (2026)].",
+     "conditions": "The authors applied two independent masks to each cell profile. They trained the model to bring the two embeddings closer together and push other cells’ embeddings away.",
+     "evidence": [
+      {
+       "label": "De Waele et al. (2026)",
+       "status": "published",
+       "venue": "NAR Genomics and Bioinformatics 8(3), lqag095 (2026)",
+       "url": "https://doi.org/10.1093/nargab/lqag095",
+       "si_ref": "S245"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    },
+    {
+     "choice": "Adding self-alignment when fusing histology and gene expression",
+     "found": "CoMM was one of the strongest integration interfaces in the benchmark. Its performance depended on a combination of fusion, readout and contrastive objective design [Richter et al. (2026)].",
+     "conditions": "The authors froze the histology and gene expression encoders and trained only the fusion interfaces. They trained CoMM on all paired samples in the training set without downstream labels and evaluated it on held-out data.",
+     "evidence": [
+      {
+       "label": "Richter et al. (2026)",
+       "status": "published",
+       "venue": "Nature Machine Intelligence",
+       "url": "https://doi.org/10.1038/s42256-026-01328-3",
+       "si_ref": "S243"
+      }
+     ],
+     "scfms_tested": [
+      "Nicheformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Cell-type labels as prediction targets",
+     "found": "Masked expression prediction generally outperformed cell type classification alone. Among the top models, additional losses on the cell embedding improved performance alongside masked prediction [De Waele et al. (2026)].",
+     "conditions": "The Transformer predicted cell types from cell embeddings. The authors tested all combinations of training objectives. The scIB score for batch correction partly measures how well cell types form separate clusters.",
+     "evidence": [
+      {
+       "label": "De Waele et al. (2026)",
+       "status": "published",
+       "venue": "NAR Genomics and Bioinformatics 8(3), lqag095 (2026)",
+       "url": "https://doi.org/10.1093/nargab/lqag095",
+       "si_ref": "S245"
+      }
+     ],
+     "scfms_tested": [],
+     "in_si": true
+    }
+   ]
+  },
+  {
+   "label": "(d) Adaptation and use",
+   "rows": [
+    {
+     "choice": "Pretraining set size for cell-type annotation after adaptation",
+     "found": "After adaptation, cell type classification typically reached saturation with 1% of the pretraining data and never needed more than 10%. Without adaptation, SSL reached saturation at 10% or 25%. Geneformer usually reached it at 1% or 10% and once at 25% [DenAdel et al. (2026)].",
+     "conditions": "Saturation meant the smallest fraction at which micro F1 exceeded 95% of the best score for that setting. The scTab dataset contained 22.2 million cells. The authors split each subset into 80% for training, 10% for validation and 10% for testing. They fixed the number of pretraining steps for each model class.",
+     "evidence": [
+      {
+       "label": "DenAdel et al. (2026)",
+       "status": "published",
+       "venue": "Nature Methods 23, 1447–1457 (2026), Analysis",
+       "url": "https://doi.org/10.1038/s41592-026-03120-y",
+       "si_ref": "S158"
+      }
+     ],
+     "scfms_tested": [
+      "Geneformer",
+      "SCimilarity"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Linear classification and nearest-neighbor label transfer",
+     "found": "Linear classification gave higher mean accuracy than nearest neighbors in all 11 matched settings, including raw expression. With a classification token and weighted gene sampling at test time, mean accuracy was 82.55% versus 79.22% [Qi et al. (2025)].",
+     "conditions": "Models were the authors’ six-layer scGPT reproductions, not the released model. Both classifiers used the same frozen features and 70/30 splits, averaged over five trials.",
+     "evidence": [
+      {
+       "label": "Qi et al. (2025)",
+       "status": "published",
+       "venue": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-25), vol. 39, issue 1, pp. 676–684",
+       "url": "https://doi.org/10.1609/aaai.v39i1.32049",
+       "si_ref": "S244"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Frozen embeddings and task-specific fine-tuning",
+     "found": "For lung niche classification, fine-tuning the gene expression encoder on 1% of the training data substantially improved macro F1 over frozen features. More data brought little further improvement. The adapted encoder matched or exceeded Concat and CoMM at every training fraction [Richter et al. (2026)].",
+     "conditions": "At 0%, the authors trained only a linear classifier. They kept the image encoder frozen as they increased the fraction of training data from 1% to 100%. In breast tissue, both fine-tuning and fusion gave limited gains. In thymus, fusion remained competitive at every fraction.",
+     "evidence": [
+      {
+       "label": "Richter et al. (2026)",
+       "status": "published",
+       "venue": "Nature Machine Intelligence",
+       "url": "https://doi.org/10.1038/s42256-026-01328-3",
+       "si_ref": "S243"
+      }
+     ],
+     "scfms_tested": [
+      "Nicheformer"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Partial freezing and full fine-tuning",
+     "found": "Freezing some of scGPT’s early layers gave comparable or slightly better cell-type annotation than full fine-tuning. Scores were close across settings, and freezing five layers performed best [scEval (2026)].",
+     "conditions": "The study froze 0 to 11 of scGPT’s front layers. In a separate comparison of scGPT and scBERT, freezing all pretrained layers was not recommended. It sometimes did worse than training from scratch.",
+     "evidence": [
+      {
+       "label": "scEval (2026)",
+       "status": "published",
+       "venue": "Advanced Science 13, e14490 (2026)",
+       "url": "https://doi.org/10.1002/advs.202514490",
+       "si_ref": "S157"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT",
+      "scBERT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Low-rank adaptation (LoRA)",
+     "found": "On pooled data, fine-tuning generally outperformed layer freezing. When training and testing used different studies, the two strategies performed similarly for most models [scDrugMap (2025)]. For scGPT, LoRA slowed fine-tuning and did not improve scores for batch correction or cell type annotation [scEval (2026)].",
+     "conditions": "scDrugMap used LoRA to fine-tune models for drug response prediction. The authors split the pooled data at random. Cells received their sample’s response label.",
+     "evidence": [
+      {
+       "label": "scDrugMap (2025)",
+       "status": "published",
+       "venue": "Nature Communications",
+       "url": "https://doi.org/10.1038/s41467-025-67481-2",
+       "si_ref": "S184"
+      },
+      {
+       "label": "scEval (2026)",
+       "status": "published",
+       "venue": "Advanced Science 13, e14490 (2026)",
+       "url": "https://doi.org/10.1002/advs.202514490",
+       "si_ref": "S157"
+      }
+     ],
+     "scfms_tested": [
+      "tGPT",
+      "scBERT",
+      "Geneformer",
+      "CellLM",
+      "scFoundation",
+      "scGPT",
+      "CellPLM",
+      "UCE"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Classification loss for cell-type annotation",
+     "found": "For scBERT, mean validation accuracy on the original imbalanced data was 0.8510 with cross-entropy and 0.8488 with focal loss. Cross-entropy still performed better when the authors balanced the cell types by subsampling or oversampling [Khan et al. (2023)].",
+     "conditions": "The authors tested scBERT on seven cell types in the NeurIPS dataset. They compared focal loss with the default cross-entropy loss during fine-tuning. They measured accuracy by fivefold cross-validation on the 70% training split.",
+     "evidence": [
+      {
+       "label": "Khan et al. (2023)",
+       "status": "published",
+       "venue": "Nature Machine Intelligence 5, 1437–1446 (2023), Reusability Report",
+       "url": "https://doi.org/10.1038/s42256-023-00757-8",
+       "si_ref": "S246"
+      }
+     ],
+     "scfms_tested": [
+      "scBERT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Expression reconstruction loss during fine-tuning",
+     "found": "For batch correction, scGPT performed better with cross-entropy than with mean squared error for gene expression reconstruction on most datasets. For integration of unpaired RNA and chromatin accessibility data, cross-entropy performed worse than mean squared error [scEval (2026)].",
+     "conditions": "The authors used the same score for both tasks. It combined batch removal and conservation of biological variation.",
+     "evidence": [
+      {
+       "label": "scEval (2026)",
+       "status": "published",
+       "venue": "Advanced Science 13, e14490 (2026)",
+       "url": "https://doi.org/10.1002/advs.202514490",
+       "si_ref": "S157"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Training epochs for integrating RNA and chromatin accessibility",
+     "found": "With scGPT_bc, scGPT-Scratch performed better after 25 epochs than after the default 10. With scGPT_human, it performed worse after 25 epochs than after 10 [SCMBench (2026)].",
+     "conditions": "For multi-omic integration, scGPT-Scratch kept only the pretrained gene token embeddings. The authors trained its Transformer modules from scratch.",
+     "evidence": [
+      {
+       "label": "SCMBench (2026)",
+       "status": "published",
+       "venue": "Nature Communications",
+       "url": "https://doi.org/10.1038/s41467-026-72570-x",
+       "si_ref": "S180"
+      }
+     ],
+     "scfms_tested": [
+      "scGPT"
+     ],
+     "in_si": true
+    },
+    {
+     "choice": "Layer used for frozen cell embeddings",
+     "found": "For scGPT, layer 2 gave 6.49–8.48 points higher cell-type annotation macro F1 than the final layer across four datasets. Intermediate layers gave scBERT smaller accuracy gains of 0.28–1.63 points. Geneformer and scFoundation performed comparably at intermediate and final layers [Wen et al. (2026)].",
+     "conditions": "Logistic regression used frozen embeddings and one seed. Layer choice excluded the target dataset. On testis data, scGPT and scBERT accuracy gains were not significant.",
+     "evidence": [
+      {
+       "label": "Wen et al. (2026)",
+       "status": "workshop",
+       "venue": "bioRxiv (also accepted to the NeurIPS ML4Molecules Workshop 2026)",
+       "url": "https://doi.org/10.64898/2026.10.05.756880",
+       "si_ref": null
+      }
+     ],
+     "scfms_tested": [
+      "Geneformer",
+      "scBERT",
+      "scGPT",
+      "scFoundation"
+     ],
+     "in_si": false
+    },
+    {
+     "choice": "Decoder for expression reconstruction",
+     "found": "Across four frozen scFM embeddings, multilayer perceptron decoders scored highest overall, followed by nearest-neighbor and Transformer decoders. The first two were comparable on most metrics, while Transformer decoders lagged on biological measures. With scConcept embeddings, using 5 to 50 neighbors changed nearest-neighbor performance modestly [Fu et al. (2026)].",
+     "conditions": "Embeddings came from SE (the STATE embedding model), scConcept, scGPT and SCimilarity. Scores were rank percentiles averaged over three held-out PBMC-10M splits. The benchmark shares authors with scConcept.",
+     "evidence": [
+      {
+       "label": "Fu et al. (2026)",
+       "status": "preprint",
+       "venue": "bioRxiv",
+       "url": "https://doi.org/10.64898/2026.06.15.731445",
+       "si_ref": null
+      }
+     ],
+     "scfms_tested": [
+      "SE",
+      "scConcept",
+      "scGPT",
+      "SCimilarity"
+     ],
+     "in_si": false
+    },
+    {
+     "choice": "Scoring gene regulatory links without further training",
+     "found": "The best readout depended on the model. On STRING, scGPT’s early precision ratio was 6.57 with gene token similarity, 4.30 with hidden states and 1.26 with attention. Geneformer scored highest with attention (3.08), and scCello with hidden states (2.58) [Ye et al. (2026)].",
+     "conditions": "Six scFMs were tested on six BEELINE datasets. The reported STRING ratios are means across those datasets for the TFs+500 gene set. Hidden states and attention came from the last layer. All methods performed near chance on average against cell-type-specific ChIP-seq.",
+     "evidence": [
+      {
+       "label": "Ye et al. (2026)",
+       "status": "preprint",
+       "venue": "bioRxiv",
+       "url": "https://doi.org/10.64898/2026.05.17.725083",
+       "si_ref": null
+      }
+     ],
+     "scfms_tested": [
+      "scGPT",
+      "scFoundation",
+      "Geneformer",
+      "LangCell",
+      "scCello",
+      "scPRINT"
+     ],
+     "in_si": false
+    },
+    {
+     "choice": "Batch-aware fine-tuning",
+     "found": "With domain adaptive regularization, scGPT’s mean total integration score rose from 0.45 to 0.58 in pancreas. It rose from 0.59 to 0.62 in lung and from 0.58 to 0.64 in immune cells [Pedrocchi et al. (2026)].",
+     "conditions": "Both settings used the same two expression prediction losses and five runs. Biological conservation fell in lung and immune cells. No held-out split was reported.",
+     "evidence": [
+      {
+       "label": "Pedrocchi et al. (2026)",
+       "status": "preprint",
+       "venue": "bioRxiv",
+       "url": "https://doi.org/10.1101/2025.10.22.681631",
+       "si_ref": null
+      }
+     ],
+     "scfms_tested": [
+      "scGPT"
+     ],
+     "in_si": false
+    }
+   ]
+  }
+ ]
+}
