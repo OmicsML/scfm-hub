@@ -3848,7 +3848,7 @@
   "venue": "Nature Communications",
   "peer_reviewed": true,
   "read_preprint_version": false,
-  "group": "spatial_proteomic",
+  "group": "transcriptomic",
   "summary": "CoxFormer learns 512-dimensional embeddings for 32,016 human genes from text in the literature, bulk co-expression and single-cell correlations from the Human Cell Atlas. A generative spatial framework uses these embeddings to infer expression for unmeasured genes.",
   "modalities": [
    "bulk microarray co-expression (COXPRESdb)",
@@ -3900,7 +3900,7 @@
   "in_figure1": true,
   "origin": "reading_list",
   "benchmarks": [],
-  "track": "llm_enhanced",
+  "track": "scfm",
   "domain_specific": false,
   "n_params": 0
  },
@@ -3958,7 +3958,7 @@
   "in_figure1": true,
   "origin": "reading_list",
   "benchmarks": [],
-  "track": "llm_enhanced",
+  "track": "scfm",
   "domain_specific": false,
   "n_params": 0
  },
@@ -8253,7 +8253,7 @@
   "in_figure1": false,
   "origin": "reading_list",
   "benchmarks": [],
-  "track": "llm_enhanced",
+  "track": "scfm",
   "domain_specific": false,
   "n_params": 0
  },
