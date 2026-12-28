@@ -257,8 +257,8 @@
     },
     {
      "choice": "Sigmoid and softmax self-attention",
-     "found": "Sigmoid attention gave lower validation loss than softmax attention on all six datasets at 4,096 tokens and on five of six at 2,048 tokens [Sadashivaiah et al. (2026)].",
-     "conditions": "Four Transformers with 160 million parameters each were trained with one seed. The attention functions used different software kernels. The metric was masked-gene loss.",
+     "found": "At 4K tokens, sigmoid attention gave lower validation loss than softmax on all six datasets. Both attention functions gave lower loss at 4K than at 2K [Sadashivaiah et al. (2026)].",
+     "conditions": "The authors trained four Transformer encoders with 160 million parameters each. They used FlexAttention for softmax and TritonSigmoid for sigmoid. They estimated loss from 15 masking trials per cell.",
      "evidence": [
       {
        "label": "Sadashivaiah et al. (2026)",
@@ -578,8 +578,8 @@
     },
     {
      "choice": "Decoder for expression reconstruction",
-     "found": "Across four frozen scFM embeddings, multilayer perceptron decoders scored highest overall, followed by nearest-neighbor and Transformer decoders. The first two were comparable on most metrics, while Transformer decoders lagged on biological measures. With scConcept embeddings, using 5 to 50 neighbors changed nearest-neighbor performance modestly [Fu et al. (2026)].",
-     "conditions": "Embeddings came from SE (the STATE embedding model), scConcept, scGPT and SCimilarity. Scores were rank percentiles averaged over three held-out PBMC-10M splits. The benchmark shares authors with scConcept.",
+     "found": "Multilayer perceptron (MLP) decoders scored highest overall, followed by k-nearest neighbors (KNN) and Transformer decoders. MLP and KNN decoders performed similarly on most metrics, but Transformer decoders lagged on biological measures. With scConcept embeddings, KNN performance varied modestly across 5, 10, 20 and 50 neighbors [Fu et al. (2026)].",
+     "conditions": "The authors used frozen embeddings from SE (the encoder in STATE), scConcept, scGPT and SCimilarity. They tested the decoders on the Human cytokine dictionary (PBMC-10M). They combined overall results across four models and three dataset splits.",
      "evidence": [
       {
        "label": "Fu et al. (2026)",
@@ -599,8 +599,8 @@
     },
     {
      "choice": "Scoring gene regulatory links without further training",
-     "found": "The best readout depended on the model. On STRING, scGPT’s early precision ratio was 6.57 with gene token similarity, 4.30 with hidden states and 1.26 with attention. Geneformer scored highest with attention (3.08), and scCello with hidden states (2.58) [Ye et al. (2026)].",
-     "conditions": "Six scFMs were tested on six BEELINE datasets. The reported STRING ratios are means across those datasets for the TFs+500 gene set. Hidden states and attention came from the last layer. All methods performed near chance on average against cell-type-specific ChIP-seq.",
+     "found": "On STRING, scGPT’s mean early precision ratio was 6.568 with cosine similarity between gene token embeddings, 4.301 with hidden states and 1.255 with attention. Geneformer achieved its highest ratio with attention (3.082). Hidden states gave scCello and LangCell their highest ratios (2.578 and 2.133, respectively) [Ye et al. (2026)].",
+     "conditions": "The authors compared six scFMs on six BEELINE datasets. The STRING ratios are means across those six datasets for the TFs+500 gene set. Hidden states and attention scores came from the last layer. All methods performed near chance against ChIP sequencing references for individual cell types.",
      "evidence": [
       {
        "label": "Ye et al. (2026)",
@@ -621,9 +621,9 @@
      "in_si": false
     },
     {
-     "choice": "Batch-aware fine-tuning",
-     "found": "With domain adaptive regularization, scGPT’s mean total integration score rose from 0.45 to 0.58 in pancreas. It rose from 0.59 to 0.62 in lung and from 0.58 to 0.64 in immune cells [Pedrocchi et al. (2026)].",
-     "conditions": "Both settings used the same two expression prediction losses and five runs. Biological conservation fell in lung and immune cells. No held-out split was reported.",
+     "choice": "Feature steering for batch correction",
+     "found": "On pancreas data, fine-tuned scGPT with feature steering achieved a mean total integration score of 0.62. It outperformed both scGPT with domain adaptive regularization (0.58) and the unsteered fine-tuned model (0.45) [Pedrocchi et al. (2026)].",
+     "conditions": "The authors trained sparse autoencoders on fine-tuned scGPT. During inference, they suppressed the 50 features most strongly associated with batch labels. They averaged scores over five runs with different random model initializations.",
      "evidence": [
       {
        "label": "Pedrocchi et al. (2026)",
@@ -640,5 +640,201 @@
     }
    ]
   }
- ]
+ ],
+ "scprint2": {
+  "title": "Ablations in a model paper: scPRINT-2",
+  "note": "In their additive benchmark, the scPRINT-2 authors applied each change to the same small base model (18.2 million parameters in the Methods, 20 million in the Results), sometimes also using denoising or larger context lengths. The Results report 42 training runs overall and mention six runs across multiple seeds to estimate error bounds, but the Methods specify six runs only for the base model. The authors stopped training at 20 epochs and caution that the scores capture only part of what each model can do. Supplementary Table S9 of the review omits these comparisons because the paper is a preprint and the benchmark was not independent.",
+  "rows": [
+   {
+    "group": "(a) Input representation",
+    "choice": "Normalizing expression values",
+    "compared": "The log1p transform versus scaling each cell’s counts to sum to 10,000, both with denoising",
+    "found": "The authors reported better performance without sum normalization. They measured denoising as the percentage improvement in correlation with the ground-truth profile and reported scores of 21 with log1p and 12.8 with sum normalization [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Source of gene embeddings",
+    "compared": "ESM protein embeddings versus gene embeddings learned from scratch with denoising",
+    "found": "In their additive benchmark, the authors reported much better performance with gene tokens based on ESM than with tokens learned from scratch [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Updating gene embeddings during pretraining",
+    "compared": "ESM protein embeddings with or without an adapter trained jointly with the model",
+    "found": "The authors described the adapter as one of the few changes that improved gene network inference without lowering any other metric in their additive benchmark. Table 1 lists only the OmniPath AUPRC for the adapter run (0.00181 versus 0.00165 ± 0.00015 for the base model). The authors said the adapter lets the model update gene representations during pretraining while still working with unseen representations, such as those from unseen species [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Genomic location in gene tokens",
+    "compared": "Gene tokens with or without each gene’s genomic location",
+    "found": "The authors reported that adding each gene’s genomic location helped the model converge. They also observed that models without this information could perform well if they converged [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Number of genes in the input",
+    "compared": "A fixed context length versus a larger context length that varied during training",
+    "found": "When the authors increased the context length and varied it in the same run, the denoising score was 29.1 versus 2.5 ± 1.5 for the base model. Table 1 shows lower gene network AUPRC for this run on both GWPS and OmniPath. The authors reported that varying the context length made the model less biased toward a specific input context during inference [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Averaging expression across neighboring cells",
+    "compared": "Individual cell profiles alone versus adding metacells made by averaging neighboring profiles",
+    "found": "The authors reported that averaging expression across a cell and its neighbors improved several scores, including scIB on the pancreas dataset (47.7 versus 42.3 ± 2 for the base model). They saw no improvement in denoising [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Encoding expression from neighboring cells",
+    "compared": "Expression from one cell versus a graph neural network using 0 to 6 neighbors during training",
+    "found": "The authors reported a higher denoising score with the graph neural network (44 versus 2.5 ± 1.5 for the base model) but lower scores for cell embedding and classification. In further experiments, they reported that longer training reduced these declines [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Model size",
+    "compared": "Medium (16 layers, 8 heads, embedding size 512) versus small (8 layers, 4 heads, embedding size 256)",
+    "found": "In this comparison, the authors reported higher scores for the medium model than for the small base model on gene network inference and cell type prediction. GWPS AUPRC was 0.048 versus 0.044 ± 0.002. Cell type accuracy was 65.1 versus 50 ± 8 on the lung dataset and 60.2 versus 45 ± 5 on the pancreas dataset [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Generative decoder",
+    "compared": "Masking and classification with or without the generative decoder",
+    "found": "The authors reported better performance without the decoder, including an OmniPath odds ratio of 3.5 versus 1.4 ± 0.3 for the base model. They also reported a loss of generative abilities and lower cell embedding fidelity [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Attention mechanism",
+    "compared": "FlashAttention versus softpick, hyper (denoising and a larger context) or crisscross attention (a larger context)",
+    "found": "The authors reported that only crisscross attention made the model much faster while retaining all its abilities (GPU time per epoch of 80 with a larger context versus 130 for the base model). They rescaled some times to account for different GPUs and gave no time unit in Table 1. They said crisscross attention is not yet compatible with retrieving gene networks, so for now scPRINT-2 uses FlashAttention and XPressor [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Compressing gene embeddings into cell embeddings",
+    "compared": "With or without XPressor layers",
+    "found": "The authors reported a slightly better cell representation overall with XPressor (pancreas scIB of 45.6 versus 42.3 ± 2 for the base model), but the difference did not meet their statistical threshold. They suggested that the limit on training epochs and the smaller model might explain why their result differed from the earlier XPressor study [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Compressing each cell embedding",
+    "compared": "With or without a variational autoencoder (VAE) for each cell embedding",
+    "found": "The authors reported no improvement in cell embeddings with the VAE and said this was likely because each method was trained for only 20 epochs. They observed that the model with the VAE took longer to learn to classify cells. They also reported a higher batch correction score and interpreted it as evidence that each cell token mainly carried information about its own class [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Masking and denoising",
+    "compared": "Denoising at a random noise level versus masking 30% of gene expression values",
+    "found": "In their additive benchmark, the authors reported better cell type classification and cell embeddings with denoising than with masking. On the pancreas dataset, they reported accuracy of 54.5 versus 45 ± 5 and scIB scores of 45.1 versus 42.3 ± 2 [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Predicting labels during pretraining",
+    "compared": "Pretraining with or without a classification task",
+    "found": "The authors reported a slight drop in performance in the run without classification (pancreas scIB of 40 versus 42.3 ± 2 for the base model) [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Keeping a cell’s class embeddings distinct",
+    "compared": "With or without the embedding independence loss",
+    "found": "The authors used this loss to encourage each class embedding for a cell to encode distinct information. They reported that the loss tended to improve the output embedding slightly. For the run without this loss, Table 1 gives no embedding score and lists only the OmniPath odds ratio (2.3 versus 1.4 ± 0.3 for the base model) [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Loss for reconstructing gene expression",
+    "compared": "Mean squared error (MSE), negative binomial loss with zero inflation (ZiNB), or ZiNB + 0.5 × MSE",
+    "found": "The authors reported that MSE outperformed ZiNB on average but reduced the model’s expressivity. They proposed ZiNB+MSE as a middle ground. They reported that the mix gave a higher denoising score (25.5 versus 21 for the run labeled “denoising” in Table 1) while retaining the ability to model zero inflation and uncertainty [scPRINT-2 (2026)]"
+   },
+   {
+    "group": "Pretraining data",
+    "choice": "Size and diversity of the pretraining data",
+    "compared": "Cellxgene (CxG, 500 human and mouse datasets), Tahoe alone, CxG plus Tahoe with denoising, CxG plus Tahoe plus scBasecount with denoising, or 200 random human datasets",
+    "found": "The authors reported a sharp drop in performance with Tahoe alone but noted that only the denoising score fell noticeably when they added Tahoe to CxG and accounted for imbalances in cell states. They reported no change with all three sources and only small declines in denoising and cell type prediction with 200 human datasets. They concluded that diversity in cell states and organisms mattered more than cell count, but cautioned that the benchmark failed to show how well models handled more diverse cell types and organisms [scPRINT-2 (2026)]"
+   }
+  ],
+  "also_tested": "The Results text gives no separate result for removing the model’s dropout, enlarging the classifier, using scGPT’s MVC decoder for cell embeddings, sampling without replacement, sampling by cluster alone, adding contrastive learning, adding elastic cell similarity loss, masking transcription factor genes more often, adding an adversarial classifier, fixing the denoising level, binning expression values or using only expressed genes, although the Methods report that the final scPRINT-2 model uses the larger classifier (256 hidden units), contrastive loss, elastic cell similarity loss, transcription factor masking and sampling by both cluster and label."
+ },
+ "gaps": {
+  "title": "Design choices the screened studies did not test separately",
+  "intro": "The review this site accompanies discusses these choices in its main text, but none of the benchmarks or comparative studies screened for this page compared the options while keeping everything else the same. Other studies may have done so, but the evidence here cannot show which option works better.",
+  "items": [
+   {
+    "group": "(a) Input representation",
+    "choice": "Individual genes or learned summaries",
+    "explain": "A model can take each gene’s expression level as a separate input or use a learned summary that combines expression levels across many genes."
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Vector quantization",
+    "explain": "A model can represent an expression pattern across genes with continuous values or with a code for the closest match in a library of patterns learned from data."
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "DNA segments of equal length",
+    "explain": "A model can read DNA one base at a time or in segments of the same length, such as ACG, CGT and GTA in the sequence ACGTA."
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "DNA motif scores",
+    "explain": "Researchers can give a model DNA accessibility measurements with or without precomputed scores for how closely each accessible DNA region matches a motif, a short DNA pattern that a protein recognizes."
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Grouping peaks into patches",
+    "explain": "A model can read each region of accessible DNA, called a peak, as a separate input or group neighboring peaks into one input called a patch."
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Linking measurements by gene",
+    "explain": "A model can read measurements separately or group each gene’s RNA level with its measured protein level and the accessibility of DNA regions that may regulate that gene."
+   },
+   {
+    "group": "(a) Input representation",
+    "choice": "Image patches for each protein marker",
+    "explain": "For each small patch of a tissue image, a model can read the signal from each protein marker separately or combine all the marker signals into one input."
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Perceiver architecture",
+    "explain": "A standard Transformer lets every gene attend to every other gene, while a Perceiver reads the genes through a small fixed set of learned summary tokens.",
+    "scprint2": "A related design called criss-cross attention uses a set of latent tokens and was compared only in the scPRINT-2 authors' own ablation."
+   },
+   {
+    "group": "(b) Architecture",
+    "choice": "Encoder or decoder as the main Transformer network",
+    "explain": "In a Transformer built entirely from decoder layers, each position can use only the current gene and earlier genes in the list, while an encoder can also use later genes."
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Autoregressive prediction",
+    "explain": "A model can learn to predict the next gene from earlier genes in an ordered list or to fill in a hidden gene using genes on both sides."
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Diffusion pretraining",
+    "explain": "A model can learn to reverse the steps that gradually add noise to a cell’s expression profile or to remove the noise in one step."
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Predicting a learned summary of hidden genes",
+    "explain": "A model can use the visible genes to predict either a learned summary of the hidden genes or each hidden gene’s measured expression level."
+   },
+   {
+    "group": "(c) Pretraining objective",
+    "choice": "Matching distributions of cell responses",
+    "explain": "A model can learn to reproduce how gene expression varies across treated cells as a group or to match each predicted expression profile to one measured profile."
+   },
+   {
+    "group": "(d) Adaptation and use",
+    "choice": "Regression loss for a new task",
+    "explain": "To predict a quantity such as protein abundance, researchers can train a model to minimize the mean squared error or to maximize the correlation between predicted and measured values."
+   },
+   {
+    "group": "(d) Adaptation and use",
+    "choice": "Instruction tuning",
+    "explain": "Researchers can train a model on examples that pair written instructions with desired answers or give it instructions at prediction time without that training."
+   },
+   {
+    "group": "(d) Adaptation and use",
+    "choice": "Reinforcement learning",
+    "explain": "Researchers can train a model on example answers alone or continue training it by rewarding predictions that match measured changes in gene activity."
+   }
+  ]
+ }
 }

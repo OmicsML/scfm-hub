@@ -1473,14 +1473,38 @@ a.btn { text-decoration: none; }
 .dt-st.is-published { color: var(--ink); background: var(--wash-2); }
 .dt-st.is-preprint, .dt-st.is-workshop { border-style: dashed; }
 .dt-venue { font-size: 0.875rem; color: var(--ink-2); }
+/* Model-paper ablations and untested choices sit outside the independent evidence filter. */
+.dt-extra { padding-top: 28px; border-top: 2px solid var(--ink); overflow-wrap: anywhere; }
+.dt-extra .block-title { font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem); line-height: 1.15; }
+.dt-ablation-note { padding: 14px 18px; background: var(--surface); border-left: 3px solid var(--ink-3); }
+.dt-table { min-width: 0; table-layout: fixed; }
+.dt-table thead th { white-space: normal; }
+.dt-table thead th:first-child { width: 22%; }
+.dt-table thead th:nth-child(2) { width: 32%; }
+.dt-table th, .dt-table td { overflow-wrap: anywhere; }
+.dt-table th[scope="rowgroup"] { font: 600 1.125rem/1.35 var(--font-display); background: var(--wash-2); }
+.dt-table td:first-of-type { color: var(--ink-2); }
+.dt-also { margin-top: 16px; font-size: 0.9375rem; color: var(--ink-2); }
+.dt-gap-group { margin-top: 32px; }
+.dt-gap-group h3 { margin-bottom: 12px; font-size: 1.25rem; }
+.dt-gaps { margin: 0; border-bottom: 1px solid var(--line); }
+.dt-gap { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: 6px 36px; padding: 14px 0; border-top: 1px solid var(--line); }
+.dt-gap dt { font-weight: 600; }
+.dt-gap dd { margin: 0; color: var(--ink-2); }
+.dt-gap-note { margin-top: 8px; padding-left: 12px; border-left: 3px solid var(--line-2); font-size: 0.9375rem; }
 @media (max-width: 860px) {
   .dt-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 0; }
   .dt-k { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
   .dt-bar { padding: 12px 16px; }
+  .dt-gap { grid-template-columns: minmax(0, 1fr); }
+  .dt-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dt-table, .dt-table tbody, .dt-table tr, .dt-table th, .dt-table td { display: block; }
+  .dt-table tbody tr + tr > td { padding: 0 16px 14px; border: 0; }
+  .dt-table tbody th:first-child { padding: 14px 16px; font-size: 1.0625rem; }
+  .dt-table td::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 500 0.75rem/1.3 var(--font-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
 }
-/* the navigation holds one more name: on a phone its words wrap onto a second row, from the left, rather than
-   crowd one row */
-.nav a[data-nav="design"] { white-space: nowrap; }
+/* Keep all six Explore links reachable below the sticky header on short screens. */
+.nav-menu { max-height: calc(100vh - 9rem); max-height: calc(100dvh - 9rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
 @media (max-width: 560px) {
   .nav { justify-content: flex-start; gap: 0 18px; }
 }
@@ -2658,8 +2682,22 @@ a.btn { text-decoration: none; }
      workshop paper; a status the file does not use is left without a badge), the scFMs tested and whether it is in
      Table S9. A row without a design choice, and a group left without rows, are left out. Null when the file did not
      load or holds no usable row, and then there is no #design page and no menu entry for it. */
-  var DESIGN_PAGE = { key: 'design', title: 'Design trade-offs' };
+  var DESIGN_PAGE = {
+    key: 'design', title: 'Design trade-offs',
+    menu: 'Head-to-head comparisons of design choices from benchmarks and comparative studies'
+  };
   var EVIDENCE_STATUS = { published: 'Published', preprint: 'Preprint', workshop: 'Workshop paper' };
+  /* Preserve the supplied group order in each optional section, including Pretraining data. */
+  function designGroups(rows) {
+    var groups = [];
+    if (Array.isArray(rows)) rows.forEach(function (r) {
+      if (!r || !r24Str(r.group) || !r24Str(r.choice)) return;
+      var label = r24Str(r.group), group = groups.find(function (g) { return g.label === label; });
+      if (!group) { group = { label: label, rows: [] }; groups.push(group); }
+      group.rows.push(r);
+    });
+    return groups;
+  }
   function prepareDesign(raw) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !Array.isArray(raw.groups)) return null;
     var D = { note: r24Str(raw.note), groups: [], rows: [] }, seen = {};
@@ -2686,6 +2724,9 @@ a.btn { text-decoration: none; }
       if (G.rows.length) D.groups.push(G);
     });
     D.groups.forEach(function (G, i) { G.n = i + 1; });
+    var s = raw.scprint2 || {}, gaps = raw.gaps || {};
+    D.scprint2 = { title: r24Str(s.title), note: r24Str(s.note), groups: designGroups(s.rows), also: r24Str(s.also_tested) };
+    D.gaps = { title: r24Str(gaps.title), intro: r24Str(gaps.intro), groups: designGroups(gaps.items) };
     /* whether the file's words name tokenization (in either spelling), which the page then explains */
     D.tok = /tokeni[sz]/i.test(D.note + ' ' + D.groups.map(function (G) { return G.label + ' ' + G.rows.map(function (r) {
       return [r.choice, r.found, r.conditions].concat(r.scfms, r.evidence.map(function (e) { return e.label + ' ' + e.venue; })).join(' ');
@@ -4743,6 +4784,7 @@ a.btn { text-decoration: none; }
     if (DB.domains) ex.push('domain-specific foundation models');
     if (DB.apps) ex.push('work that applies or fine-tunes existing models');
     if (DB.infra) ex.push('infrastructure');
+    if (DB.design) ex.push('design trade-offs');
     ex.push('a similarity map of the models', 'a model chooser');
     return (DB.top5 ? 'scFM Hub groups single-cell foundation models (scFMs) by lineage and date on a tree. Charts track model size and the amount of pretraining data over time. Each model has its own page. Task pages show the highest-ranked models in peer-reviewed benchmarks.' +
       (DB.evidence ? ' For tasks that guide experiments, they show papers that used models to plan experiments.' : '') :
@@ -6093,6 +6135,38 @@ a.btn { text-decoration: none; }
       '<div class="dt-f"><dt>scFMs tested</dt><dd>' + (r.scfms.length ? '<ul class="tags">' + r.scfms.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '<span class="ns">none named</span>') + '</dd></div>' +
       '</dl></li>';
   }
+  function designAblationsHTML(s) {
+    if (!s.title || !s.groups.length) return '';
+    var compared = 'What was compared', found = 'What the authors report';
+    return '<section class="block dt-extra" id="design-scprint2" aria-labelledby="design-scprint2-title">' +
+      '<h2 class="block-title" id="design-scprint2-title">' + esc(s.title) + '</h2>' +
+      '<p class="block-note dt-ablation-note">' + esc(s.note) + '</p>' +
+      '<div class="table-wrap"><table class="grid dt-table" aria-labelledby="design-scprint2-title">' +
+      '<thead><tr><th scope="col">Design choice</th><th scope="col">' + compared + '</th><th scope="col">' + found + '</th></tr></thead>' +
+      s.groups.map(function (g) {
+        return '<tbody><tr><th scope="rowgroup" colspan="3">' + esc(g.label) + '</th></tr>' +
+          g.rows.map(function (r) {
+            return '<tr><th scope="row">' + esc(r24Str(r.choice)) + '</th>' +
+              '<td data-label="' + compared + '">' + esc(r24Str(r.compared)) + '</td>' +
+              '<td data-label="' + found + '">' + esc(r24Str(r.found)) + '</td></tr>';
+          }).join('') + '</tbody>';
+      }).join('') + '</table></div>' +
+      (s.also ? '<p class="dt-also">' + esc(s.also) + '</p>' : '') + '</section>';
+  }
+  function designGapsHTML(gaps) {
+    if (!gaps.title || !gaps.groups.length) return '';
+    return '<section class="block dt-extra" id="design-gaps" aria-labelledby="design-gaps-title">' +
+      '<h2 class="block-title" id="design-gaps-title">' + esc(gaps.title) + '</h2>' +
+      '<p class="block-note">' + esc(gaps.intro) + '</p>' +
+      gaps.groups.map(function (g) {
+        return '<div class="dt-gap-group"><h3>' + esc(g.label) + '</h3><dl class="dt-gaps">' +
+          g.rows.map(function (r) {
+            var note = r24Str(r.scprint2);
+            return '<div class="dt-gap"><dt>' + esc(r24Str(r.choice)) + '</dt><dd><p>' + esc(r24Str(r.explain)) + '</p>' +
+              (note ? '<p class="dt-gap-note">' + esc(note) + '</p>' : '') + '</dd></div>';
+          }).join('') + '</dl></div>';
+      }).join('') + '</section>';
+  }
   function viewDesign() {
     var D = DB.design, h = '<div class="page">';
     h += '<header class="page-head"><p class="kicker">Evaluation</p><h1 class="display">' + esc(DESIGN_PAGE.title) + '</h1>' + (D.note ? '<p class="lede">' + esc(D.note) + '</p>' : '') + '</header>';
@@ -6107,6 +6181,7 @@ a.btn { text-decoration: none; }
         '<ol class="dt-list">' + G.rows.map(designRowHTML).join('') + '</ol></section>';
     }).join('') + '</div>';
     h += '<p class="empty" id="design-empty"' + (D.rows.some(designShown) ? ' hidden=""' : '') + '>No design choice here has published evidence yet.</p>';
+    h += designAblationsHTML(D.scprint2) + designGapsHTML(D.gaps);
     h += '</div>';
     return { title: DESIGN_PAGE.title, nav: DESIGN_PAGE.key, html: h, mount: DESIGN_PAGE.key };
   }
@@ -6655,15 +6730,6 @@ a.btn { text-decoration: none; }
     }
     return { destroy: function () {}, reveal: reveal };
   }
-  function addDomainEntry() {
-    var menu = $('nav-explore-menu'), a;
-    if (!menu || menu.querySelector('a[data-nav="' + DOMAIN_PAGE.key + '"]')) return;
-    a = document.createElement('a');
-    a.setAttribute('href', '#' + DOMAIN_PAGE.key);
-    a.setAttribute('data-nav', DOMAIN_PAGE.key);
-    a.innerHTML = '<span class="nm-title">' + esc(DOMAIN_PAGE.title) + '</span><span class="nm-text">' + esc(DOMAIN_PAGE.menu) + '</span>';
-    menu.appendChild(a);
-  }
 
   /* ---- round 10: applications and fine-tuning ---- */
   /* The filters of #applications: group chips (one group at a time, or all), the adaptation, the task category, the
@@ -6799,15 +6865,6 @@ a.btn { text-decoration: none; }
     }
     return { destroy: function () {}, reveal: reveal };
   }
-  function addAppEntry() {
-    var menu = $('nav-explore-menu'), a;
-    if (!menu || menu.querySelector('a[data-nav="' + APP_PAGE.key + '"]')) return;
-    a = document.createElement('a');
-    a.setAttribute('href', '#' + APP_PAGE.key);
-    a.setAttribute('data-nav', APP_PAGE.key);
-    a.innerHTML = '<span class="nm-title">' + esc(APP_PAGE.title) + '</span><span class="nm-text">' + esc(APP_PAGE.menu) + '</span>';
-    menu.appendChild(a);
-  }
 
   /* ---- round 14: infrastructure ---- */
   /* "+N" after a row of chips shows the chips it holds back, and hides them again; on #infrastructure and on model
@@ -6899,26 +6956,14 @@ a.btn { text-decoration: none; }
     }
     return { destroy: function () {}, reveal: reveal };
   }
-  function addInfraEntry() {
+  function addExploreEntry(page) {
     var menu = $('nav-explore-menu'), a;
-    if (!menu || menu.querySelector('a[data-nav="' + INFRA_PAGE.key + '"]')) return;
+    if (!menu || menu.querySelector('a[data-nav="' + page.key + '"]')) return;
     a = document.createElement('a');
-    a.setAttribute('href', '#' + INFRA_PAGE.key);
-    a.setAttribute('data-nav', INFRA_PAGE.key);
-    a.innerHTML = '<span class="nm-title">' + esc(INFRA_PAGE.title) + '</span><span class="nm-text">' + esc(INFRA_PAGE.menu) + '</span>';
+    a.setAttribute('href', '#' + page.key);
+    a.setAttribute('data-nav', page.key);
+    a.innerHTML = '<span class="nm-title">' + esc(page.title) + '</span><span class="nm-text">' + esc(page.menu) + '</span>';
     menu.appendChild(a);
-  }
-  /* round 24: the page of design trade-offs, in the main navigation right after Benchmarks */
-  function addDesignEntry() {
-    var nav = $('site-nav'), kids, at, a;
-    if (!nav || nav.querySelector('a[data-nav="' + DESIGN_PAGE.key + '"]')) return;
-    kids = Array.prototype.slice.call(nav.children);
-    at = kids.indexOf(nav.querySelector('a[data-nav="benchmarks"]'));
-    a = document.createElement('a');
-    a.setAttribute('href', '#' + DESIGN_PAGE.key);
-    a.setAttribute('data-nav', DESIGN_PAGE.key);
-    a.textContent = DESIGN_PAGE.title;
-    if (at >= 0 && kids[at + 1]) nav.insertBefore(a, kids[at + 1]); else nav.appendChild(a);
   }
   /* "Also on Datasets" on a card: the Datasets page opens with that resource's entry just under the sticky header,
      marked, with the focus on it */
@@ -9270,14 +9315,14 @@ a.btn { text-decoration: none; }
     btn.addEventListener('click', function () { open(menu.hidden, false); });
     btn.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowDown') return;
-      e.preventDefault(); open(true, false); focusQuiet(links()[0]);
+      e.preventDefault(); open(true, false); links()[0].focus();
     });
     menu.addEventListener('keydown', function (e) {
       var ls = links(), at = -1, j;
       if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       for (j = 0; j < ls.length; j++) if (ls[j] === e.target) at = j;
       e.preventDefault();
-      focusQuiet(ls[(at + (e.key === 'ArrowDown' ? 1 : ls.length - 1)) % ls.length]);
+      ls[(at + (e.key === 'ArrowDown' ? 1 : ls.length - 1)) % ls.length].focus();
     });
     /* a choice closes it, and so do Escape, a click elsewhere, and focus moving on */
     siteEl.addEventListener('click', function (e) {
@@ -9446,10 +9491,8 @@ a.btn { text-decoration: none; }
       if (links[i].getAttribute('data-nav') === name) links[i].setAttribute('aria-current', 'page');
       else links[i].removeAttribute('aria-current');
     }
-    /* the Explore button stands for its views (two since round 20), for the page of domain-specific models (round 9),
-       and for the pages of applications and fine-tuning (round 10) and infrastructure (14) */
-    var btn = $('nav-explore');
-    if (btn) btn.classList.toggle('is-current', name === DOMAIN_PAGE.key || name === APP_PAGE.key || name === INFRA_PAGE.key || EXPLORE.some(function (x) { return x.key === name; }));
+    var btn = $('nav-explore'), menu = $('nav-explore-menu');
+    if (btn) btn.classList.toggle('is-current', !!(menu && menu.querySelector('a[aria-current="page"]')));
   }
   function paint(route, scrollTo) {
     var res;
@@ -9546,15 +9589,11 @@ a.btn { text-decoration: none; }
 
   function start(raw) {
     DB = prepare(raw);
-    /* round 9: the Explore menu lists the page of domain-specific models only when its file has loaded */
-    if (DB.domains) addDomainEntry();
-    /* round 10: and the page of applications and fine-tuning only when applications.json has loaded */
-    if (DB.apps) addAppEntry();
-    /* round 14: and the page of infrastructure, after it, only when infrastructure.json has loaded */
-    if (DB.infra) addInfraEntry();
-    /* round 24: and the page of design trade-offs, after Benchmarks in the main navigation, only when
-       design_tradeoffs.json has loaded */
-    if (DB.design) addDesignEntry();
+    /* Append only the Explore pages whose data loaded. */
+    if (DB.domains) addExploreEntry(DOMAIN_PAGE);
+    if (DB.apps) addExploreEntry(APP_PAGE);
+    if (DB.infra) addExploreEntry(INFRA_PAGE);
+    if (DB.design) addExploreEntry(DESIGN_PAGE);
     navState.cur = readEntry() || stampEntry();
     navState.stack = [{ hash: String(window.location.hash || ''), y: 0 }];
     paint(parseHash(window.location.hash), null);
